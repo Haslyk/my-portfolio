@@ -4,6 +4,7 @@ import { getPrismaAsync } from '@/lib/akademi/services/db';
 import { getAuthenticatedAdmin } from '@/lib/akademi/services/sessionService';
 import { getLiveQuizQuestions } from '@/lib/akademi/liveQuizBank';
 import { invalidateLiveQuizStatusCache } from '@/lib/akademi/services/liveQuizCache';
+import { setSessionTargetGroup } from '@/lib/akademi/services/liveQuizDb';
 
 const actionSchema = z.object({
   courseCode: z.enum(['ag-temelleri', 'pc-donanimi', 'gorsel-programlama']),
@@ -16,6 +17,7 @@ const actionSchema = z.object({
     'FINISH'
   ]),
   weekOrder: z.number().int().min(0).max(5).optional(),
+  targetGroup: z.string().optional(),
   sessionId: z.string().optional()
 });
 
@@ -34,7 +36,13 @@ export async function POST(req: NextRequest) {
     }
 
     const prisma = await getPrismaAsync();
-    const { courseCode, action, weekOrder = 0, sessionId } = parsed.data;
+    const {
+      courseCode,
+      action,
+      weekOrder = 1,
+      targetGroup = 'ALL',
+      sessionId
+    } = parsed.data;
     invalidateLiveQuizStatusCache(courseCode);
 
     if (action === 'CREATE') {
@@ -52,7 +60,11 @@ export async function POST(req: NextRequest) {
           questionStartedAt: null
         }
       });
-      return NextResponse.json({ ok: true, session: created });
+      await setSessionTargetGroup(prisma, created.id, targetGroup);
+      return NextResponse.json({
+        ok: true,
+        session: { ...created, targetGroup }
+      });
     }
 
     const session = sessionId
@@ -83,12 +95,15 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true, session: updated });
     }
 
+    // 3-second synchronized countdown before question becomes answerable
+    const countdownStart = new Date(Date.now() + 3000);
+
     if (action === 'START_QUESTION') {
       const updated = await (prisma as any).liveQuizSession.update({
         where: { id: session.id },
         data: {
           status: 'QUESTION_ACTIVE',
-          questionStartedAt: new Date()
+          questionStartedAt: countdownStart
         }
       });
       return NextResponse.json({ ok: true, session: updated });
@@ -116,7 +131,7 @@ export async function POST(req: NextRequest) {
         data: {
           currentQuestionIndex: nextIdx,
           status: 'QUESTION_ACTIVE',
-          questionStartedAt: new Date()
+          questionStartedAt: countdownStart
         }
       });
       return NextResponse.json({ ok: true, session: updated });

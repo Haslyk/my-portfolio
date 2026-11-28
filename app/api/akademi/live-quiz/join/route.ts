@@ -2,7 +2,12 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getPrismaAsync } from '@/lib/akademi/services/db';
 import { getAuthenticatedStudent } from '@/lib/akademi/services/sessionService';
-import { upsertParticipantForSession } from '@/lib/akademi/services/liveQuizDb';
+import { getStudentGroupKey } from '@/lib/akademi/services/progressService';
+import {
+  getSessionTargetGroup,
+  isStudentInTargetGroup,
+  upsertParticipantForSession
+} from '@/lib/akademi/services/liveQuizDb';
 import { invalidateLiveQuizStatusCache } from '@/lib/akademi/services/liveQuizCache';
 
 const joinSchema = z.object({
@@ -40,6 +45,21 @@ export async function POST(req: NextRequest) {
         {
           error: 'LOBBY_CLOSED',
           message: 'Yarışmaya girişler öğretmen tarafından kapatıldı.'
+        },
+        { status: 403 }
+      );
+    }
+
+    const targetGroup = await getSessionTargetGroup(prisma, session);
+    const studentGroupKey = getStudentGroupKey(
+      auth.student.classLevel,
+      auth.student.section
+    );
+    if (!isStudentInTargetGroup(studentGroupKey, targetGroup)) {
+      return NextResponse.json(
+        {
+          error: 'GROUP_RESTRICTED',
+          message: 'Bu yarışma yalnızca seçili sınıf/grup öğrencilerine açıktır.'
         },
         { status: 403 }
       );

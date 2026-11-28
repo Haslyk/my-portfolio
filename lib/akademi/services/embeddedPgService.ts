@@ -53,6 +53,7 @@ export async function createEmbeddedPostgresClient(options?: {
       "id" TEXT NOT NULL,
       "courseCode" TEXT NOT NULL,
       "weekOrder" INTEGER NOT NULL DEFAULT 0,
+      "targetGroup" TEXT NOT NULL DEFAULT 'ALL',
       "title" TEXT NOT NULL,
       "status" TEXT NOT NULL DEFAULT 'WAITING',
       "currentQuestionIndex" INTEGER NOT NULL DEFAULT 0,
@@ -82,6 +83,7 @@ export async function createEmbeddedPostgresClient(options?: {
       "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
       CONSTRAINT "LiveQuizAnswer_pkey" PRIMARY KEY ("id")
     );
+    ALTER TABLE "LiveQuizSession" ADD COLUMN IF NOT EXISTS "targetGroup" TEXT NOT NULL DEFAULT 'ALL';
     CREATE UNIQUE INDEX IF NOT EXISTS "LiveQuizAnswer_sessionId_studentId_questionIndex_key"
       ON "LiveQuizAnswer"("sessionId", "studentId", "questionIndex");
   `);

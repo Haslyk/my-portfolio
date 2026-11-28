@@ -119,6 +119,8 @@ export interface AuthenticatedStudent {
   firstName: string;
   lastName: string;
   studentNumber: string;
+  classLevel?: number | null;
+  section?: string | null;
   approvalStatus: string;
   allowedCourses: any;
   sessionId: string;
@@ -204,6 +206,8 @@ export async function getAuthenticatedStudent(
       firstName: session.student.firstName,
       lastName: session.student.lastName,
       studentNumber: session.student.studentNumber,
+      classLevel: (session.student as any).classLevel ?? null,
+      section: (session.student as any).section ?? null,
       approvalStatus,
       allowedCourses: (session.student as any).allowedCourses ?? null,
       sessionId: session.id,

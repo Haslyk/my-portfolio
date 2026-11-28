@@ -40,6 +40,7 @@ import {
 } from '@/lib/akademi/apiClient';
 import { CustomSelect } from '@/components/akademi/CustomSelect';
 import { AdminLiveQuizPanel } from '@/components/akademi/AdminLiveQuizPanel';
+import { AdminLiveQuizModal } from '@/components/akademi/AdminLiveQuizModal';
 import { AKADEMI_COURSES_CATALOG } from '@/lib/akademi/shared';
 
 const COURSE_TABS = [
@@ -123,6 +124,7 @@ export default function AkademiAdminPage() {
 
   // Registration Requests Modal State
   const [showRequestsModal, setShowRequestsModal] = useState<boolean>(false);
+  const [showQuizModal, setShowQuizModal] = useState<boolean>(false);
   const [selectedRequestIds, setSelectedRequestIds] = useState<string[]>([]);
   const [processingRequests, setProcessingRequests] = useState<boolean>(false);
 
@@ -733,6 +735,16 @@ export default function AkademiAdminPage() {
           </div>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setShowQuizModal(true)}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition shadow-sm"
+              title="Canlı Bilgi Yarışması Başlat"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Bilgi Yarışması</span>
+            </button>
+
             <button
               type="button"
               onClick={() => {
@@ -1366,7 +1378,19 @@ export default function AkademiAdminPage() {
           </section>
         )}
 
-        <AdminLiveQuizPanel courseCode={selectedCourse} />
+        <AdminLiveQuizPanel
+          courseCode={selectedCourse}
+          onOpenCreateModal={() => setShowQuizModal(true)}
+        />
+
+        <AdminLiveQuizModal
+          open={showQuizModal}
+          defaultCourseCode={selectedCourse}
+          onClose={() => setShowQuizModal(false)}
+          onCreated={(createdCourse) => {
+            setSelectedCourse(createdCourse);
+          }}
+        />
 
         {/* Clean Student Progress Table */}
         <section className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">

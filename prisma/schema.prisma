@@ -200,6 +200,7 @@ model LiveQuizSession {
   id                   String                @id @default(uuid())
   courseCode           String
   weekOrder            Int                   @default(0) // 0 = Genel Özet, 1..5 = Hafta
+  targetGroup          String                @default("ALL") // "ALL" | "1" | "2" | "1-A" | "1-B" | "2-A" | "2-B"
   title                String
   status               String                @default("LOBBY_OPEN") // "LOBBY_OPEN" | "LOBBY_CLOSED" | "QUESTION_ACTIVE" | "QUESTION_RESULTS" | "FINISHED"
   currentQuestionIndex Int                   @default(0)

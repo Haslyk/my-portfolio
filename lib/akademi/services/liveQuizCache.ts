@@ -2,6 +2,7 @@ export interface LiveQuizStatusSnapshot {
   active: boolean;
   sessionId: string | null;
   status: string | null;
+  targetGroup: string;
   currentQuestionIndex: number;
   participantCount: number;
   answeredCount: number;

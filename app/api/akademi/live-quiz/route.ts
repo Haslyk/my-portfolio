@@ -6,7 +6,10 @@ import {
 } from '@/lib/akademi/services/sessionService';
 import { getLiveQuizQuestions } from '@/lib/akademi/liveQuizBank';
 import { formatDurationMsTr } from '@/app/api/akademi/leaderboard/route';
-import { getParticipantsForSession } from '@/lib/akademi/services/liveQuizDb';
+import {
+  getParticipantsForSession,
+  getSessionTargetGroup
+} from '@/lib/akademi/services/liveQuizDb';
 
 function computeRankedBoard(
   participantIds: string[],
@@ -85,12 +88,14 @@ export async function GET(req: NextRequest) {
     const questions = getLiveQuizQuestions(courseCode, session.weekOrder);
     const currentQ = questions[session.currentQuestionIndex] || null;
 
-    const [participants, answers]: [any[], any[]] = await Promise.all([
-      getParticipantsForSession(prisma, session.id),
-      (prisma as any).liveQuizAnswer.findMany({
-        where: { sessionId: session.id }
-      })
-    ]);
+    const [participants, answers, targetGroup]: [any[], any[], string] =
+      await Promise.all([
+        getParticipantsForSession(prisma, session.id),
+        (prisma as any).liveQuizAnswer.findMany({
+          where: { sessionId: session.id }
+        }),
+        getSessionTargetGroup(prisma, session)
+      ]);
 
     const allStudentIds = Array.from(
       new Set([
@@ -178,6 +183,7 @@ export async function GET(req: NextRequest) {
         id: session.id,
         courseCode: session.courseCode,
         weekOrder: session.weekOrder,
+        targetGroup,
         title: session.title,
         status: session.status,
         currentQuestionIndex: session.currentQuestionIndex,
