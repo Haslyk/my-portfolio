@@ -233,7 +233,8 @@ export async function GET(req: NextRequest) {
           }
         : null,
       top3Fastest,
-      leaderboard
+      leaderboard,
+      serverNow: Date.now()
     });
   } catch (err) {
     console.error('Live quiz GET error:', err);

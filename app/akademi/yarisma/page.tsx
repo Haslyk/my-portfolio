@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, Suspense } from 'react';
+import React, { useState, useEffect, useRef, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -91,8 +91,9 @@ function YarismaContent() {
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  // 3-2-1 countdown before question unlocks
+  // 3-2-1 countdown before question unlocks (compensated for client/server clock skew)
   const [countdownSec, setCountdownSec] = useState<number>(0);
+  const clockOffsetMsRef = useRef<number>(0);
 
   // Final calculating -> full list -> animated podium
   const [calculatingFinal, setCalculatingFinal] = useState(false);
@@ -108,6 +109,9 @@ function YarismaContent() {
       const res = await apiFetch<any>(
         `/api/akademi/live-quiz?course=${encodeURIComponent(code)}`
       );
+      if (typeof res?.serverNow === 'number') {
+        clockOffsetMsRef.current = res.serverNow - Date.now();
+      }
       setData(res);
       setErrorMsg(null);
     } catch (err: any) {
@@ -160,11 +164,12 @@ function YarismaContent() {
     }
     const targetMs = new Date(session.questionStartedAt).getTime();
     const updateTick = () => {
-      const diff = targetMs - Date.now();
+      const estimatedServerNow = Date.now() + clockOffsetMsRef.current;
+      const diff = targetMs - estimatedServerNow;
       if (diff <= 0) {
         setCountdownSec(0);
       } else {
-        setCountdownSec(Math.ceil(diff / 1000));
+        setCountdownSec(Math.min(3, Math.ceil(diff / 1000)));
       }
     };
     updateTick();
