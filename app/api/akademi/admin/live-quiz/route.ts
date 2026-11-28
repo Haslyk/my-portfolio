@@ -4,7 +4,10 @@ import { getPrismaAsync } from '@/lib/akademi/services/db';
 import { getAuthenticatedAdmin } from '@/lib/akademi/services/sessionService';
 import { getLiveQuizQuestions } from '@/lib/akademi/liveQuizBank';
 import { invalidateLiveQuizStatusCache } from '@/lib/akademi/services/liveQuizCache';
-import { setSessionTargetGroup } from '@/lib/akademi/services/liveQuizDb';
+import {
+  deleteSessionCascade,
+  setSessionTargetGroup
+} from '@/lib/akademi/services/liveQuizDb';
 
 const actionSchema = z.object({
   courseCode: z.enum(['ag-temelleri', 'pc-donanimi', 'gorsel-programlama']),
@@ -14,7 +17,8 @@ const actionSchema = z.object({
     'START_QUESTION',
     'SHOW_RESULTS',
     'NEXT_QUESTION',
-    'FINISH'
+    'FINISH',
+    'DELETE'
   ]),
   weekOrder: z.number().int().min(0).max(5).optional(),
   targetGroup: z.string().optional(),
@@ -86,6 +90,12 @@ export async function POST(req: NextRequest) {
     }
 
     const questions = getLiveQuizQuestions(courseCode, session.weekOrder);
+
+    if (action === 'DELETE') {
+      await deleteSessionCascade(prisma, session.id);
+      invalidateLiveQuizStatusCache(courseCode);
+      return NextResponse.json({ ok: true, deletedId: session.id });
+    }
 
     if (action === 'CLOSE_LOBBY') {
       const updated = await (prisma as any).liveQuizSession.update({

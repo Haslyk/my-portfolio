@@ -4,610 +4,610 @@ export const GP_LIVE_QUESTIONS: LiveQuizQuestion[] = [
   // ================= HAFTA 1 (10 Soru) =================
   {
     id: 'gp-w1-1', weekOrder: 1,
-    prompt: 'UserForm üzerindeki bir CommandButton’ın ekranda görünen yazısını kod ile değiştirmek için hangi özellik kullanılır?',
+    prompt: 'Çalışma zamanında (runtime) bir CommandButton’ın ekranda görünen yazısını değiştirmek için hangi özellik güncellenir?',
     options: [
       { id: 'A', text: 'Name' },
       { id: 'B', text: 'Caption' },
       { id: 'C', text: 'Value' },
-      { id: 'D', text: 'ListIndex' }
+      { id: 'D', text: 'Tag' }
     ],
     correctOption: 'B',
-    explanation: 'Name kod içindeki kimlik adıdır; görünen metin için Caption kullanılır.'
+    explanation: 'Name tasarım/kod kimliğidir (çalışma zamanında değiştirilmez); görünen metin Caption özelliğidir.'
   },
   {
     id: 'gp-w1-2', weekOrder: 1,
-    prompt: 'Kullanıcıdan klavyeyle ad veya sayı girişi almak için UserForm üzerine hangi bileşen yerleştirilir?',
+    prompt: 'Kullanıcıdan klavye ile veri girişi almak istediğimizde Label yerine neden TextBox tercih ederiz?',
     options: [
-      { id: 'A', text: 'Label' },
-      { id: 'B', text: 'TextBox' },
-      { id: 'C', text: 'CommandButton' },
-      { id: 'D', text: 'Image' }
+      { id: 'A', text: 'Label yalnızca metin/sonuç gösterir, kullanıcı doğrudan üzerine yazamaz.' },
+      { id: 'B', text: 'Label yalnızca sayısal değerleri gösterebilir.' },
+      { id: 'C', text: 'TextBox’ın arka plan rengi değiştirilemez.' },
+      { id: 'D', text: 'Label olay yordamı içinde güncellenemez.' }
     ],
-    correctOption: 'B',
-    explanation: 'TextBox metin/veri girişi içindir; Label ise yalnızca bilgi gösterir.'
+    correctOption: 'A',
+    explanation: 'TextBox etkileşimli girdi kutusudur; Label ise kullanıcıya bilgi/etiket göstermek içindir.'
   },
   {
     id: 'gp-w1-3', weekOrder: 1,
-    prompt: 'lblSonuc.Caption = "Merhaba " & txtAd.Value kodunda txtAd = "Ali" ise sonuç ne olur?',
+    prompt: 'txtAd.Value = "Ece" iken lblSonuc.Caption = "Hoş geldin " & Trim(txtAd.Value) & "!" kodunun çıktısı nedir?',
     options: [
-      { id: 'A', text: 'MerhabaAli' },
-      { id: 'B', text: 'Merhaba Ali' },
-      { id: 'C', text: 'Merhaba txtAd' },
-      { id: 'D', text: 'Hata verir' }
+      { id: 'A', text: 'Hoş geldinEce!' },
+      { id: 'B', text: 'Hoş geldin Ece!' },
+      { id: 'C', text: 'Hoş geldin txtAd!' },
+      { id: 'D', text: 'Hoş geldin "Ece"!' }
     ],
     correctOption: 'B',
-    explanation: '"Merhaba " sonundaki boşlukla birlikte "Ali" metnini & operatörü birleştirir.'
+    explanation: '"Hoş geldin " sonundaki boşluk korunur, Trim("Ece") ile birleşir ve sonuna "!" eklenir.'
   },
   {
     id: 'gp-w1-4', weekOrder: 1,
-    prompt: 'VBA kod penceresinde Name özelliği ile Caption özelliği arasındaki fark nedir?',
+    prompt: 'Properties penceresinde bir bileşenin "(Name)" ve "Caption" özellikleri arasındaki temel fark nedir?',
     options: [
-      { id: 'A', text: 'Name bileşenin kod içindeki adıdır; Caption ekranda görünen başlığıdır.' },
-      { id: 'B', text: 'İkisi de yalnızca butonun rengini değiştirir.' },
-      { id: 'C', text: 'Name boşluk içerebilir, Caption içeremez.' },
-      { id: 'D', text: 'Caption yalnızca sayısal değer alır.' }
+      { id: 'A', text: 'Name kodda referans verilen kimliktir; Caption kullanıcının formda gördüğü metindir.' },
+      { id: 'B', text: 'Name çalışma zamanında değiştirilebilir, Caption sadece tasarım anında değişir.' },
+      { id: 'C', text: 'Name Türkçe karakter ve boşluk alabilir, Caption alamaz.' },
+      { id: 'D', text: 'İkisi de aynı işlevi görür, sadece biri büyük harfle yazılır.' }
     ],
     correctOption: 'A',
-    explanation: 'Kodda btnGoster.Caption = "Tamam" yazarken btnGoster Name, "Tamam" Caption’dır.'
+    explanation: 'Kodda btnKaydet.Caption = "Kaydet" yazarken btnKaydet Name, "Kaydet" ise Caption’dır.'
   },
   {
     id: 'gp-w1-5', weekOrder: 1,
-    prompt: 'Aşağıdaki VBA bileşen adlarından hangisi geçerli ve iyi bir adlandırma örneğidir?',
+    prompt: 'Aşağıdaki VBA kontrol adlarından hangisi sözdizimi kurallarına göre GEÇERLİDİR?',
     options: [
-      { id: 'A', text: 'txtOgrenciAd' },
-      { id: 'B', text: 'txt Öğrenci Adı' },
-      { id: 'C', text: '1txtAd' },
-      { id: 'D', text: 'buton-goster!' }
+      { id: 'A', text: '1_txtAd' },
+      { id: 'B', text: 'txt Ogrenci' },
+      { id: 'C', text: 'txtOgrenci_Ad' },
+      { id: 'D', text: 'txt-Ogrenci!' }
     ],
-    correctOption: 'A',
-    explanation: 'VBA adları harfle başlamalı, boşluk ve özel karakter içermemelidir.'
+    correctOption: 'C',
+    explanation: 'VBA tanımlayıcıları harfle başlamalı; boşluk, tire (-) ve ünlem (!) içermemelidir. Alt çizgi (_) geçerlidir.'
   },
   {
     id: 'gp-w1-6', weekOrder: 1,
-    prompt: 'Bir Label’ın yazı rengini yeşil yapmak için hangi atama doğrudur?',
+    prompt: 'Bir Label’ın yazı rengini kırmızı, zemin rengini sarı yapmak için hangi iki özellik kullanılmalıdır?',
     options: [
-      { id: 'A', text: 'lblSonuc.ForeColor = vbGreen' },
-      { id: 'B', text: 'lblSonuc.Caption = vbGreen' },
-      { id: 'C', text: 'lblSonuc.Name = "Green"' },
-      { id: 'D', text: 'lblSonuc.Font.Size = vbGreen' }
+      { id: 'A', text: 'FontColor ve FillColor' },
+      { id: 'B', text: 'ForeColor ve BackColor' },
+      { id: 'C', text: 'TextColor ve BgColor' },
+      { id: 'D', text: 'CaptionColor ve BorderColor' }
     ],
-    correctOption: 'A',
-    explanation: 'Yazı rengi ForeColor, arka plan rengi BackColor ile değiştirilir.'
+    correctOption: 'B',
+    explanation: 'VBA UserForm kontrollerinde yazı rengi ForeColor, arka plan rengi BackColor özelliğidir.'
   },
   {
     id: 'gp-w1-7', weekOrder: 1,
-    prompt: 'Kullanıcıya açılır pencere ile kısa bilgi mesajı göstermek için hangi komut kullanılır?',
+    prompt: 'VBA’da kullanıcıya "Kayıt tamamlandı" uyarısı göstermek için kullanılan standart diyalog komutu hangisidir?',
     options: [
-      { id: 'A', text: 'MsgBox' },
-      { id: 'B', text: 'InputLabel' },
-      { id: 'C', text: 'ShowText' },
-      { id: 'D', text: 'Dim' }
+      { id: 'A', text: 'InputBox' },
+      { id: 'B', text: 'MsgBox' },
+      { id: 'C', text: 'AlertBox' },
+      { id: 'D', text: 'Debug.Print' }
     ],
-    correctOption: 'A',
-    explanation: 'MsgBox ekranda uyarı/bilgi penceresi açar.'
+    correctOption: 'B',
+    explanation: 'MsgBox kullanıcıya pencere açar; InputBox veri alır, Debug.Print Immediate penceresine yazar.'
   },
   {
     id: 'gp-w1-8', weekOrder: 1,
-    prompt: 'UserForm tasarımında "btnTamam" butonuna basıldığında çalışacak olay yordamı hangisidir?',
+    prompt: 'Adı "btnHesapla" olan bir CommandButton’a tıklandığında çalışacak olay yordamının doğru imzası hangisidir?',
     options: [
-      { id: 'A', text: 'Private Sub btnTamam_Click()' },
-      { id: 'B', text: 'Private Sub btnTamam_Dim()' },
-      { id: 'C', text: 'Private Sub Click_btnTamam()' },
-      { id: 'D', text: 'Public Text btnTamam()' }
+      { id: 'A', text: 'Private Sub Click_btnHesapla()' },
+      { id: 'B', text: 'Private Sub btnHesapla_Click()' },
+      { id: 'C', text: 'Private Function btnHesapla_Click()' },
+      { id: 'D', text: 'Sub btnHesapla.OnClick()' }
     ],
-    correctOption: 'A',
-    explanation: 'Olay yordamları KontrolAdı_OlayAdı() biçiminde adlandırılır.'
+    correctOption: 'B',
+    explanation: 'Olay yordamları KontrolAdi_OlayAdi() şeklinde ve Sub olarak tanımlanır.'
   },
   {
     id: 'gp-w1-9', weekOrder: 1,
-    prompt: 'TextBox başındaki ve sonundaki gereksiz boşlukları temizlemek için hangi fonksiyon kullanılır?',
+    prompt: 'Trim("   Ahmet   ") ifadesi ne döndürür ve ortadaki boşluklara ne olur?',
     options: [
-      { id: 'A', text: 'Trim' },
-      { id: 'B', text: 'CLng' },
-      { id: 'C', text: 'MsgBox' },
-      { id: 'D', text: 'BackColor' }
+      { id: 'A', text: 'Yalnızca baştaki ve sondaki boşlukları siler; iki kelime arasındaki boşluğa dokunmaz.' },
+      { id: 'B', text: 'Metindeki tüm boşlukları (kelime arası dahil) siler.' },
+      { id: 'C', text: 'Yalnızca metnin sonundaki boşlukları siler.' },
+      { id: 'D', text: 'Metni büyük harfe çevirir.' }
     ],
     correctOption: 'A',
-    explanation: 'Trim(metin) baş ve sondaki boşlukları siler.'
+    explanation: 'Trim baş ve sondaki boşlukları temizler (LTrim sadece sol, RTrim sadece sağ); kelime arası boşluk kalır.'
   },
   {
     id: 'gp-w1-10', weekOrder: 1,
-    prompt: 'VBA kodlarında tek tırnak (\') ile başlayan satırlar ne işe yarar?',
+    prompt: 'VBA’da bir satırın ortasından itibaren açıklama (yorum) eklemek için hangi karakter kullanılır?',
     options: [
-      { id: 'A', text: 'Açıklama (yorum) satırıdır, çalıştırılmaz.' },
-      { id: 'B', text: 'Değişken tanımlar.' },
-      { id: 'C', text: 'Formu kapatır.' },
-      { id: 'D', text: 'Hata fırlatır.' }
+      { id: 'A', text: '// (çift eğik çizgi)' },
+      { id: 'B', text: '# (diyez)' },
+      { id: 'C', text: '\' (tek tırnak)' },
+      { id: 'D', text: '/* ... */' }
     ],
-    correctOption: 'A',
-    explanation: 'Tek tırnak kodun anlaşılması için yazılan yorumları belirtir.'
+    correctOption: 'C',
+    explanation: 'VBA’da tek tırnak (\') karakterinden sonraki kısım satır sonuna kadar yorum sayılır.'
   },
 
   // ================= HAFTA 2 (10 Soru) =================
   {
     id: 'gp-w2-1', weekOrder: 2,
-    prompt: 'a = "10" ve b = "5" (String) iken MsgBox a & b ifadesinin çıktısı nedir?',
+    prompt: 'Dim a As String, b As String: a = "12": b = "8" iken MsgBox a & b ve MsgBox CLng(a) + CLng(b) sırasıyla ne gösterir?',
     options: [
-      { id: 'A', text: '15' },
-      { id: 'B', text: '105' },
-      { id: 'C', text: '50' },
-      { id: 'D', text: '10 + 5' }
+      { id: 'A', text: '20 ve 128' },
+      { id: 'B', text: '128 ve 20' },
+      { id: 'C', text: '128 ve 128' },
+      { id: 'D', text: '20 ve 20' }
     ],
     correctOption: 'B',
-    explanation: '& operatörü toplama değil metin birleştirme yapar.'
+    explanation: '& operatörü metin birleştirir ("128"), CLng ile sayıya çevrilip + ile toplanınca 20 olur.'
   },
   {
     id: 'gp-w2-2', weekOrder: 2,
-    prompt: 'Birim fiyat (ör. 19.75 TL) gibi ondalıklı sayıları saklamak için hangi VBA veri türü uygundur?',
+    prompt: '19.75 TL gibi kuruşlu fiyatları hassasiyet kaybı olmadan saklamak için hangi değişken türü seçilmelidir?',
     options: [
       { id: 'A', text: 'Long' },
-      { id: 'B', text: 'Double' },
-      { id: 'C', text: 'Boolean' },
-      { id: 'D', text: 'String' }
-    ],
-    correctOption: 'B',
-    explanation: 'Long tam sayıları, Double ise ondalıklı sayıları tutar.'
-  },
-  {
-    id: 'gp-w2-3', weekOrder: 2,
-    prompt: 'TextBox’tan okunan "12" metnini tam sayıya çevirmek için hangi fonksiyon kullanılır?',
-    options: [
-      { id: 'A', text: 'CStr' },
-      { id: 'B', text: 'CLng' },
-      { id: 'C', text: 'Trim' },
-      { id: 'D', text: 'IsNumeric' }
-    ],
-    correctOption: 'B',
-    explanation: 'CLng metni Long (tam sayı) türüne dönüştürür.'
-  },
-  {
-    id: 'gp-w2-4', weekOrder: 2,
-    prompt: 'Yalnızca True veya False değerlerini tutabilen veri türü hangisidir?',
-    options: [
-      { id: 'A', text: 'Boolean' },
-      { id: 'B', text: 'String' },
-      { id: 'C', text: 'Long' },
-      { id: 'D', text: 'Double' }
-    ],
-    correctOption: 'A',
-    explanation: 'Mantıksal doğru/yanlış durumları Boolean değişkenlerde tutulur.'
-  },
-  {
-    id: 'gp-w2-5', weekOrder: 2,
-    prompt: 'Modülün en üstüne "Option Explicit" yazmanın amacı nedir?',
-    options: [
-      { id: 'A', text: 'Tüm değişkenlerin Dim/Const ile tanımlanmasını zorunlu kılarak yazım hatalarını önlemek' },
-      { id: 'B', text: 'Formun arka plan rengini otomatik değiştirmek' },
-      { id: 'C', text: 'Döngüleri iki kat hızlandırmak' },
-      { id: 'D', text: 'Excel dosyasını şifrelemek' }
-    ],
-    correctOption: 'A',
-    explanation: 'Option Explicit tanımsız değişken kullanımını derleme/çalışma öncesinde yakalar.'
-  },
-  {
-    id: 'gp-w2-6', weekOrder: 2,
-    prompt: 'Kod boyunca değeri hiç değişmeyecek %10 KDV oranı nasıl tanımlanmalıdır?',
-    options: [
-      { id: 'A', text: 'Const KDV_ORANI As Double = 0.1' },
-      { id: 'B', text: 'Dim KDV_ORANI As Boolean' },
-      { id: 'C', text: 'MsgBox KDV = 0.1' },
-      { id: 'D', text: 'Set KDV = 0.1' }
-    ],
-    correctOption: 'A',
-    explanation: 'Sabit değerler Const ile tanımlanır.'
-  },
-  {
-    id: 'gp-w2-7', weekOrder: 2,
-    prompt: 'Sayısal bir sonucu metinle birleştirip Label’a yazdırırken sayısal değeri metne çeviren fonksiyon hangisidir?',
-    options: [
-      { id: 'A', text: 'CStr' },
-      { id: 'B', text: 'CDbl' },
-      { id: 'C', text: 'CLng' },
-      { id: 'D', text: 'IsNumeric' }
-    ],
-    correctOption: 'A',
-    explanation: 'CStr (Convert to String) sayıyı metne çevirir.'
-  },
-  {
-    id: 'gp-w2-8', weekOrder: 2,
-    prompt: 'fiyat = 12.5 ve adet = 4 ise tutar = fiyat * adet sonucu nedir?',
-    options: [
-      { id: 'A', text: '50' },
-      { id: 'B', text: '16.5' },
-      { id: 'C', text: '12.54' },
-      { id: 'D', text: '48' }
-    ],
-    correctOption: 'A',
-    explanation: '12.5 × 4 = 50 olur.'
-  },
-  {
-    id: 'gp-w2-9', weekOrder: 2,
-    prompt: 'Ondalıklı bir sayıyı CLng ile tam sayıya çevirirsek ne olur?',
-    options: [
-      { id: 'A', text: 'En yakın tam sayıya yuvarlanır (ondalık kısım kaybolur).' },
-      { id: 'B', text: 'Metne dönüşür.' },
-      { id: 'C', text: 'Her zaman 0 olur.' },
-      { id: 'D', text: 'Ondalık kısım iki katına çıkar.' }
-    ],
-    correctOption: 'A',
-    explanation: 'CLng yalnızca tam sayı tutar; kuruşlu fiyatlar için CDbl kullanılmalıdır.'
-  },
-  {
-    id: 'gp-w2-10', weekOrder: 2,
-    prompt: '"Ayşe Yılmaz" gibi metinsel veriler hangi veri türünde saklanır?',
-    options: [
-      { id: 'A', text: 'String' },
-      { id: 'B', text: 'Long' },
+      { id: 'B', text: 'Integer' },
       { id: 'C', text: 'Double' },
       { id: 'D', text: 'Boolean' }
     ],
+    correctOption: 'C',
+    explanation: 'Integer ve Long yalnızca tam sayı tutar; ondalıklı sayılar için Double kullanılır.'
+  },
+  {
+    id: 'gp-w2-3', weekOrder: 2,
+    prompt: 'txtAdet.Value değerini tam sayıya çevirmek ve ondalıklı sayıya çevirmek için kullanılan iki fonksiyon sırasıyla hangileridir?',
+    options: [
+      { id: 'A', text: 'CStr ve Trim' },
+      { id: 'B', text: 'CLng ve CDbl' },
+      { id: 'C', text: 'IsNumeric ve Val' },
+      { id: 'D', text: 'CDbl ve CStr' }
+    ],
+    correctOption: 'B',
+    explanation: 'CLng Long (tam sayı) türüne, CDbl Double (ondalıklı sayı) türüne dönüştürür.'
+  },
+  {
+    id: 'gp-w2-4', weekOrder: 2,
+    prompt: 'Dim gecerliMi As Boolean tanımlamasında bu değişken hangi değerleri alabilir?',
+    options: [
+      { id: 'A', text: 'Yalnızca True veya False' },
+      { id: 'B', text: '"Evet" veya "Hayır" metinlerini' },
+      { id: 'C', text: '0 ile 255 arası tam sayıları' },
+      { id: 'D', text: 'Herhangi bir nesne referansını' }
+    ],
     correctOption: 'A',
-    explanation: 'Metin (karakter dizisi) verileri String türünde tutulur.'
+    explanation: 'Boolean veri türü mantıksal True/False değerlerini saklar.'
+  },
+  {
+    id: 'gp-w2-5', weekOrder: 2,
+    prompt: 'Kod modülünün en üstüne "Option Explicit" yazılmadığında ne gibi bir risk ortaya çıkar?',
+    options: [
+      { id: 'A', text: 'Yanlış yazılan bir değişken adı (ör. toplm) hata vermeden yeni boş değişken gibi davranır ve hesaplama bozulur.' },
+      { id: 'B', text: 'UserForm üzerindeki tüm butonlar devre dışı kalır.' },
+      { id: 'C', text: 'MsgBox fonksiyonu hiç çalışmaz.' },
+      { id: 'D', text: 'Döngüler sonsuz döngüye girer.' }
+    ],
+    correctOption: 'A',
+    explanation: 'Option Explicit değişkenlerin Dim/Const ile tanımlanmasını zorunlu kılarak yazım hatalarını yakalar.'
+  },
+  {
+    id: 'gp-w2-6', weekOrder: 2,
+    prompt: 'Program boyunca değişmeyecek KDV oranını sabit olarak tanımlamanın doğru yolu hangisidir?',
+    options: [
+      { id: 'A', text: 'Dim KDV As Double = 0.2' },
+      { id: 'B', text: 'Const KDV As Double = 0.2' },
+      { id: 'C', text: 'Static KDV = 0.2' },
+      { id: 'D', text: 'Set KDV As Double = 0.2' }
+    ],
+    correctOption: 'B',
+    explanation: 'VBA’da sabitler Const ile tanımlanır ve aynı satırda değer atanır.'
+  },
+  {
+    id: 'gp-w2-7', weekOrder: 2,
+    prompt: 'Dim toplam As Double = 45.5 değerini "Toplam: 45.5 TL" şeklinde Label’a yazarken sayıyı açıkça metne çeviren fonksiyon hangisidir?',
+    options: [
+      { id: 'A', text: 'CDbl(toplam)' },
+      { id: 'B', text: 'CLng(toplam)' },
+      { id: 'C', text: 'CStr(toplam)' },
+      { id: 'D', text: 'IsNumeric(toplam)' }
+    ],
+    correctOption: 'C',
+    explanation: 'CStr (Convert to String) sayısal ifadeyi metne dönüştürür.'
+  },
+  {
+    id: 'gp-w2-8', weekOrder: 2,
+    prompt: 'Dim x As Long: x = CLng(14.6) atamasından sonra x’in değeri kaç olur?',
+    options: [
+      { id: 'A', text: '14' },
+      { id: 'B', text: '14.6' },
+      { id: 'C', text: '15' },
+      { id: 'D', text: 'Tür uyuşmazlığı hatası verir' }
+    ],
+    correctOption: 'C',
+    explanation: 'CLng ondalıklı sayıyı en yakın tam sayıya yuvarlar (14.6 -> 15).'
+  },
+  {
+    id: 'gp-w2-9', weekOrder: 2,
+    prompt: 'Dim a As Long: Dim b As Double: a = 7: b = a / 2 işleminden sonra b’nin değeri kaçtır?',
+    options: [
+      { id: 'A', text: '3' },
+      { id: 'B', text: '3.5' },
+      { id: 'C', text: '4' },
+      { id: 'D', text: '14' }
+    ],
+    correctOption: 'B',
+    explanation: '/ operatörü ondalıklı bölme yapar ve b Double olduğu için 3.5 saklanır (tam bölme \\ olsaydı 3 olurdu).'
+  },
+  {
+    id: 'gp-w2-10', weekOrder: 2,
+    prompt: 'Aşağıdaki değişken tanımlarından hangisi VBA sözdiziminde doğrudur? (VBA’da Dim ile tek satırda birden çok değişken tanımlarken dikkat edilir)',
+    options: [
+      { id: 'A', text: 'Dim ad As String, soyad As String' },
+      { id: 'B', text: 'Dim String ad, soyad' },
+      { id: 'C', text: 'Var ad As String' },
+      { id: 'D', text: 'Dim ad = String' }
+    ],
+    correctOption: 'A',
+    explanation: 'VBA’da her değişkenin türü As Turu şeklinde açıkça belirtilmelidir.'
   },
 
   // ================= HAFTA 3 (10 Soru) =================
   {
     id: 'gp-w3-1', weekOrder: 3,
-    prompt: '0 ile 100 aralığı DIŞINDAKİ hatalı notları yakalamak için hangi mantıksal bağlaç doğru olur?',
+    prompt: '0 ile 100 aralığı DIŞINDAKİ geçersiz notları reddetmek için hangi koşul doğru yazılmıştır?',
     options: [
       { id: 'A', text: 'If puan < 0 And puan > 100 Then' },
       { id: 'B', text: 'If puan < 0 Or puan > 100 Then' },
       { id: 'C', text: 'If puan >= 0 Or puan <= 100 Then' },
-      { id: 'D', text: 'If Not puan = 50 Then' }
+      { id: 'D', text: 'If puan <> 0 And puan <> 100 Then' }
     ],
     correctOption: 'B',
-    explanation: 'Bir sayı aynı anda hem 0’dan küçük hem 100’den büyük olamayacağı için Or bağlacı kullanılır.'
+    explanation: 'Bir sayı aynı anda hem <0 hem >100 olamaz; aralık dışı kontrolünde Or bağlacı kullanılır.'
   },
   {
     id: 'gp-w3-2', weekOrder: 3,
-    prompt: 'Hatalı girdi tespit edildiğinde alt yordamın devamındaki hesaplamayı durdurmak için ne yazılır?',
+    prompt: 'Doğrulama bloğunda hatalı girdi yakalandığında kullanıcıyı uyarıp yordamın altındaki hesaplamalara geçmeden çıkmak için ne yazılır?',
     options: [
-      { id: 'A', text: 'End If' },
+      { id: 'A', text: 'End Sub' },
       { id: 'B', text: 'Exit Sub' },
-      { id: 'C', text: 'Next i' },
-      { id: 'D', text: 'Option Explicit' }
+      { id: 'C', text: 'Break' },
+      { id: 'D', text: 'Return' }
     ],
     correctOption: 'B',
-    explanation: 'Exit Sub çalışmakta olan Sub yordamını o noktada sonlandırır.'
+    explanation: 'Exit Sub yordamı erken sonlandırır; End Sub sadece yordam bloğunu kapatır.'
   },
   {
     id: 'gp-w3-3', weekOrder: 3,
-    prompt: '50 ve üzeri puanların geçer sayıldığı bir sistemde hangi karşılaştırma doğrudur?',
+    prompt: '50 ve üzeri puanların "Geçti", 50’nin altındakilerin "Kaldı" sayıldığı sistemde sınır değer olan 50 için hangisi doğrudur?',
     options: [
-      { id: 'A', text: 'If puan > 50 Then' },
-      { id: 'B', text: 'If puan >= 50 Then' },
-      { id: 'C', text: 'If puan <= 50 Then' },
-      { id: 'D', text: 'If puan <> 50 Then' }
+      { id: 'A', text: 'If puan > 50 Then "Geçti" Else "Kaldı"' },
+      { id: 'B', text: 'If puan >= 50 Then "Geçti" Else "Kaldı"' },
+      { id: 'C', text: 'If puan = 50 Then "Kaldı"' },
+      { id: 'D', text: 'If puan <= 50 Then "Geçti"' }
     ],
     correctOption: 'B',
-    explanation: '50 puanı da geçer olduğu için >= (büyük veya eşit) kullanılmalıdır.'
+    explanation: '50 puanı geçer nota dahil olduğu için >= 50 kullanılmalıdır.'
   },
   {
     id: 'gp-w3-4', weekOrder: 3,
-    prompt: 'Kullanıcının girdiği değerin sayıya dönüştürülebilir olup olmadığını kontrol eden VBA fonksiyonu hangisidir?',
+    prompt: 'Kullanıcı TextBox’a "75a" veya boş metin "" girdiğinde CLng/CDbl hatası almadan önce hangi kontrol yapılmalıdır?',
     options: [
-      { id: 'A', text: 'IsNumeric' },
-      { id: 'B', text: 'CStr' },
-      { id: 'C', text: 'Trim' },
-      { id: 'D', text: 'MsgBox' }
+      { id: 'A', text: 'If Not IsNumeric(Trim(txtNot.Value)) Then' },
+      { id: 'B', text: 'If CStr(txtNot.Value) = "" Then' },
+      { id: 'C', text: 'If CLng(txtNot.Value) = 0 Then' },
+      { id: 'D', text: 'If Trim(txtNot.Value) > 0 Then' }
     ],
     correctOption: 'A',
-    explanation: 'IsNumeric("abc") False, IsNumeric("75") True döndürür.'
+    explanation: 'IsNumeric sayıya çevrilemeyecek "75a" veya "" gibi değerlerde False döndürerek çökmeyi önler.'
   },
   {
     id: 'gp-w3-5', weekOrder: 3,
-    prompt: 'VBA’da "eşit değildir" karşılaştırma operatörü hangisidir?',
+    prompt: 'VBA’da iki değerin birbirine eşit OLMADIĞINI test eden operatör hangisidir?',
     options: [
-      { id: 'A', text: '<>' },
-      { id: 'B', text: '!=' },
-      { id: 'C', text: '=/=' },
-      { id: 'D', text: '><' }
+      { id: 'A', text: '!=' },
+      { id: 'B', text: '!==' },
+      { id: 'C', text: '<>' },
+      { id: 'D', text: '=/=' }
     ],
-    correctOption: 'A',
-    explanation: 'VBA’da eşit olmama durumu <> ile yazılır.'
+    correctOption: 'C',
+    explanation: 'VBA’da eşitsizlik operatörü <> işaretidir (!= C/JS dillerindedir).'
   },
   {
     id: 'gp-w3-6', weekOrder: 3,
-    prompt: 'If/ElseIf/Else yapısında puan = 90 ise ilk hangi dal doğru çıkar? (If >= 85 ... ElseIf >= 50 ... Else)',
+    prompt: 'If puan >= 85 Then harf = "AA" ElseIf puan >= 70 Then harf = "BB" ElseIf puan >= 50 Then harf = "CC" yapısında puan = 88 için sonuç nedir?',
     options: [
-      { id: 'A', text: 'İlk dal (>= 85) çalışır, diğer ElseIf dallarına geçilmez.' },
-      { id: 'B', text: 'Hem >= 85 hem >= 50 dalları birlikte çalışır.' },
-      { id: 'C', text: 'Yalnızca Else dalı çalışır.' },
-      { id: 'D', text: 'Kod hata verir.' }
+      { id: 'A', text: 'İlk dal (>= 85) çalışır ve harf = "AA" olur; diğer ElseIf dalları kontrol edilmez.' },
+      { id: 'B', text: 'Sırayla tüm dallar çalışacağı için en son harf = "CC" olur.' },
+      { id: 'C', text: 'Hem AA hem BB dalları çalıştığı için hata verir.' },
+      { id: 'D', text: 'Yalnızca ElseIf >= 70 dalı çalışır.' }
     ],
     correctOption: 'A',
-    explanation: 'If/ElseIf zincirinde ilk doğru koşulun bloğu çalışır ve blok sonlanır.'
+    explanation: 'If/ElseIf merdiveninde koşulu sağlayan ilk dal çalışır ve End If sonrasına geçilir.'
   },
   {
     id: 'gp-w3-7', weekOrder: 3,
-    prompt: 'IsNumeric("") ifadesinin (boş metin) VBA’daki sonucu nedir?',
+    prompt: 'Aşağıdaki ifadelerden hangisi VBA’da IsNumeric fonksiyonu için True döndürür?',
     options: [
-      { id: 'A', text: 'False (Boş metin sayı değildir)' },
-      { id: 'B', text: 'True (0 olarak sayılır)' },
-      { id: 'C', text: '100 döndürür' },
-      { id: 'D', text: 'Hata fırlatır' }
+      { id: 'A', text: 'IsNumeric("")' },
+      { id: 'B', text: 'IsNumeric("12a")' },
+      { id: 'C', text: 'IsNumeric(" -45.5 ")' },
+      { id: 'D', text: 'IsNumeric("True")' }
     ],
-    correctOption: 'A',
-    explanation: 'VBA’da boş metin "" IsNumeric için False verir.'
+    correctOption: 'C',
+    explanation: 'Başında/sonunda boşluk ve eksi işareti olsa bile geçerli sayı metinleri IsNumeric için True verir.'
   },
   {
     id: 'gp-w3-8', weekOrder: 3,
-    prompt: 'Vize (%40) ve Final (%60) ortalamasını doğru hesaplayan formül hangisidir?',
+    prompt: 'Vize (%40) ve Final (%60) ağırlıklarıyla ortalama hesaplanırken "vize * 40 + finalNot * 60 / 100" yazmak neden hatalıdır?',
     options: [
-      { id: 'A', text: 'vize * 0.4 + finalNot * 0.6' },
-      { id: 'B', text: '(vize + finalNot) / 4' },
-      { id: 'C', text: 'vize * 40 + finalNot * 60' },
-      { id: 'D', text: 'vize * 0.6 + finalNot * 0.4' }
+      { id: 'A', text: 'İşlem önceliği nedeniyle önce bölme yapılır; vize 40 ile çarpılmış olarak kalır.' },
+      { id: 'B', text: 'VBA’da / operatörü çalışmaz.' },
+      { id: 'C', text: 'Çarpma işlemi toplama işleminden sonra yapılır.' },
+      { id: 'D', text: 'Double değişkenler 100’e bölünemez.' }
     ],
     correctOption: 'A',
-    explanation: 'Ağırlıklı ortalama vize × 0.4 + final × 0.6 ile hesaplanır.'
+    explanation: 'Parantez olmadan yalnızca finalNot * 60 kısmı 100’e bölünür; doğrusu vize * 0.4 + finalNot * 0.6’dır.'
   },
   {
     id: 'gp-w3-9', weekOrder: 3,
-    prompt: 'puan >= 0 And puan <= 100 koşulu puan = 105 için hangi sonucu üretir?',
+    prompt: 'puan = 60 iken Not (puan < 50 Or puan > 100) ifadesinin sonucu nedir?',
     options: [
       { id: 'A', text: 'False' },
       { id: 'B', text: 'True' },
-      { id: 'C', text: '105' },
+      { id: 'C', text: '60' },
       { id: 'D', text: '0' }
     ],
-    correctOption: 'A',
-    explanation: 'And bağlacında iki koşul da doğru olmalıdır; 105 <= 100 yanlıştır.'
+    correctOption: 'B',
+    explanation: '(60 < 50 Or 60 > 100) False üretir; Not False ise True olur.'
   },
   {
     id: 'gp-w3-10', weekOrder: 3,
-    prompt: 'Çok satırlı bir If bloğunun sonunda mutlaka hangi ifade bulunmalıdır?',
+    prompt: 'İç içe (nested) iki çok satırlı If bloğu yazıldığında kapatma için ne gereklidir?',
     options: [
-      { id: 'A', text: 'End If' },
-      { id: 'B', text: 'End Sub' },
-      { id: 'C', text: 'Next' },
-      { id: 'D', text: 'Loop' }
+      { id: 'A', text: 'Tek bir End If yeterlidir.' },
+      { id: 'B', text: 'Her If bloğu için ayrı bir End If yazılmalıdır.' },
+      { id: 'C', text: 'İçteki If sadece Exit Sub ile kapatılır.' },
+      { id: 'D', text: 'Dıştaki If End Sub ile kapatılır.' }
     ],
-    correctOption: 'A',
-    explanation: 'Çok satırlı If blokları End If ile kapatılır.'
+    correctOption: 'B',
+    explanation: 'Her çok satırlı If bloğunun kendi eşleşen End If satırı bulunmalıdır.'
   },
 
   // ================= HAFTA 4 (10 Soru) =================
   {
     id: 'gp-w4-1', weekOrder: 4,
-    prompt: 'Excel’den ListBox’a ürünleri yükleyen butona 2. kez basıldığında ürünlerin çoğalmaması için döngüden önce ne çağrılmalıdır?',
+    prompt: 'ListBox’ı Excel sayfasından dolduran "Yenile" butonuna art arda basıldığında eski öğelerin tekrar eklenmesini önlemek için döngüden önce ne çağrılır?',
     options: [
       { id: 'A', text: 'lstUrunler.RemoveItem 0' },
-      { id: 'B', text: 'lstUrunler.Clear' },
-      { id: 'C', text: 'lstUrunler.ListIndex = 0' },
-      { id: 'D', text: 'Exit Sub' }
+      { id: 'B', text: 'lstUrunler.ListIndex = -1' },
+      { id: 'C', text: 'lstUrunler.Clear' },
+      { id: 'D', text: 'lstUrunler.ListCount = 0' }
     ],
-    correctOption: 'B',
-    explanation: 'Clear metodu eski öğeleri temizleyerek listenin mükerrer dolmasını önler.'
+    correctOption: 'C',
+    explanation: 'Clear tüm satırları siler; ListCount salt okunurdur ve RemoveItem 0 yalnızca ilk öğeyi siler.'
   },
   {
     id: 'gp-w4-2', weekOrder: 4,
-    prompt: 'ListBox üzerinde hiçbir öğe seçili değilken ListIndex değeri kaç olur?',
+    prompt: 'ListBox’ta 3 öğe varken ilk öğe seçilirse ListIndex kaç olur; hiçbir öğe seçili değilse kaç olur?',
     options: [
-      { id: 'A', text: '0' },
-      { id: 'B', text: '-1' },
-      { id: 'C', text: '1' },
-      { id: 'D', text: 'ListCount' }
+      { id: 'A', text: 'İlk öğe 1, seçim yoksa 0' },
+      { id: 'B', text: 'İlk öğe 0, seçim yoksa -1' },
+      { id: 'C', text: 'İlk öğe 0, seçim yoksa 3' },
+      { id: 'D', text: 'İlk öğe -1, seçim yoksa 0' }
     ],
     correctOption: 'B',
-    explanation: 'VBA ListBox indeksleri 0’dan başlar; seçim yokken ListIndex = -1 olur.'
+    explanation: 'ListBox 0-tabanlı indekslenir (0, 1, 2); seçim yokken ListIndex = -1 döndürür.'
   },
   {
     id: 'gp-w4-3', weekOrder: 4,
-    prompt: 'For i = 1 To 4 döngüsünde toplam = toplam + i işlemi sonunda toplam kaç olur? (Başlangıç: 0)',
+    prompt: 'toplam = 0: For i = 1 To 5 Step 2: toplam = toplam + i: Next i kodunun sonunda toplam kaç olur?',
     options: [
-      { id: 'A', text: '4' },
-      { id: 'B', text: '6' },
-      { id: 'C', text: '10' },
-      { id: 'D', text: '14' }
+      { id: 'A', text: '6' },
+      { id: 'B', text: '9' },
+      { id: 'C', text: '15' },
+      { id: 'D', text: '5' }
     ],
-    correctOption: 'C',
-    explanation: '1 + 2 + 3 + 4 = 10 olur.'
+    correctOption: 'B',
+    explanation: 'i sırasıyla 1, 3, 5 değerlerini alır: 1 + 3 + 5 = 9 olur.'
   },
   {
     id: 'gp-w4-4', weekOrder: 4,
-    prompt: 'Ödeme türü (Nakit / Kart) gibi yalnızca TEK bir seçeneğin seçilebildiği durumlarda hangi bileşen uygundur?',
-    options: [
-      { id: 'A', text: 'OptionButton' },
-      { id: 'B', text: 'CheckBox' },
-      { id: 'C', text: 'Label' },
-      { id: 'D', text: 'TextBox' }
-    ],
-    correctOption: 'A',
-    explanation: 'OptionButton aynı grup içinden yalnızca tek seçim yapılmasını sağlar.'
-  },
-  {
-    id: 'gp-w4-5', weekOrder: 4,
-    prompt: 'Birden fazla özelliğin aynı anda işaretlenebildiği (ekstra soslar gibi) durumlarda hangi bileşen kullanılır?',
+    prompt: 'Bir formda "Teslimat Türü: Kurye / Mağazadan Teslim" gibi birbirini dışlayan (tek seçimli) seçenekler için hangi kontrol grubu uygundur?',
     options: [
       { id: 'A', text: 'CheckBox' },
       { id: 'B', text: 'OptionButton' },
-      { id: 'C', text: 'CommandButton' },
-      { id: 'D', text: 'Shape' }
+      { id: 'C', text: 'ListBox' },
+      { id: 'D', text: 'Label' }
     ],
-    correctOption: 'A',
-    explanation: 'CheckBox birden çok bağımsız onay seçeneği için kullanılır.'
+    correctOption: 'B',
+    explanation: 'OptionButton aynı grupta yalnızca bir seçeneğin aktif kalmasına izin verir.'
+  },
+  {
+    id: 'gp-w4-5', weekOrder: 4,
+    prompt: 'Kullanıcının aynı anda hem "Hediye Paketi" hem "Hızlı Kargo" seçeneklerini işaretleyebilmesi için hangi kontrol kullanılmalıdır?',
+    options: [
+      { id: 'A', text: 'OptionButton' },
+      { id: 'B', text: 'CheckBox' },
+      { id: 'C', text: 'CommandButton' },
+      { id: 'D', text: 'TextBox' }
+    ],
+    correctOption: 'B',
+    explanation: 'CheckBox kontrolleri birbirinden bağımsızdır ve birden fazlası aynı anda işaretlenebilir.'
   },
   {
     id: 'gp-w4-6', weekOrder: 4,
-    prompt: 'ListBox içindeki toplam öğe sayısını veren özellik hangisidir?',
+    prompt: 'lstSepet ListBox’ındaki tüm öğeleri bir For döngüsüyle gezmek isteyen biri döngü sınırlarını nasıl yazmalıdır?',
     options: [
-      { id: 'A', text: 'ListCount' },
-      { id: 'B', text: 'ListIndex' },
-      { id: 'C', text: 'Caption' },
-      { id: 'D', text: 'Rows.Count' }
+      { id: 'A', text: 'For i = 1 To lstSepet.ListCount' },
+      { id: 'B', text: 'For i = 0 To lstSepet.ListCount - 1' },
+      { id: 'C', text: 'For i = 0 To lstSepet.ListCount' },
+      { id: 'D', text: 'For i = -1 To lstSepet.ListCount - 1' }
     ],
-    correctOption: 'A',
-    explanation: 'ListCount listedeki öğe sayısını döndürür.'
+    correctOption: 'B',
+    explanation: 'İndeks 0’dan başladığı için son geçerli indeks ListCount - 1’dir.'
   },
   {
     id: 'gp-w4-7', weekOrder: 4,
-    prompt: 'Seçili öğeyi silmeden önce ListIndex = -1 kontrolü yapılmazsa ne olur?',
+    prompt: 'Sil butonunda `If lstSepet.ListIndex = -1 Then Exit Sub` kontrolü unutulursa ve kullanıcı seçim yapmadan basarsa ne olur?',
     options: [
-      { id: 'A', text: 'RemoveItem -1 geçersiz indeks hatası verir ve kod durur.' },
-      { id: 'B', text: 'Listedeki son öğe otomatik silinir.' },
-      { id: 'C', text: 'Yeni öğe eklenir.' },
-      { id: 'D', text: 'Form kapanır.' }
+      { id: 'A', text: 'Listedeki ilk öğe silinir.' },
+      { id: 'B', text: 'RemoveItem(-1) çağrısı geçersiz indeks nedeniyle çalışma zamanı hatası verir.' },
+      { id: 'C', text: 'Listedeki son öğe silinir.' },
+      { id: 'D', text: 'Tüm liste temizlenir.' }
     ],
-    correctOption: 'A',
-    explanation: 'ListIndex = -1 iken RemoveItem çağrılmamalıdır.'
+    correctOption: 'B',
+    explanation: '-1 geçerli bir satır indeksi olmadığı için RemoveItem hata fırlatır.'
   },
   {
     id: 'gp-w4-8', weekOrder: 4,
-    prompt: 'ListBox’a yeni bir ürün eklemek için hangi metot kullanılır?',
+    prompt: 'ListBox’a yeni satır ekleyen metot ile seçili satırı kaldıran metot ikilisi hangisidir?',
     options: [
-      { id: 'A', text: 'AddItem' },
-      { id: 'B', text: 'InsertRow' },
-      { id: 'C', text: 'AppendText' },
-      { id: 'D', text: 'Push' }
+      { id: 'A', text: 'AddItem ve RemoveItem' },
+      { id: 'B', text: 'Append ve Delete' },
+      { id: 'C', text: 'Insert ve Clear' },
+      { id: 'D', text: 'Push ve Pop' }
     ],
     correctOption: 'A',
-    explanation: 'lstSepet.AddItem "Ürün" komutu listeye yeni satır ekler.'
+    explanation: 'VBA ListBox nesnesinde ekleme AddItem, indeksle silme RemoveItem ile yapılır.'
   },
   {
     id: 'gp-w4-9', weekOrder: 4,
-    prompt: 'For i = 2 To 10 Step 2 döngüsü kaç kez çalışır?',
+    prompt: 'For i = 10 To 2 Step -3 döngüsü hangi değerler için çalışır ve kaç kez döner?',
     options: [
-      { id: 'A', text: '5 kez (2, 4, 6, 8, 10)' },
-      { id: 'B', text: '9 kez' },
-      { id: 'C', text: '10 kez' },
-      { id: 'D', text: '2 kez' }
+      { id: 'A', text: '10, 7, 4 (3 kez)' },
+      { id: 'B', text: '10, 7, 4, 1 (4 kez)' },
+      { id: 'C', text: 'Hiç çalışmaz (0 kez)' },
+      { id: 'D', text: '10, 8, 6, 4, 2 (5 kez)' }
     ],
     correctOption: 'A',
-    explanation: 'Step 2 sayacı ikişer artırır: 2, 4, 6, 8, 10 -> 5 adım.'
+    explanation: 'Başlangıç 10’dan -3 adım ile 10, 7, 4 çalışır; bir sonraki 1 değeri 2’nin altına düştüğü için döngü biter.'
   },
   {
     id: 'gp-w4-10', weekOrder: 4,
-    prompt: 'Urunler sayfasındaki A sütununun son dolu satırını bulan klasik VBA ifadesi hangisidir?',
+    prompt: 'ws.Cells(ws.Rows.Count, 1).End(xlUp).Row ifadesinde "1" parametresi neyi temsil eder?',
     options: [
-      { id: 'A', text: 'ws.Cells(ws.Rows.Count, 1).End(xlUp).Row' },
-      { id: 'B', text: 'ws.Cells(1, 1).Clear' },
-      { id: 'C', text: 'ws.Rows.Count + 1' },
-      { id: 'D', text: 'lstUrunler.ListCount' }
+      { id: 'A', text: '1. satırı' },
+      { id: 'B', text: '1. sütunu (A sütunu)' },
+      { id: 'C', text: '1. çalışma sayfasını' },
+      { id: 'D', text: 'Başlık satırı sayısını' }
     ],
-    correctOption: 'A',
-    explanation: 'En alt satırdan yukarı çıkarak son dolu hücrenin satır numarasını verir.'
+    correctOption: 'B',
+    explanation: 'Cells(satır, sütun) yapısında ikinci parametre sütun numarasıdır; 1 = A sütunu.'
   },
 
   // ================= HAFTA 5 (10 Soru) =================
   {
     id: 'gp-w5-1', weekOrder: 5,
-    prompt: 'Kayıt Defteri’nde art arda eklenen kayıtların hep 2. satırın üzerine yazılmasını önlemek için yeni satır nasıl bulunur?',
+    prompt: 'Kayıt sayfasına yeni satır eklerken `sonSatir = ws.Cells(ws.Rows.Count, 1).End(xlUp).Row` bulunduktan sonra neden `sonSatir + 1` kullanılır?',
     options: [
-      { id: 'A', text: 'ws.Cells(ws.Rows.Count, 1).End(xlUp).Row + 1' },
-      { id: 'B', text: 'ws.Cells(1, 1).Row' },
-      { id: 'C', text: 'ws.Rows.Count - 1' },
-      { id: 'D', text: 'lstOzet.ListCount' }
+      { id: 'A', text: 'End(xlUp).Row en son dolu satırı verir; + 1 bir altındaki ilk boş satıra yazmak içindir.' },
+      { id: 'B', text: '1. sütunu B sütununa kaydırmak için.' },
+      { id: 'C', text: 'Her kayıtta araya boş bir satır bırakmak için.' },
+      { id: 'D', text: 'Sayfadaki toplam satır sayısını ikiye katlamak için.' }
     ],
     correctOption: 'A',
-    explanation: 'End(xlUp).Row en son dolu satırı verir; + 1 ile bir altındaki ilk boş satır bulunur.'
+    explanation: 'sonSatir dolu son kaydın satırıdır; üzerine yazmamak için sonSatir + 1 hedeflenir.'
   },
   {
     id: 'gp-w5-2', weekOrder: 5,
-    prompt: 'Kullanıcı bir TextBox’ın içine tıklayıp odaklandığında rehber mesajı göstermek için hangi olay kullanılır?',
+    prompt: 'Kullanıcı bir TextBox’a tıklayıp odaklandığında çalışan olay ile başka bir kontrole geçtiğinde çalışan olay sırasıyla hangileridir?',
     options: [
-      { id: 'A', text: 'Enter' },
-      { id: 'B', text: 'Exit' },
-      { id: 'C', text: 'Clear' },
-      { id: 'D', text: 'RemoveItem' }
+      { id: 'A', text: 'Focus ve Blur' },
+      { id: 'B', text: 'Enter ve Exit' },
+      { id: 'C', text: 'Click ve DoubleClick' },
+      { id: 'D', text: 'KeyDown ve KeyUp' }
     ],
-    correctOption: 'A',
-    explanation: 'Enter olayı kontrole odaklanıldığında, Exit ise kontrolden çıkıldığında çalışır.'
+    correctOption: 'B',
+    explanation: 'VBA UserForm kontrollerinde odak alma Enter, odaktan ayrılma Exit olayıdır.'
   },
   {
     id: 'gp-w5-3', weekOrder: 5,
-    prompt: 'Bir kayıt sayfasına eklendikten sonra TextBox kutularının temizlenmesi neden önemlidir?',
+    prompt: 'Kayıt eklendikten sonra `txtAd.Value = ""` yapılmasının temel amacı nedir?',
     options: [
-      { id: 'A', text: 'Yeni kayıt için hazır hale getirmek ve aynı kaydın yanlışlıkla tekrar eklenmesini önlemek için' },
-      { id: 'B', text: 'Excel sayfasındaki önceki satırları silmek için' },
-      { id: 'C', text: 'Option Explicit hatasını kapatmak için' },
-      { id: 'D', text: 'Formun arka plan rengini sıfırlamak için' }
+      { id: 'A', text: 'Excel sayfasındaki az önce yazılan hücreyi temizlemek' },
+      { id: 'B', text: 'Yeni kayıt için alanı hazırlamak ve yanlışlıkla aynı verinin tekrar kaydedilmesini önlemek' },
+      { id: 'C', text: 'Değişken bellek alanını sıfırlamak' },
+      { id: 'D', text: 'Option Explicit denetimini yeniden başlatmak' }
     ],
-    correctOption: 'A',
-    explanation: 'Kayıt sonrası giriş kutularını boşaltmak veri doğruluğunu korur.'
+    correctOption: 'B',
+    explanation: 'Form giriş kutularının sıfırlanması kullanıcı deneyimini iyileştirir ve mükerrer kaydı önler.'
   },
   {
     id: 'gp-w5-4', weekOrder: 5,
-    prompt: 'Kullanıcı bir metin kutusundan başka bir alana geçtiğinde doğrulama yapmak için hangi olay tetiklenir?',
+    prompt: 'Kullanıcı bir TextBox içindeyken bir alandan çıkmadan önce doğrulama yapıp gerekirse çıkışı engellemek için hangi olayın `Cancel` parametresi kullanılır?',
     options: [
-      { id: 'A', text: 'Exit' },
-      { id: 'B', text: 'Enter' },
+      { id: 'A', text: 'Enter' },
+      { id: 'B', text: 'Exit(ByVal Cancel As MSForms.ReturnBoolean)' },
       { id: 'C', text: 'Click' },
-      { id: 'D', text: 'AddItem' }
+      { id: 'D', text: 'Initialize' }
     ],
-    correctOption: 'A',
-    explanation: 'Exit olayı kontrolden ayrılırken çalışır.'
+    correctOption: 'B',
+    explanation: 'Exit olayında Cancel = True yapılırsa odak aynı TextBox üzerinde kalır.'
   },
   {
     id: 'gp-w5-5', weekOrder: 5,
-    prompt: 'Bir çalışma sayfası nesnesini değişkene atarken neden "Set ws = Worksheets(...)" kullanılır?',
+    prompt: 'VBA’da `ws = Worksheets("Kayitlar")` yerine `Set ws = Worksheets("Kayitlar")` yazılmasının sebebi nedir?',
     options: [
-      { id: 'A', text: 'Worksheet bir nesne (Object) türüdür; nesne atamaları Set anahtar sözcüğü ile yapılır.' },
-      { id: 'B', text: 'Sayfadaki tüm verileri silmek için.' },
-      { id: 'C', text: 'Yalnızca sayısal değişkenlerde Set kullanılır.' },
-      { id: 'D', text: 'MsgBox göstermek için.' }
+      { id: 'A', text: 'Worksheet bir nesne (Object) türüdür; nesne referansı atamalarında Set zorunludur.' },
+      { id: 'B', text: 'Set kullanılmazsa sayfadaki tüm veriler silinir.' },
+      { id: 'C', text: 'Set yalnızca metin (String) değişkenlerde kullanılır.' },
+      { id: 'D', text: 'Worksheets fonksiyonu yalnızca Set ile sayı döndürür.' }
     ],
     correctOption: 'A',
-    explanation: 'VBA’da nesne referansları Set ile atanır.'
+    explanation: 'VBA’da ilkel türler (Long, String) doğrudan `=`, nesneler (Worksheet, Range) `Set` ile atanır.'
   },
   {
     id: 'gp-w5-6', weekOrder: 5,
-    prompt: 'Cells(3, 2).Value ifadesi Excel sayfasında hangi hücreyi gösterir?',
+    prompt: '`ws.Cells(4, 3).Value` ifadesi Excel çalışma sayfasında hangi hücre adresine karşılık gelir?',
     options: [
-      { id: 'A', text: '3. satır, 2. sütun (B3)' },
-      { id: 'B', text: '2. satır, 3. sütun (C2)' },
-      { id: 'C', text: '3. satır, 3. sütun (C3)' },
-      { id: 'D', text: '1. satır, 2. sütun (B1)' }
+      { id: 'A', text: 'D3' },
+      { id: 'B', text: 'C4' },
+      { id: 'C', text: 'D4' },
+      { id: 'D', text: 'C3' }
     ],
-    correctOption: 'A',
-    explanation: 'Cells(satır, sütun) sırasını izler: 3. satır, 2. sütun = B3.'
+    correctOption: 'B',
+    explanation: 'Cells(satır, sütun) sırasına göre 4. satır ve 3. sütun (C) = C4 hücresidir.'
   },
   {
     id: 'gp-w5-7', weekOrder: 5,
-    prompt: 'Klavyeden basılan her tuşu yakalamak için Excel VBA’da hangi olay kullanılır?',
+    prompt: 'Bir TextBox’a yalnızca rakam girilmesine izin vermek için tuş basımı anında ASCII kodunu kontrol eden olay hangisidir?',
     options: [
-      { id: 'A', text: 'KeyPress' },
-      { id: 'B', text: 'Click' },
-      { id: 'C', text: 'Enter' },
-      { id: 'D', text: 'Clear' }
+      { id: 'A', text: 'KeyPress(ByVal KeyAscii As MSForms.ReturnInteger)' },
+      { id: 'B', text: 'Enter()' },
+      { id: 'C', text: 'MouseMove()' },
+      { id: 'D', text: 'AfterUpdate()' }
     ],
     correctOption: 'A',
-    explanation: 'KeyPress olayı klavye tuş girişini denetlemek için kullanılır.'
+    explanation: 'KeyPress olayında basılan karakterin ASCII kodu (KeyAscii) incelenip 0 yapılarak engellenebilir.'
   },
   {
     id: 'gp-w5-8', weekOrder: 5,
-    prompt: 'H5-E3 etkinliğindeki gösterge dikdörtgeninin (shpDurum) genişliğini 200 yapmak için ne yazılır?',
+    prompt: 'Bir durum çubuğu şeklinin (shpDurum) genişliğini tam sayfa boyutuna orantılı büyütmek için hangi özellik değiştirilir?',
     options: [
-      { id: 'A', text: 'shpDurum.Width = 200' },
-      { id: 'B', text: 'shpDurum.Caption = 200' },
-      { id: 'C', text: 'shpDurum.ListCount = 200' },
-      { id: 'D', text: 'shpDurum.Font.Size = 200' }
+      { id: 'A', text: 'shpDurum.Left' },
+      { id: 'B', text: 'shpDurum.Width' },
+      { id: 'C', text: 'shpDurum.Height' },
+      { id: 'D', text: 'shpDurum.Top' }
     ],
-    correctOption: 'A',
-    explanation: 'Genişlik özelliği Width, yükseklik Height, arka plan BackColor’dır.'
+    correctOption: 'B',
+    explanation: 'Left/Top konumu, Width genişliği, Height yüksekliği belirler.'
   },
   {
     id: 'gp-w5-9', weekOrder: 5,
-    prompt: 'Öğrenci Not Takip Mini Projesinde hatalı girdi geldiğinde hem sayfa kaydını hem ListBox eklemesini engellemek için en temiz yol nedir?',
+    prompt: 'Bir kayıt formunda hem Excel sayfasına yazma hem ListBox’a ekleme işlemi varsa doğrulama kontrolleri nerede yapılmalıdır?',
     options: [
-      { id: 'A', text: 'Kodun en başında doğrulama yapıp hatalıysa Exit Sub ile çıkmak' },
-      { id: 'B', text: 'Önce sayfaya yazıp sonra silmek' },
-      { id: 'C', text: 'Option Explicit’i silmek' },
-      { id: 'D', text: 'ListBox’ı gizlemek' }
+      { id: 'A', text: 'Yordamın en başında; geçersizse Exit Sub ile hem sayfa hem ListBox işlemi durdurulmalıdır.' },
+      { id: 'B', text: 'Önce Excel’e yazılıp sonra silinmelidir.' },
+      { id: 'C', text: 'Yalnızca ListBox’a eklendikten sonra kontrol edilmelidir.' },
+      { id: 'D', text: 'Her satırın sonunda ayrı ayrı MsgBox gösterilmelidir.' }
     ],
     correctOption: 'A',
-    explanation: 'Erken doğrulama + Exit Sub kirli verinin kaydedilmesini önler.'
+    explanation: 'Erken doğrulama (guard clause) sayesinde veri tabanı/sayfa ile arayüz tutarlılığı korunur.'
   },
   {
     id: 'gp-w5-10', weekOrder: 5,
-    prompt: 'Excel’de çalışma zamanı hatalarını yakalamak için kullanılan "On Error GoTo" ifadesi eğitim simülatöründe nasıl ele alınır?',
+    prompt: 'Çalışma zamanı hatalarını (ör. sıfıra bölme veya eksik sayfa) yakalayıp kullanıcıya kontrollü mesaj vermek için gerçek Excel VBA’da hangi yapı kullanılır?',
     options: [
-      { id: 'A', text: 'Desteklenmediği açıkça belirtilir; gerçek Excel görevi ve öğretmen gösterimi olarak işlenir.' },
-      { id: 'B', text: 'Sessizce yok sayılıp başarılı gösterilir.' },
-      { id: 'C', text: 'Otomatik olarak JavaScript eval ile çalıştırılır.' },
-      { id: 'D', text: 'Sadece Hafta 1’de kullanılır.' }
+      { id: 'A', text: 'Try ... Catch' },
+      { id: 'B', text: 'On Error GoTo HataYonetimi' },
+      { id: 'C', text: 'Option Explicit' },
+      { id: 'D', text: 'Exit Function' }
     ],
-    correctOption: 'A',
-    explanation: 'Simülatör desteklemediği komutları sessizce geçmez, kullanıcıyı bilgilendirir.'
+    correctOption: 'B',
+    explanation: 'VBA’da yapılandırılmış hata yakalama `On Error GoTo ...` ifadesiyle yapılır.'
   }
 ];

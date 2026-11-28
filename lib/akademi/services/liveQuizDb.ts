@@ -103,3 +103,25 @@ export async function removeParticipantForSession(
     studentId
   );
 }
+
+export async function deleteSessionCascade(
+  prisma: PrismaClient,
+  sessionId: string
+): Promise<void> {
+  await (prisma as any).liveQuizAnswer.deleteMany({
+    where: { sessionId }
+  });
+  if ((prisma as any).liveQuizParticipant) {
+    await (prisma as any).liveQuizParticipant.deleteMany({
+      where: { sessionId }
+    });
+  } else {
+    await prisma.$executeRawUnsafe(
+      `DELETE FROM "LiveQuizParticipant" WHERE "sessionId" = $1`,
+      sessionId
+    );
+  }
+  await (prisma as any).liveQuizSession.delete({
+    where: { id: sessionId }
+  });
+}

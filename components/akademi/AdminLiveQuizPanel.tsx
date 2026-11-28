@@ -10,6 +10,7 @@ import {
   Flag,
   Lock,
   Play,
+  Trash2,
   Trophy,
   Users,
   Zap
@@ -104,6 +105,35 @@ export function AdminLiveQuizPanel({
       if (action === 'FINISH' || action === 'NEXT_QUESTION') {
         await loadArchive();
       }
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const deleteQuiz = async (targetSessionId: string) => {
+    if (
+      typeof window !== 'undefined' &&
+      !window.confirm(
+        'Bu yarışmayı ve tüm katılımcı/cevap kayıtlarını kalıcı olarak silmek istediğinize emin misiniz?'
+      )
+    ) {
+      return;
+    }
+    setBusy(true);
+    try {
+      await apiRequest('/api/akademi/admin/live-quiz', {
+        method: 'POST',
+        body: JSON.stringify({
+          courseCode,
+          action: 'DELETE',
+          sessionId: targetSessionId
+        })
+      });
+      if (selectedArchive?.id === targetSessionId) {
+        setSelectedArchive(null);
+      }
+      await loadStatus();
+      await loadArchive();
     } finally {
       setBusy(false);
     }
@@ -219,9 +249,18 @@ export function AdminLiveQuizPanel({
                 type="button"
                 disabled={busy}
                 onClick={() => sendAction('FINISH')}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-rose-300 bg-rose-50 px-3 py-2 text-xs font-bold text-rose-800 hover:bg-rose-100"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-800 hover:bg-amber-100"
               >
                 <Flag className="h-3.5 w-3.5" /> Yarışmayı Bitir
+              </button>
+
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => deleteQuiz(session.id)}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-rose-300 bg-rose-50 px-3 py-2 text-xs font-bold text-rose-800 hover:bg-rose-100"
+              >
+                <Trash2 className="h-3.5 w-3.5" /> Sil
               </button>
             </div>
           </div>
@@ -287,27 +326,46 @@ export function AdminLiveQuizPanel({
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
             {archiveList.map((item) => (
-              <button
+              <div
                 key={item.id}
-                type="button"
-                onClick={() => loadArchiveDetail(item.id)}
-                className={`rounded-xl border p-3 text-left transition flex items-center justify-between ${
+                className={`rounded-xl border p-3 transition flex items-center justify-between gap-2 ${
                   selectedArchive?.id === item.id
                     ? 'border-[#6D28D9] bg-purple-50'
                     : 'border-slate-200 bg-slate-50 hover:bg-slate-100'
                 }`}
               >
-                <div>
-                  <div className="text-xs font-bold text-slate-900">
+                <button
+                  type="button"
+                  onClick={() => loadArchiveDetail(item.id)}
+                  className="flex-1 text-left min-w-0"
+                >
+                  <div className="text-xs font-bold text-slate-900 truncate">
                     {item.title}
                   </div>
                   <div className="text-[11px] text-slate-500">
                     Grup: {item.targetGroup === 'ALL' ? 'Tümü' : item.targetGroup} ·{' '}
                     {item.participantCount} katılımcı
                   </div>
+                </button>
+                <div className="flex items-center gap-1 shrink-0">
+                  <button
+                    type="button"
+                    disabled={busy}
+                    title="Yarışmayı Sil"
+                    onClick={() => deleteQuiz(item.id)}
+                    className="rounded-lg p-1.5 text-rose-600 hover:bg-rose-100 transition"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => loadArchiveDetail(item.id)}
+                    className="rounded-lg p-1 text-slate-400 hover:text-slate-700"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
                 </div>
-                <ChevronRight className="h-4 w-4 text-slate-400" />
-              </button>
+              </div>
             ))}
           </div>
         )}
