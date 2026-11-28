@@ -69,14 +69,14 @@ export async function POST(req: NextRequest) {
 
     const session = sessionId
       ? await (prisma as any).liveQuizSession.findUnique({
-          where: { id: sessionId }
-        })
+        where: { id: sessionId }
+      })
       : (
-          await (prisma as any).liveQuizSession.findMany({
-            where: { courseCode },
-            orderBy: { createdAt: 'desc' }
-          })
-        )[0];
+        await (prisma as any).liveQuizSession.findMany({
+          where: { courseCode },
+          orderBy: { createdAt: 'desc' }
+        })
+      )[0];
 
     if (!session) {
       return NextResponse.json(
