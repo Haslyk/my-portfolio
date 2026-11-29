@@ -284,13 +284,13 @@ export const CURRICULUM_WEEKS: WeekCurriculumItem[] = [
         code: 'W2-A1',
         weekOrder: 2,
         orderInWeek: 1,
-        title: 'Bağlantıyı Seç',
+        title: 'Bağlantıyı Seç (Kolay)',
         shortPurpose: 'Üç farklı gerçek hayat senaryosu için en uygun veri iletim ortamını (Wi-Fi, Bakır Ethernet, Fiber Optik) belirle.',
         category: 'REQUIRED_ACTIVITY',
         required: true,
         expectedSeconds: 300,
         allocatedSeconds: 600,
-        contentVersion: 1,
+        contentVersion: 2,
         config: {
           widgetType: 'SCENARIO_CHOICE',
           instructions: [
@@ -343,36 +343,37 @@ export const CURRICULUM_WEEKS: WeekCurriculumItem[] = [
         code: 'W2-A2',
         weekOrder: 2,
         orderInWeek: 2,
-        title: 'Küçük Ofis Ağını Kur',
-        shortPurpose: 'Üç bilgisayar ve bir yazıcıyı merkezdeki switch cihazına kablolu olarak bağlayarak yıldız topolojisinde bir yerel ağ kur.',
+        title: 'Küçük Ofis Ağını Kur (Orta)',
+        shortPurpose: 'Sabit ofis cihazlarını ve kablosuz erişim noktasını uygun bağlantı türleriyle (Kablolu/Kablosuz) yerel ağa bağla.',
         category: 'REQUIRED_ACTIVITY',
         required: true,
-        expectedSeconds: 300,
-        allocatedSeconds: 600,
-        contentVersion: 1,
+        expectedSeconds: 360,
+        allocatedSeconds: 660,
+        contentVersion: 2,
         config: {
           widgetType: 'NETWORK_BUILDER',
           instructions: [
-            'Bağlantı kurmak için önce birinci cihaza, ardından ikinci cihaza tıkla.',
-            'PC1, PC2, PC3 ve Yazıcı cihazlarının her birini merkezdeki Switch cihazına kablolu (düz çizgi) olarak bağla.',
-            'Bilgisayarları doğrudan birbirine veya yazıcıya bağlama! Yanlış bir çizgi çizersen çizginin üzerine tıklayıp "Bağlantıyı Sil" düğmesini kullan.',
-            'Tam olarak 4 doğru kablolu bağlantı kurduğunda "Kontrol Et" düğmesine bas.'
+            'Üstteki seçiciden kuracağın bağlantının türünü ("Kablolu" veya "Kablosuz") belirle; ardından sırayla iki cihaza tıkla.',
+            'Sabit masaüstü bilgisayarlar ve ağ yazıcısı kesintisiz hız için kablolu olarak merkezdeki cihaza bağlanmalıdır.',
+            'Ofis tableti kablosuz olarak erişim noktasına bağlanmalı; erişim noktasının da yerel ağa dahil edilmesi unutulmamalıdır.',
+            'Gereksiz veya yanlış bir hat çizersen çizginin üzerine tıklayıp "Bağlantıyı Sil" düğmesini kullan. Tam 5 doğru bağlantı kurduğunda "Kontrol Et"e bas.'
           ],
-          hint: 'Yıldız topolojisinde uç cihazlar (PC ve yazıcı) doğrudan birbirine bağlanmaz; her uç cihaz yalnızca merkezdeki Switch cihazına bağlanır.',
+          hint: 'Yıldız topolojisinde sabit cihazlar ve Erişim Noktası (AP) kabloyla Switch’e bağlanır; mobil cihazlar ise yalnızca Erişim Noktasına kablosuz bağlanır.',
           earlyFinisherPrompt: {
-            question: 'Bu ağda PC1 ile PC2 arasındaki kablo kopsaydı, PC3 yine de yazıcıdan çıktı alabilir miydi?',
-            explanation: 'Evet! Yıldız topolojisinin en büyük avantajı budur: Her cihaz merkezdeki switch’e ayrı bir kabloyla bağlı olduğu için bir kablonun kopması yalnızca o cihazı etkiler, ağın geri kalanı çalışmaya devam eder.'
+            question: 'Bu ofis ağında Erişim Noktası ile Switch arasındaki kablo çıkarılırsa Ofis Tableti diğer bilgisayarlarla haberleşebilir mi?',
+            explanation: 'Hayır! Erişim Noktası kablosuz sinyalleri yerel kablolu ağa köprüler; Switch ile kablosu koptuğunda tablet kablolu cihazlara erişemez.'
           },
           networkBuilder: {
-            allowedConnectionTypes: ['wired'],
+            allowedConnectionTypes: ['wired', 'wireless'],
             defaultConnectionType: 'wired',
-            helperNote: 'Bu görevde yalnızca yerel ofis ağı kuruyoruz; yönlendirici veya internet bağlantısı bulunmamaktadır.',
+            helperNote: 'Düz çizgi Kablolu (Ethernet), kesik çizgi Kablosuz (Wi-Fi) bağlantıyı temsil eder. Sabit ve mobil cihazların ihtiyacına göre seçim yap.',
             nodes: [
-              { id: 'pc1', label: 'PC 1', deviceType: 'pc', x: 110, y: 90, mobileX: 75, mobileY: 90 },
-              { id: 'pc2', label: 'PC 2', deviceType: 'pc', x: 110, y: 310, mobileX: 285, mobileY: 90 },
-              { id: 'switch1', label: 'Ofis Switch', deviceType: 'switch', x: 350, y: 200, mobileX: 180, mobileY: 260 },
-              { id: 'pc3', label: 'PC 3', deviceType: 'pc', x: 590, y: 90, mobileX: 75, mobileY: 430 },
-              { id: 'printer1', label: 'Ağ Yazıcısı', deviceType: 'printer', x: 590, y: 310, mobileX: 285, mobileY: 430 }
+              { id: 'pc1', label: 'PC 1', deviceType: 'pc', x: 95, y: 90, mobileX: 75, mobileY: 85 },
+              { id: 'pc2', label: 'PC 2', deviceType: 'pc', x: 95, y: 310, mobileX: 285, mobileY: 85 },
+              { id: 'printer1', label: 'Ağ Yazıcısı', deviceType: 'printer', x: 280, y: 330, mobileX: 75, mobileY: 250 },
+              { id: 'switch1', label: 'Ofis Switch', deviceType: 'switch', x: 310, y: 170, mobileX: 265, mobileY: 250 },
+              { id: 'ap1', label: 'Erişim Noktası (AP)', deviceType: 'ap', x: 490, y: 170, mobileX: 180, mobileY: 380 },
+              { id: 'tablet1', label: 'Ofis Tableti', deviceType: 'phone', x: 635, y: 170, mobileX: 180, mobileY: 485 }
             ]
           }
         }
@@ -381,54 +382,76 @@ export const CURRICULUM_WEEKS: WeekCurriculumItem[] = [
         code: 'W2-Q',
         weekOrder: 2,
         orderInWeek: 3,
-        title: '2. Hafta Değerlendirmesi',
-        shortPurpose: 'Fiber optik iletim, kablosuz sinyalleri etkileyen engeller ve yıldız topolojisi hakkındaki 3 soruyu yanıtla.',
+        title: '2. Hafta Değerlendirmesi (Zor)',
+        shortPurpose: 'Fiber optik iletim, kablosuz sinyalleri etkileyen faktörler, UTP kablo ve yıldız topolojisi hakkındaki 5 zorlu soruyu yanıtla.',
         category: 'QUIZ',
         required: true,
-        expectedSeconds: 180,
-        allocatedSeconds: 300,
-        contentVersion: 1,
+        expectedSeconds: 300,
+        allocatedSeconds: 480,
+        contentVersion: 2,
         config: {
           widgetType: 'WEEK_QUIZ',
           instructions: [
-            'Her soru için doğru seçeneği işaretle.',
-            'Açıklamaları okuyarak hatalarını düzeltebilirsin.',
-            'Üç soruyu da doğru yanıtladığında hafta değerlendirmesi tamamlanır.'
+            'Her senaryo ve teknik soruyu dikkatle oku; şıklar birbirine yakın olabilir.',
+            'Doğru seçeneği işaretleyip "Kontrol Et" düğmesine bas.',
+            'Beş soruyu da doğru yanıtladığında hafta değerlendirmesi tamamlanır.'
           ],
-          hint: 'Kablolu, fiber ve kablosuz bağlantıların fiziksel özelliklerini ve switch merkezli yıldız yapısını düşün.',
+          hint: 'İletim ortamlarının (UTP bakır, fiber optik, 2.4/5 GHz Wi-Fi) fiziksel sınırlarını ve yıldız topolojisindeki tekil arıza noktalarını düşün.',
           quiz: {
             questions: [
               {
                 id: 'w2_q1',
                 number: 1,
-                question: 'Fiber optik kablolar veriyi hangi fiziksel yöntemle iletir?',
+                question: 'İki kampüs binası arasında yüksek gerilim hatlarının yanından geçen 250 metrelik bir omurga bağlantısı kurulacaktır. En doğru tercih ve nedeni hangisidir?',
                 options: [
-                  { id: 'a', text: 'Cam veya plastik lifler içinden gönderilen ışık sinyalleriyle' },
-                  { id: 'b', text: 'Bükümlü bakır çiftler üzerinden geçen elektrik gerilim değişimleriyle' },
-                  { id: 'c', text: 'Eş eksenli (koaksiyel) metal zırh içindeki radyo dalgalarıyla' },
-                  { id: 'd', text: 'Kablosuz erişim noktasından yansıtılan kızılötesi dalgalarla' }
+                  { id: 'a', text: 'Cat6 UTP bakır kablo — 250 metrede ışık hızıyla elektrik sinyali taşır ve parazitten etkilenmez.' },
+                  { id: 'b', text: 'Fiber optik kablo — Veriyi cam/plastik lifler içinden ışık darbeleriyle taşıdığı için uzun mesafede zayıflamaz ve elektromanyetik parazitten etkilenmez.' },
+                  { id: 'c', text: 'Koaksiyel kablo — Tek damarlı bakır yapısı sayesinde 500 metreye kadar güç kaybı olmadan çalışır.' },
+                  { id: 'd', text: '5 GHz Wi-Fi köprüsü — Duvarlardan ve açık havadan tamamen kayıpsız geçer.' }
                 ]
               },
               {
                 id: 'w2_q2',
                 number: 2,
-                question: 'Wi-Fi (kablosuz) ağ bağlantısıyla ilgili aşağıdaki ifadelerden hangisi doğrudur?',
+                question: 'Erişim noktasının (AP) hemen yanındaki odada çok yüksek hız veren 5 GHz Wi-Fi ağı, iki kalın beton duvar ötedeki odada neden 2.4 GHz’e göre daha fazla hız/sinyal kaybeder?',
                 options: [
-                  { id: 'a', text: 'Mesafe arttıkça ve araya kalın beton duvarlar veya metal engeller girdikçe sinyal gücü ve hız düşebilir.' },
-                  { id: 'b', text: '2.4 GHz ve 5 GHz bantları aynı duvar geçirgenliğine ve aynı menzile sahiptir.' },
-                  { id: 'c', text: 'Wi-Fi bağlantısı yalnızca tek bir cihaz bağlıyken çalışır, ikinci cihazda kabloya geçer.' },
-                  { id: 'd', text: 'Kablosuz ağlarda veri güvenliği şifreleme olmadan fiziksel kablo ile sağlanır.' }
+                  { id: 'a', text: '5 GHz bandı yalnızca kablolu cihazlar için tasarlanmıştır.' },
+                  { id: 'b', text: '2.4 GHz bandı veriyi ışık sinyalleriyle ilettiği için duvarlardan geçer.' },
+                  { id: 'c', text: 'Yüksek frekanslı 5 GHz sinyaller daha geniş bant sunar ancak beton ve metal gibi engellerde 2.4 GHz’e kıyasla daha hızlı zayıflar.' },
+                  { id: 'd', text: '5 GHz ağında aynı anda yalnızca bir cihaz bağlanabilir.' }
                 ]
               },
               {
                 id: 'w2_q3',
                 number: 3,
-                question: 'Bilgisayarların ve yazıcının merkezdeki bir Switch cihazına ayrı kablolarla bağlandığı yaygın yerel ağ düzenine ne ad verilir?',
+                question: 'Yıldız (Star) topolojisiyle kurulmuş 15 bilgisayarlı bir laboratuvarda tüm cihazlar tek bir Switch’e bağlıdır. Tekil arıza (Single Point of Failure) açısından hangisi doğrudur?',
                 options: [
-                  { id: 'a', text: 'Yıldız (Star) Topolojisi' },
-                  { id: 'b', text: 'Halka (Ring) Topolojisi' },
-                  { id: 'c', text: 'Ortak Yol (Bus) Topolojisi' },
-                  { id: 'd', text: 'Örgü (Mesh) Topolojisi' }
+                  { id: 'a', text: 'Tek bir bilgisayarın kablosu koparsa yalnızca o bilgisayar etkilenir; ancak merkezdeki Switch arızalanırsa tüm laboratuvar iletişimi durur.' },
+                  { id: 'b', text: 'Bir bilgisayarın kablosu koptuğunda tüm ağdaki veri akışı tamamen durur.' },
+                  { id: 'c', text: 'Merkezdeki Switch arızalansa bile bilgisayarlar kendi aralarında doğrudan haberleşmeye devam eder.' },
+                  { id: 'd', text: 'Switch’e bağlı yazıcı kapatıldığında diğer bilgisayarlar da ağdan düşer.' }
+                ]
+              },
+              {
+                id: 'w2_q4',
+                number: 4,
+                question: 'Kablolu bir ofis ağına yeni alınan telefon ve tabletlerin yerel ağdaki yazıcıya erişebilmesi için en doğru bağlantı kurgusu hangisidir?',
+                options: [
+                  { id: 'a', text: 'Telefonlar Bluetooth ile doğrudan Switch’e bağlanmalıdır.' },
+                  { id: 'b', text: 'Erişim Noktası (AP) elektrik prizine takılır; Switch’e kablo bağlamadan da yerel ağa erişim sağlar.' },
+                  { id: 'c', text: 'Yazıcı yalnızca tek bir telefonun kişisel erişim noktasına bağlanmalıdır.' },
+                  { id: 'd', text: 'Erişim Noktası (AP) kabloyla Switch’e bağlanır; telefon ve tabletler ise AP’ye kablosuz (Wi-Fi) bağlanır.' }
+                ]
+              },
+              {
+                id: 'w2_q5',
+                number: 5,
+                question: 'Cat5e / Cat6 gibi UTP (Korumasız Bükümlü Çift) Ethernet kablolarında bakır tellerin çiftler halinde bükülmesinin temel nedeni nedir?',
+                options: [
+                  { id: 'a', text: 'Kablonun RJ-45 konnektöre daha sıkı oturmasını sağlamak' },
+                  { id: 'b', text: 'Komşu tellerden ve dış ortamdan gelen elektromanyetik paraziti (girişimi) dengeleyip azaltmak' },
+                  { id: 'c', text: 'Kablo içindeki elektrik yerine ışık sinyali göndermek' },
+                  { id: 'd', text: 'Kablonun maksimum mesafe sınırını 100 metreden 1000 metreye çıkarmak' }
                 ]
               }
             ]
@@ -440,32 +463,32 @@ export const CURRICULUM_WEEKS: WeekCurriculumItem[] = [
         weekOrder: 2,
         orderInWeek: 4,
         title: 'Uygulama Ödevi: Kafenin Ağını Tamamla',
-        shortPurpose: 'Hem kablolu hem kablosuz cihazların bulunduğu bir kafede doğru bağlantı türlerini (kablolu/kablosuz) seçerek ağı kur.',
+        shortPurpose: 'Hem kablolu hem kablosuz cihazların bulunduğu bir kafede cihaz rollerine göre doğru bağlantıları ve bağlantı türlerini planla.',
         category: 'HOMEWORK',
         required: false,
-        expectedSeconds: 300,
-        allocatedSeconds: 600,
-        contentVersion: 1,
+        expectedSeconds: 360,
+        allocatedSeconds: 660,
+        contentVersion: 2,
         config: {
           widgetType: 'NETWORK_BUILDER',
           instructions: [
-            'Üstteki bağlantı türü seçicisinden önce "Kablolu (Düz Çizgi)" veya "Kablosuz (Kesik Çizgi)" modunu seç.',
-            '1) Kasa Bilgisayarını ↔ Switch cihazına KABLOLU bağla.',
-            '2) Erişim Noktasını (Access Point) ↔ Switch cihazına KABLOLU bağla.',
-            '3) Bağlantı türünü "Kablosuz" yap; Telefon 1 ve Telefon 2 cihazlarını ↔ Erişim Noktasına KABLOSUZ bağla.',
-            'Tam olarak bu 4 bağlantıyı doğru türlerle kurduktan sonra "Kontrol Et" düğmesine bas.'
+            'Bir kafe açılıyor! Kasa Bilgisayarı ve Mutfak Yazıcısı kesintisiz çalışması gereken sabit cihazlardır.',
+            'Müşteri Telefon 1 ve Müşteri Telefon 2 yalnızca kablosuz bağlantı kullanabilir.',
+            'Üstteki seçiciden "Kablolu (Düz Çizgi)" veya "Kablosuz (Kesik Çizgi)" modunu seçerek tüm cihazların ortak yerel ağda buluşmasını sağla.',
+            'Tam 5 doğru bağlantıyı uygun türlerle kurduğunda "Kontrol Et" düğmesine bas.'
           ],
-          hint: 'Telefonlar doğrudan Switch’e bağlanmaz; kablosuz olarak Erişim Noktasına bağlanır. Erişim Noktası ve Kasa ise Switch’e kabloyla bağlanır.',
+          hint: 'Sabit cihazlar ve Erişim Noktası yerel ağın merkezine kablolu bağlanır; kablosuz istemciler ise doğrudan Switch’e değil Erişim Noktasına bağlanır.',
           networkBuilder: {
             allowedConnectionTypes: ['wired', 'wireless'],
             defaultConnectionType: 'wired',
-            helperNote: 'Düz çizgi Kablolu (Ethernet), kesik çizgi Kablosuz (Wi-Fi) bağlantıyı temsil eder. Bağlantı kurmadan önce üstten doğru bağlantı türünü seçtiğinden emin ol.',
+            helperNote: 'Düz çizgi Kablolu (Ethernet), kesik çizgi Kablosuz (Wi-Fi) bağlantıyı temsil eder. Bağlantı kurmadan önce doğru türü seçtiğinden emin ol.',
             nodes: [
-              { id: 'pos1', label: 'Kasa Bilgisayarı', deviceType: 'pos', x: 110, y: 120, mobileX: 80, mobileY: 95 },
-              { id: 'switch1', label: 'Kafe Switch', deviceType: 'switch', x: 280, y: 220, mobileX: 260, mobileY: 95 },
-              { id: 'ap1', label: 'Erişim Noktası (AP)', deviceType: 'ap', x: 460, y: 220, mobileX: 180, mobileY: 270 },
-              { id: 'phone1', label: 'Müşteri Telefon 1', deviceType: 'phone', x: 610, y: 100, mobileX: 80, mobileY: 440 },
-              { id: 'phone2', label: 'Müşteri Telefon 2', deviceType: 'phone', x: 610, y: 330, mobileX: 280, mobileY: 440 }
+              { id: 'pos1', label: 'Kasa Bilgisayarı', deviceType: 'pos', x: 100, y: 100, mobileX: 80, mobileY: 85 },
+              { id: 'printer1', label: 'Mutfak Yazıcısı', deviceType: 'printer', x: 100, y: 310, mobileX: 280, mobileY: 85 },
+              { id: 'switch1', label: 'Kafe Switch', deviceType: 'switch', x: 280, y: 205, mobileX: 180, mobileY: 215 },
+              { id: 'ap1', label: 'Erişim Noktası (AP)', deviceType: 'ap', x: 460, y: 205, mobileX: 180, mobileY: 345 },
+              { id: 'phone1', label: 'Müşteri Telefon 1', deviceType: 'phone', x: 620, y: 100, mobileX: 80, mobileY: 470 },
+              { id: 'phone2', label: 'Müşteri Telefon 2', deviceType: 'phone', x: 620, y: 310, mobileX: 280, mobileY: 470 }
             ]
           }
         }

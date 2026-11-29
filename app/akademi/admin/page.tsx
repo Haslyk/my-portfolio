@@ -501,7 +501,7 @@ export default function AkademiAdminPage() {
     try {
       await apiRequest('/api/akademi/admin/help', {
         method: 'PATCH',
-        body: JSON.stringify({ resolveAll: true, courseCode: selectedCourse }),
+        body: JSON.stringify({ resolveAll: true }),
       });
       await summaryQuery.refetch();
     } catch {
@@ -836,10 +836,19 @@ export default function AkademiAdminPage() {
                     className="bg-white rounded-xl border border-amber-200 p-3 flex items-center justify-between gap-2"
                   >
                     <div className="min-w-0">
-                      <div className="font-bold text-xs text-brand-navy truncate">
-                        {hr.studentName}{' '}
-                        <span className="font-mono text-slate-500">
-                          ({hr.studentNumber})
+                      <div className="flex flex-wrap items-center gap-1.5 mb-0.5">
+                        <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-purple-100 text-purple-900 text-[10px] font-extrabold">
+                          {hr.courseCode === 'pc-donanimi'
+                            ? 'Bilgisayar Donanımı'
+                            : hr.courseCode === 'gorsel-programlama'
+                            ? 'Görsel Programlama'
+                            : 'Ağ Temelleri'}
+                        </span>
+                        <span className="font-bold text-xs text-brand-navy truncate">
+                          {hr.studentName}{' '}
+                          <span className="font-mono text-slate-500">
+                            ({hr.studentNumber})
+                          </span>
                         </span>
                       </div>
                       <div className="text-[11px] text-slate-700 mt-0.5 truncate">

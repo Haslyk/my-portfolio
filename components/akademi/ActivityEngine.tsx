@@ -110,6 +110,8 @@ export const ActivityEngine: React.FC<ActivityEngineProps> = ({
   );
   const [leaseConflict, setLeaseConflict] = useState<boolean>(false);
   const [isIdlePaused, setIsIdlePaused] = useState<boolean>(false);
+  const [helpSent, setHelpSent] = useState<boolean>(false);
+  const [helpStatusMsg, setHelpStatusMsg] = useState<string | null>(null);
 
   const lastInteractionRef = useRef<number>(Date.now());
   const pendingStateRef = useRef<Record<string, any> | null>(null);
@@ -710,7 +712,7 @@ export const ActivityEngine: React.FC<ActivityEngineProps> = ({
         </div>
       )}
 
-      {/* Bottom Action Bar: Kontrol Et, İpucu, Sıfırla */}
+      {/* Bottom Action Bar: Kontrol Et, İpucu, Sıfırla, Yardım İste */}
       <div className="bg-white rounded-2xl border-2 border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2.5">
           <button
@@ -731,6 +733,46 @@ export const ActivityEngine: React.FC<ActivityEngineProps> = ({
             <RotateCcw className="w-4 h-4" aria-hidden="true" />
             <span>Taslağı Sıfırla</span>
           </button>
+
+          <button
+            type="button"
+            onClick={async () => {
+              try {
+                const resp = await apiRequest<{ message?: string }>(
+                  `/api/akademi/attempts/${session.attemptId}/help`,
+                  {
+                    method: 'POST',
+                    body: JSON.stringify({
+                      message: `${session.activityCode} (${session.title}) etkinliğinde yardım istiyor.`
+                    })
+                  }
+                );
+                setHelpSent(true);
+                setHelpStatusMsg(
+                  resp.message || 'Yardım isteğin öğretmene iletildi.'
+                );
+              } catch (err) {
+                setHelpStatusMsg(
+                  err instanceof ApiError
+                    ? err.message
+                    : 'Yardım isteği gönderilemedi.'
+                );
+              }
+            }}
+            className={`flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-extrabold border transition ${
+              helpSent
+                ? 'bg-amber-100 text-amber-900 border-amber-300'
+                : 'bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300'
+            }`}
+          >
+            <HelpCircle className="w-4 h-4 text-brand-orangeDark" aria-hidden="true" />
+            <span>{helpSent ? 'Yardım İsteği Açık' : 'Yardım İste'}</span>
+          </button>
+          {helpStatusMsg && (
+            <span className="text-xs font-bold text-slate-600">
+              {helpStatusMsg}
+            </span>
+          )}
         </div>
 
         <button

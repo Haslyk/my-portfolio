@@ -386,16 +386,17 @@ export function validateActivitySubmission(
     }
 
     case 'W2-A2': {
-      // Küçük Ofis Ağını Kur: PC1, PC2, PC3, printer1 <-> switch1 (4 wired edges)
+      // Küçük Ofis Ağını Kur (Orta): PC1, PC2, printer1, ap1 <-> switch1 (wired) + tablet1 <-> ap1 (wireless)
       return validateNetworkEdges(
         state.edges,
         [
-          { from: 'pc1', to: 'switch1', connectionType: 'wired', label: 'PC 1 ↔ Ofis Switch' },
-          { from: 'pc2', to: 'switch1', connectionType: 'wired', label: 'PC 2 ↔ Ofis Switch' },
-          { from: 'pc3', to: 'switch1', connectionType: 'wired', label: 'PC 3 ↔ Ofis Switch' },
-          { from: 'printer1', to: 'switch1', connectionType: 'wired', label: 'Ağ Yazıcısı ↔ Ofis Switch' }
+          { from: 'pc1', to: 'switch1', connectionType: 'wired', label: 'PC 1 ↔ Ofis Switch (Kablolu)' },
+          { from: 'pc2', to: 'switch1', connectionType: 'wired', label: 'PC 2 ↔ Ofis Switch (Kablolu)' },
+          { from: 'printer1', to: 'switch1', connectionType: 'wired', label: 'Ağ Yazıcısı ↔ Ofis Switch (Kablolu)' },
+          { from: 'ap1', to: 'switch1', connectionType: 'wired', label: 'Erişim Noktası ↔ Ofis Switch (Kablolu)' },
+          { from: 'tablet1', to: 'ap1', connectionType: 'wireless', label: 'Ofis Tableti ↔ Erişim Noktası (Kablosuz)' }
         ],
-        false
+        true
       );
     }
 
@@ -403,21 +404,33 @@ export function validateActivitySubmission(
       return validateQuiz(state, [
         {
           id: 'w2_q1',
-          correct: 'a',
-          okMsg: '1. Soru Doğru: Fiber optik kablolar veriyi cam/plastik lifler içinden ışık sinyalleriyle taşır.',
-          errMsg: '1. Soru: Fiber optik kablolar elektrik veya ses değil, cam/plastik lifler içinden ışık sinyalleri kullanır.'
+          correct: 'b',
+          okMsg: '1. Soru Doğru: Fiber optik kablolar veriyi ışık darbeleriyle ilettiği için uzun mesafede zayıflamaz ve parazitten etkilenmez.',
+          errMsg: '1. Soru: 250 metrelik ve yüksek gerilim hattı yanındaki omurga bağlantısında elektromanyetik parazitten etkilenmeyen Fiber Optik seçilmelidir.'
         },
         {
           id: 'w2_q2',
-          correct: 'a',
-          okMsg: '2. Soru Doğru: Wi-Fi sinyalleri mesafe, kalın duvarlar ve metal engellerden etkilenir.',
-          errMsg: '2. Soru: Kablosuz (Wi-Fi) sinyallerinde mesafe arttıkça ve araya duvar/engel girdikçe sinyal gücü düşer.'
+          correct: 'c',
+          okMsg: '2. Soru Doğru: 5 GHz bandı yüksek hız sunar ancak beton/metal engellerde 2.4 GHz’e göre daha hızlı zayıflar.',
+          errMsg: '2. Soru: Yüksek frekanslı 5 GHz sinyalleri fiziksel engellerden daha fazla etkilenir ve duvar geçişi 2.4 GHz’e göre daha zayıftır.'
         },
         {
           id: 'w2_q3',
           correct: 'a',
-          okMsg: '3. Soru Doğru: Merkezde bir Switch cihazına tüm uç cihazların bağlandığı yapı Yıldız (Star) topolojisidir.',
-          errMsg: '3. Soru: Uç cihazların merkezdeki bir Switch cihazına ayrı kablolarla bağlandığı düzen Yıldız (Star) topolojisidir.'
+          okMsg: '3. Soru Doğru: Yıldız topolojisinde tek kablo arızası sadece o cihazı etkiler; merkezdeki Switch arızalanırsa tüm ağ durur.',
+          errMsg: '3. Soru: Yıldız topolojisinde uç kablo kopması yereldir, ancak merkezdeki Switch tekil arıza noktasıdır.'
+        },
+        {
+          id: 'w2_q4',
+          correct: 'd',
+          okMsg: '4. Soru Doğru: Erişim Noktası (AP) Switch’e kabloyla bağlanır, mobil cihazlar ise AP’ye kablosuz bağlanır.',
+          errMsg: '4. Soru: Kablosuz cihazların yerel kablolu ağdaki yazıcıya ulaşması için AP Switch’e kabloyla bağlanmalı, telefonlar AP’ye kablosuz bağlanmalıdır.'
+        },
+        {
+          id: 'w2_q5',
+          correct: 'b',
+          okMsg: '5. Soru Doğru: UTP kablolarda bükümlü çiftler elektromanyetik parazit (girişim) etkisini dengeleyip azaltır.',
+          errMsg: '5. Soru: Bakır tellerin çiftler halinde bükülmesinin temel amacı komşu tellerden ve dış ortamdan gelen paraziti azaltmaktır.'
         }
       ]);
     }
@@ -428,6 +441,7 @@ export function validateActivitySubmission(
         state.edges,
         [
           { from: 'pos1', to: 'switch1', connectionType: 'wired', label: 'Kasa Bilgisayarı ↔ Kafe Switch (Kablolu)' },
+          { from: 'printer1', to: 'switch1', connectionType: 'wired', label: 'Mutfak Yazıcısı ↔ Kafe Switch (Kablolu)' },
           { from: 'ap1', to: 'switch1', connectionType: 'wired', label: 'Erişim Noktası ↔ Kafe Switch (Kablolu)' },
           { from: 'phone1', to: 'ap1', connectionType: 'wireless', label: 'Müşteri Telefon 1 ↔ Erişim Noktası (Kablosuz)' },
           { from: 'phone2', to: 'ap1', connectionType: 'wireless', label: 'Müşteri Telefon 2 ↔ Erişim Noktası (Kablosuz)' }

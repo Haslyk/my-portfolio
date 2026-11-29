@@ -23,7 +23,6 @@ export async function GET(req: NextRequest) {
     const [openHelpRequests, pendingStudents] = await Promise.all([
       prisma.helpRequest.findMany({
         where: {
-          courseCode,
           resolved: false
         },
         include: {
@@ -36,7 +35,7 @@ export async function GET(req: NextRequest) {
             }
           },
           activity: {
-            select: { code: true, title: true }
+            select: { code: true, title: true, courseCode: true }
           }
         },
         orderBy: { createdAt: 'desc' }
@@ -152,6 +151,7 @@ export async function GET(req: NextRequest) {
       activityCompletions,
       helpRequests: openHelpRequests.map((hr) => ({
         id: hr.id,
+        courseCode: hr.courseCode || hr.activity.courseCode || 'ag-temelleri',
         studentId: hr.studentId,
         studentName: `${hr.student.firstName} ${hr.student.lastName}`,
         studentNumber: hr.student.studentNumber,

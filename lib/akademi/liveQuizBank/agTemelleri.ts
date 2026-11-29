@@ -1,613 +1,613 @@
 import type { LiveQuizQuestion } from '../liveQuizBank';
 
 export const AG_LIVE_QUESTIONS: LiveQuizQuestion[] = [
-  // ================= HAFTA 1 (10 Soru) =================
+  // ================= HAFTA 1: AĞ NEDİR & TEMEL CİHAZLAR =================
   {
     id: 'ag-w1-1', weekOrder: 1,
-    prompt: 'Aynı yerel ağdaki (LAN) 15 bilgisayardan gelen çerçeveyi yalnızca hedef MAC adresinin bulunduğu porta ileten cihaz hangisidir?',
+    prompt: 'Aynı sınıftaki 15 bilgisayarı kabloyla bağlayıp gelen veriyi tüm bilgisayarlara değil, yalnızca hedef bilgisayara ileten cihaz hangisidir?',
     options: [
-      { id: 'A', text: 'Tekrarlayıcı (Repeater)' },
-      { id: 'B', text: 'Anahtar (Switch)' },
-      { id: 'C', text: 'Pasif Dağıtıcı (Hub)' },
-      { id: 'D', text: 'Yönlendirici (Router)' }
+      { id: 'A', text: 'Hub (Çoklayıcı)' },
+      { id: 'B', text: 'Switch (Anahtar)' },
+      { id: 'C', text: 'Modem' },
+      { id: 'D', text: 'Erişim Noktası (Access Point)' }
     ],
     correctOption: 'B',
-    explanation: 'Switch MAC tablosunu kullanarak çerçeveyi yalnızca hedef porta iletir; Hub tüm portlara yayın yapar.'
+    explanation: 'Switch hedef cihazı tanıyıp veriyi sadece ilgili porta gönderir; Hub ise tüm portlara yollar.'
   },
   {
     id: 'ag-w1-2', weekOrder: 1,
-    prompt: '"Wi-Fi Bağlı, İnternet Yok" uyarısı alındığında aşağıdaki durumlardan hangisi gerçekleşmiş olabilir?',
+    prompt: 'Telefonunda "Wi-Fi Bağlı, İnternet Yok" yazıyorsa aşağıdaki mantıksal çıkarımlardan hangisi doğrudur?',
     options: [
-      { id: 'A', text: 'Access Point ile bağlantı kurulmuş, ancak Router/WAN çıkışında veya DNS’de sorun vardır.' },
-      { id: 'B', text: 'Kablosuz ağ kartının sürücüsü tamamen silinmiştir.' },
-      { id: 'C', text: 'Wi-Fi parolası hatalı olduğu için yerel ağa da giriş yapılamamıştır.' },
-      { id: 'D', text: 'Aynı ağdaki yerel yazıcıya ve paylaşılan klasörlere de kesinlikle erişilemez.' }
+      { id: 'A', text: 'Telefon yerel ağa bağlanmıştır, ancak yönlendiriciden dış internete çıkışta sorun vardır.' },
+      { id: 'B', text: 'Telefonun Wi-Fi anteni bozulduğu için hiçbir ağa bağlanamamıştır.' },
+      { id: 'C', text: 'Wi-Fi şifresi yanlış girildiği için modem telefonu engellemiştir.' },
+      { id: 'D', text: 'Aynı ağdaki akıllı TV veya yazıcıya da kesinlikle ulaşılamaz.' }
     ],
     correctOption: 'A',
-    explanation: 'Yerel kablosuz bağlantı (L2) kurulmuştur; sorun yerel ağdan dış ağa çıkışta veya isim çözümlemededir.'
+    explanation: 'Wi-Fi simgesi yerel ağ bağlantısının kurulduğunu gösterir; sorun internet çıkışındadır.'
   },
   {
     id: 'ag-w1-3', weekOrder: 1,
-    prompt: 'Farklı IP ağları (örneğin evdeki LAN ile servis sağlayıcının WAN ağı) arasında paket yönlendirmesi yapan cihaz hangisidir?',
+    prompt: 'Evdeki yerel ağ (LAN) ile dış internet dünyası arasında köprü kurup trafiği doğru yöne aktaran cihaz hangisidir?',
     options: [
-      { id: 'A', text: 'L2 Switch' },
+      { id: 'A', text: 'Switch' },
       { id: 'B', text: 'Access Point' },
       { id: 'C', text: 'Router (Yönlendirici)' },
-      { id: 'D', text: 'Patch Panel' }
+      { id: 'D', text: 'Ağ Kartı (NIC)' }
     ],
     correctOption: 'C',
-    explanation: 'Router Katman 3 (IP) düzeyinde farklı ağlar arasında yönlendirme yapar.'
+    explanation: 'Router farklı ağlar (örneğin ev ağı ile internet) arasında yönlendirme yapar.'
   },
   {
     id: 'ag-w1-4', weekOrder: 1,
-    prompt: 'Mevcut kablolu yerel ağa yalnızca kablosuz istemcileri (telefon, tablet) dahil etmek için kullanılan cihaz hangisidir?',
+    prompt: 'Yalnızca kablolu portları olan bir Switch’e telefon ve tabletleri kablosuz bağlayabilmek için ağa hangi cihaz eklenmelidir?',
     options: [
-      { id: 'A', text: 'Yalnızca L2 Switch' },
+      { id: 'A', text: 'İkinci bir Switch' },
       { id: 'B', text: 'DSL Modem' },
-      { id: 'C', text: 'Ağ Kartı (NIC)' },
+      { id: 'C', text: 'Ağ Yazıcısı' },
       { id: 'D', text: 'Erişim Noktası (Access Point)' }
     ],
     correctOption: 'D',
-    explanation: 'Access Point kablosuz cihazları kablolu yerel ağa köprüler.'
+    explanation: 'Access Point kablosuz cihazların kablolu yerel ağa dahil olmasını sağlar.'
   },
   {
     id: 'ag-w1-5', weekOrder: 1,
-    prompt: 'Servis sağlayıcı hattından (DSL/Kablo) gelen analog/hat sinyalini sayısal ağ verisine dönüştüren (modülasyon-demodülasyon) cihaz hangisidir?',
+    prompt: 'Dışarıdan gelen telefon/kablo hattı sinyalini bilgisayarların anlayacağı sayısal veriye çeviren cihaz hangisidir?',
     options: [
       { id: 'A', text: 'Switch' },
       { id: 'B', text: 'Modem' },
       { id: 'C', text: 'Access Point' },
-      { id: 'D', text: 'Firewall' }
+      { id: 'D', text: 'Ağ Kablosu' }
     ],
     correctOption: 'B',
-    explanation: 'Modem (Modulator-Demodulator) iletim hattı sinyallerini sayısal veriye dönüştürür.'
+    explanation: 'Modem hat sinyalini sayısal veriye, sayısal veriyi de hat sinyaline dönüştürür.'
   },
   {
     id: 'ag-w1-6', weekOrder: 1,
-    prompt: 'Dış internet hattı kesildiğinde aynı Wi-Fi ağına bağlı bilgisayardan akıllı TV’ye yerel ağ üzerinden görüntü aktarılabilmesinin nedeni nedir?',
+    prompt: 'Mantık Sorusu: Evde internet faturası ödenmediği için internet kesildi. Aynı Wi-Fi’a bağlı bilgisayardan akıllı TV’ye film yansıtılabilir mi?',
     options: [
-      { id: 'A', text: 'Access Point internet kesilince otomatik olarak hücresel veriye geçer.' },
-      { id: 'B', text: 'Yerel ağ (LAN) içi trafik dış WAN hattına çıkmadan doğrudan yerel yönlendirme ile iletilir.' },
-      { id: 'C', text: 'Akıllı TV’ler yalnızca Bluetooth üzerinden görüntü alır.' },
-      { id: 'D', text: 'DNS sunucusu olmadan da tüm internet siteleri açılabilir.' }
+      { id: 'A', text: 'Hayır, her veri mutlaka internetten dolaşıp geri gelmelidir.' },
+      { id: 'B', text: 'Evet, çünkü yerel ağ (LAN) iletişimi dış internet olmadan da çalışır.' },
+      { id: 'C', text: 'Yalnızca televizyon kabloyla bağlıysa çalışır.' },
+      { id: 'D', text: 'Hayır, internet kesilince evdeki Wi-Fi ağı da otomatik kapanır.' }
     ],
     correctOption: 'B',
-    explanation: 'Aynı alt ağdaki cihazlar internete çıkış olmadan Switch/AP üzerinden haberleşebilir.'
+    explanation: 'Aynı yerel ağdaki cihazlar internete ihtiyaç duymadan birbirleriyle haberleşebilir.'
   },
   {
     id: 'ag-w1-7', weekOrder: 1,
-    prompt: 'Bir kurumda bilgisayar ağı kurulmasının temel amacı aşağıdakilerden hangisidir?',
+    prompt: 'Bir okul laboratuvarında bilgisayar ağı kurulmasının en temel amacı nedir?',
     options: [
-      { id: 'A', text: 'Tekil bilgisayarların işlemci saat hızını yükseltmek' },
-      { id: 'B', text: 'Tüm cihazlarda aynı işletim sistemi sürümünü zorunlu kılmak' },
-      { id: 'C', text: 'Veri paylaşımı ile yazıcı, dosya ve internet gibi kaynakların ortak kullanımını sağlamak' },
-      { id: 'D', text: 'Bilgisayarların elektrik tüketimini merkezi olarak sıfırlamak' }
+      { id: 'A', text: 'Bilgisayarların işlemci hızını artırmak' },
+      { id: 'B', text: 'Tüm bilgisayarlara aynı işletim sistemini kurmak' },
+      { id: 'C', text: 'Dosya paylaşımı ve yazıcı/internet gibi ortak kaynakları birlikte kullanmak' },
+      { id: 'D', text: 'Monitörlerin görüntü kalitesini yükseltmek' }
     ],
     correctOption: 'C',
-    explanation: 'Bilgisayar ağları veri iletişimi ve donanım/yazılım kaynak paylaşımı için kurulur.'
+    explanation: 'Ağlar veri alışverişi ve ortak kaynak paylaşımı için kurulur.'
   },
   {
     id: 'ag-w1-8', weekOrder: 1,
-    prompt: 'Evlerde kullanılan tek kutu "modem" cihazları gerçekte hangi ağ görevlerini tek gövdede birleştirir?',
+    prompt: 'Evlerde "modem" dediğimiz tek kutu cihazların içinde aslında hangi görevler bir arada bulunur?',
     options: [
-      { id: 'A', text: 'Yalnızca DSL Modem ve Güç Kaynağı' },
-      { id: 'B', text: 'Modem + Router + Dahili Switch + Access Point' },
-      { id: 'C', text: 'Yalnızca L2 Switch ve DNS Sunucusu' },
-      { id: 'D', text: 'Modem + Dosya Sunucusu + Patch Panel' }
+      { id: 'A', text: 'Sadece Modem ve Güç Adaptörü' },
+      { id: 'B', text: 'Modem + Router + Küçük Switch + Access Point' },
+      { id: 'C', text: 'Sadece Switch ve Yazıcı Sunucusu' },
+      { id: 'D', text: 'Modem + Sabit Disk + Ekran Kartı' }
     ],
     correctOption: 'B',
-    explanation: 'Ev tipi tümleşik cihazlar modem, yönlendirici, çoklu LAN portu (switch) ve Wi-Fi (AP) görevlerini bir arada sunar.'
+    explanation: 'Ev tipi cihazlar modem, yönlendirici, kablo portları (switch) ve Wi-Fi (AP) görevlerini tek kutuda toplar.'
   },
   {
     id: 'ag-w1-9', weekOrder: 1,
-    prompt: 'Bir ofisteki ağ yazıcısını tüm çalışanların bilgisayarları kapalıyken bile kullanabilmesi için yazıcı nereye bağlanmalıdır?',
+    prompt: 'Ofisteki tek yazıcıyı Ali’nin bilgisayarı kapalıyken bile herkesin kullanabilmesi için yazıcı nereye bağlanmalıdır?',
     options: [
-      { id: 'A', text: 'Yalnızca bir çalışanın bilgisayarına USB ile' },
-      { id: 'B', text: 'Doğrudan yerel ağdaki Switch veya kablosuz Access Point’e' },
-      { id: 'C', text: 'Farklı bir binadaki dış WAN portuna' },
-      { id: 'D', text: 'Yalnızca sunucunun seri (COM) portuna' }
+      { id: 'A', text: 'Sadece Ali’nin bilgisayarına USB ile' },
+      { id: 'B', text: 'Yerel ağdaki Switch veya Wi-Fi ağına' },
+      { id: 'C', text: 'Komşu binadaki farklı bir modeme' },
+      { id: 'D', text: 'Yalnızca bir monitörün arkasına' }
     ],
     correctOption: 'B',
-    explanation: 'Yazıcı doğrudan yerel ağa (Switch/AP) bağlandığında tek bir PC’ye bağımlı kalmadan tüm ağa hizmet verir.'
+    explanation: 'Doğrudan ağa bağlanan yazıcı, tek bir bilgisayara bağlı kalmadan tüm ağa hizmet verir.'
   },
   {
     id: 'ag-w1-10', weekOrder: 1,
-    prompt: 'Aşağıdakilerden hangisi kapsamı bakımından bir WAN (Geniş Alan Ağı) örneğidir?',
+    prompt: 'Aşağıdakilerden hangisi bir Yerel Alan Ağı (LAN) değil, Geniş Alan Ağı (WAN) örneğidir?',
     options: [
-      { id: 'A', text: 'Okul bilgisayar laboratuvarındaki 25 bilgisayarlı ağ' },
-      { id: 'B', text: 'Bir ofis katındaki yazıcı ve bilgisayar ağı' },
+      { id: 'A', text: 'Okuldaki bilgisayar sınıfı ağı' },
+      { id: 'B', text: 'Bir kafedeki müşteri Wi-Fi ağı' },
       { id: 'C', text: 'Farklı şehirlerdeki banka şubelerini birbirine bağlayan ağ' },
-      { id: 'D', text: 'Evdeki akıllı TV ve telefonların bağlı olduğu Wi-Fi ağı' }
+      { id: 'D', text: 'Evdeki bilgisayar ve telefonların bağlı olduğu ağ' }
     ],
     correctOption: 'C',
-    explanation: 'Farklı coğrafi bölgeleri/şehirleri bağlayan ağlar WAN kapsamındadır; diğerleri LAN örneğidir.'
+    explanation: 'Şehirleri veya ülkeleri birbirine bağlayan geniş kapsamlı ağlar WAN örneğidir.'
   },
 
-  // ================= HAFTA 2 (10 Soru) =================
+  // ================= HAFTA 2: CİHAZLAR NASIL BAĞLANIR? =================
   {
     id: 'ag-w2-1', weekOrder: 2,
-    prompt: 'İki bina arasında 250 metre mesafede, yüksek hızda ve elektromanyetik parazitten etkilenmeyecek omurga bağlantısı için en uygun kablo hangisidir?',
+    prompt: 'Kampüsteki iki farklı bina arasında uzun mesafede, parazitten etkilenmeden hızlı veri iletmek için hangi kablo seçilmelidir?',
     options: [
-      { id: 'A', text: 'Cat6 UTP bakır kablo' },
-      { id: 'B', text: 'Cat5e STP bakır kablo' },
+      { id: 'A', text: 'Bakır Ethernet kablosu (Cat6)' },
+      { id: 'B', text: 'Telefon kablosu (RJ-11)' },
       { id: 'C', text: 'Fiber optik kablo' },
-      { id: 'D', text: 'Koaksiyel RG-59 kablo' }
+      { id: 'D', text: 'Kısa USB uzatma kablosu' }
     ],
     correctOption: 'C',
-    explanation: 'Bakır Ethernet kabloları ~100 m ile sınırlıdır; 250 m ve parazitsiz iletim için fiber optik gerekir.'
+    explanation: 'Fiber optik ışıkla iletim yaptığı için binalar arası uzun mesafede kayıpsız ve parazitsiz çalışır.'
   },
   {
     id: 'ag-w2-2', weekOrder: 2,
-    prompt: 'Her cihazın merkezdeki bir Switch’e ayrı bir kabloyla bağlandığı ve günümüz yerel ağlarında en yaygın kullanılan topoloji hangisidir?',
+    prompt: 'Tüm bilgisayarların ve yazıcının merkezdeki bir Switch cihazına ayrı kablolarla bağlandığı ağ düzenine ne ad verilir?',
     options: [
-      { id: 'A', text: 'Ortak Yol (Bus) Topolojisi' },
+      { id: 'A', text: 'Halka (Ring) Topolojisi' },
       { id: 'B', text: 'Yıldız (Star) Topolojisi' },
-      { id: 'C', text: 'Halka (Ring) Topolojisi' },
-      { id: 'D', text: 'Tam Örgü (Full Mesh) Topolojisi' }
+      { id: 'C', text: 'Ortak Yol (Bus) Topolojisi' },
+      { id: 'D', text: 'Zincir Topolojisi' }
     ],
     correctOption: 'B',
-    explanation: 'Modern Ethernet ağları merkezde Switch bulunan Yıldız topolojisiyle kurulur.'
+    explanation: 'Merkezdeki Switch etrafında toplanan yapı Yıldız Topolojisidir.'
   },
   {
     id: 'ag-w2-3', weekOrder: 2,
-    prompt: 'Yıldız topolojisiyle kurulmuş bir laboratuvarda 12 numaralı bilgisayarın Switch’e giden kablosu koparsa ağ nasıl etkilenir?',
+    prompt: 'Mantık Sorusu: Yıldız topolojisiyle kurulu ofiste PC1’in kablosu koparsa PC2 ve PC3 yazıcıdan çıktı almaya devam edebilir mi?',
     options: [
-      { id: 'A', text: 'Tüm laboratuvardaki bilgisayarların bağlantısı kesilir.' },
-      { id: 'B', text: 'Switch otomatik olarak diğer bilgisayarların hızını yarıya düşürür.' },
-      { id: 'C', text: 'Yalnızca 12 numaralı bilgisayar ağdan kopar; diğer cihazlar etkilenmez.' },
-      { id: 'D', text: 'Ağ geçici olarak Halka (Ring) topolojisine dönüşür.' }
+      { id: 'A', text: 'Hayır, bir kablo kopunca tüm ağ çöker.' },
+      { id: 'B', text: 'Evet, yalnızca PC1 ağdan kopar; diğer cihazlar çalışmaya devam eder.' },
+      { id: 'C', text: 'Sadece PC2 çıktı alabilir, PC3 alamaz.' },
+      { id: 'D', text: 'Switch kapanıp yeniden açılana kadar kimse çıktı alamaz.' }
     ],
-    correctOption: 'C',
-    explanation: 'Yıldız topolojisinde uç kablo arızası yalnızca ilgili cihazı etkiler.'
+    correctOption: 'B',
+    explanation: 'Yıldız topolojisinde her cihaz kendi kablosuna sahiptir; bir kablonun kopması sadece o cihazı etkiler.'
   },
   {
     id: 'ag-w2-4', weekOrder: 2,
-    prompt: 'Fiber optik kabloların yüksek gerilim hatlarının yanından geçerken bile veri bozulması yaşamamasının temel nedeni nedir?',
+    prompt: 'Fiber optik kabloların içinden veri ne şekilde gönderilir?',
     options: [
-      { id: 'A', text: 'Kalın alüminyum folyoyla topraklanmış olması' },
-      { id: 'B', text: 'Veriyi elektrik akımı yerine cam/plastik lifler içinde ışık darbeleriyle taşıması' },
-      { id: 'C', text: 'Bakır tellerin daha sık bükülmüş olması' },
-      { id: 'D', text: 'Veriyi yalnızca tek yönde iletmesi' }
+      { id: 'A', text: 'Bakır tel içinden geçen elektrik akımıyla' },
+      { id: 'B', text: 'Cam veya plastik lifler içinden gönderilen ışık sinyalleriyle' },
+      { id: 'C', text: 'Kablo dışından yayılan radyo dalgalarıyla' },
+      { id: 'D', text: 'Ses titreşimleriyle' }
     ],
     correctOption: 'B',
-    explanation: 'Işık sinyalleri elektromanyetik alanlardan (EMI) etkilenmez.'
+    explanation: 'Fiber optik kablolar veriyi ışık sinyalleri olarak taşır.'
   },
   {
     id: 'ag-w2-5', weekOrder: 2,
-    prompt: 'Cat6 bakır Ethernet kablolarının uçlarında kullanılan standart 8 pinli konnektör hangisidir?',
+    prompt: 'Bilgisayar kasasının arkasındaki kablolu ağ girişine (Ethernet) takılan standart 8 pinli uç hangisidir?',
     options: [
-      { id: 'A', text: 'RJ-11' },
-      { id: 'B', text: 'BNC' },
+      { id: 'A', text: 'RJ-11 (Telefon ucu)' },
+      { id: 'B', text: 'HDMI' },
       { id: 'C', text: 'RJ-45' },
-      { id: 'D', text: 'SC/LC' }
+      { id: 'D', text: 'VGA' }
     ],
     correctOption: 'C',
-    explanation: 'RJ-45 8 pinli Ethernet konnektörüdür (RJ-11 telefon, BNC koaksiyel, SC/LC fiber içindir).'
+    explanation: 'Kablolu Ethernet bağlantılarında RJ-45 konnektör kullanılır.'
   },
   {
     id: 'ag-w2-6', weekOrder: 2,
-    prompt: '5 GHz Wi-Fi bandının 2.4 GHz bandına göre temel farkı aşağıdakilerden hangisidir?',
+    prompt: '5 GHz Wi-Fi ağı modemin yanında çok hızlıyken kalın beton duvarlı arka odada neden 2.4 GHz’e göre daha çabuk zayıflar?',
     options: [
-      { id: 'A', text: 'Daha yüksek veri hızı sunar ancak duvarlardan geçişi ve menzili daha kısadır.' },
-      { id: 'B', text: 'Duvarlardan çok daha kolay geçer ve menzili iki kat uzundur.' },
-      { id: 'C', text: 'Yalnızca kablolu cihazlar tarafından kullanılabilir.' },
-      { id: 'D', text: 'Hiçbir şekilde parazitten etkilenmez.' }
+      { id: 'A', text: 'Yüksek frekanslı 5 GHz sinyali duvar ve metal engellerden daha zor geçer, menzili daha kısadır.' },
+      { id: 'B', text: '5 GHz yalnızca kablolu bilgisayarlara özeldir.' },
+      { id: 'C', text: '2.4 GHz sinyali kablodan, 5 GHz havadan gider.' },
+      { id: 'D', text: '5 GHz ağı aynı anda sadece 1 cihaza izin verir.' }
     ],
     correctOption: 'A',
-    explanation: 'Yüksek frekans (5 GHz) daha fazla bant genişliği sağlar ama fiziksel engellerde daha hızlı zayıflar.'
+    explanation: '5 GHz daha hızlıdır ama menzili kısadır; 2.4 GHz engellerden daha kolay geçer.'
   },
   {
     id: 'ag-w2-7', weekOrder: 2,
-    prompt: 'Standart Cat6 UTP kablonun tek parça halinde güvenilir veri iletebileceği maksimum önerilen mesafe yaklaşık kaç metredir?',
+    prompt: 'Bakır Ethernet kablosu (Cat6) ile tek parça halinde güvenilir bağlantı kurulabilecek maksimum mesafe yaklaşık kaç metredir?',
     options: [
-      { id: 'A', text: '15 metre' },
+      { id: 'A', text: '10 metre' },
       { id: 'B', text: '100 metre' },
       { id: 'C', text: '500 metre' },
       { id: 'D', text: '2000 metre' }
     ],
     correctOption: 'B',
-    explanation: 'Ethernet bakır kablolamada (Cat5e/Cat6) standart maksimum segment uzunluğu 100 metredir.'
+    explanation: 'Bakır Ethernet kabloları yaklaşık 100 metreye kadar verimli çalışır; daha uzun mesafede fiber kullanılır.'
   },
   {
     id: 'ag-w2-8', weekOrder: 2,
-    prompt: 'Yıldız topolojisinin en kritik tekil arıza noktası (Single Point of Failure) aşağıdakilerden hangisidir?',
+    prompt: 'Mantık Sorusu: Yıldız topolojisinde tek bir kablo koparsa sorun küçük olur; peki hangi parça arızalanırsa tüm ağ tamamen durur?',
     options: [
-      { id: 'A', text: 'İstemcilerden birinin ağ kablosu' },
+      { id: 'A', text: 'PC1’in ağ kablosu' },
       { id: 'B', text: 'Merkezdeki Switch cihazı' },
-      { id: 'C', text: 'Ağdaki paylaşımlı yazıcı' },
-      { id: 'D', text: 'Kullanıcı bilgisayarlarından birinin NIC kartı' }
+      { id: 'C', text: 'Ağdaki yazıcı' },
+      { id: 'D', text: 'Telefonlardan biri' }
     ],
     correctOption: 'B',
-    explanation: 'Merkezdeki Switch arızalandığında kendisine bağlı tüm düğümler iletişimi kaybeder.'
+    explanation: 'Tüm cihazlar merkezdeki Switch üzerinden haberleştiği için Switch arızalanırsa ağın tamamı durur.'
   },
   {
     id: 'ag-w2-9', weekOrder: 2,
-    prompt: 'Bir oyun veya canlı sınav laboratuvarında gecikme dalgalanmasını (jitter) en aza indirmek için neden kablolu bağlantı tercih edilir?',
+    prompt: 'Bir kafede kasa bilgisayarı ve müşteri telefonları ağa bağlanacaktır. En mantıklı kurgu hangisidir?',
     options: [
-      { id: 'A', text: 'Kablolu hat yarı-çift yönlü (half-duplex) çalıştığı için' },
-      { id: 'B', text: 'Kablolu bağlantı paylaşımlı radyo kanalındaki çakışma ve sinyal düşüşlerinden etkilenmez.' },
-      { id: 'C', text: 'Ethernet kabloları IP adresi olmadan paket taşır.' },
-      { id: 'D', text: 'Kablolu bağlantıda DNS sorgusu gerekmez.' }
+      { id: 'A', text: 'Kasa bilgisayarı ve Erişim Noktası (AP) Switch’e kabloyla; telefonlar AP’ye kablosuz bağlanır.' },
+      { id: 'B', text: 'Telefonlar doğrudan Switch’e kabloyla, kasa bilgisayarı Bluetooth ile bağlanır.' },
+      { id: 'C', text: 'Erişim Noktası Switch’e bağlanmadan tek başına kasa ile haberleşir.' },
+      { id: 'D', text: 'Kasa bilgisayarı ve telefonların hepsi birbirine doğrudan bağlanır.' }
     ],
-    correctOption: 'B',
-    explanation: 'Kablolu Ethernet tam çift yönlü ve parazite karşı izoledir; Wi-Fi ise paylaşımlı hava ortamını kullanır.'
+    correctOption: 'A',
+    explanation: 'Sabit kasa ve AP Switch’e kablolu bağlanır; kablosuz telefonlar AP üzerinden ağa katılır.'
   },
   {
     id: 'ag-w2-10', weekOrder: 2,
-    prompt: 'UTP (Unshielded Twisted Pair) kablolarda tel çiftlerinin belirli aralıklarla bükülmesinin amacı nedir?',
+    prompt: 'Bakır ağ kablolarının içindeki tellerin ikişerli şekilde birbirine sarılı (bükümlü) olmasının sebebi nedir?',
     options: [
-      { id: 'A', text: 'Kablo çapını küçülterek RJ-45’e sığdırmak' },
-      { id: 'B', text: 'Çapraz karışma (crosstalk) ve dış elektromanyetik girişimi dengelemek' },
-      { id: 'C', text: 'Bakır direncini artırarak voltajı yükseltmek' },
-      { id: 'D', text: 'Kablo uzunluğunu 100 metreden 300 metreye çıkarmak' }
+      { id: 'A', text: 'Kablonun kopmasını önleyip daha sert olmasını sağlamak' },
+      { id: 'B', text: 'Dışarıdan ve yan tellerden gelen elektriksel paraziti azaltmak' },
+      { id: 'C', text: 'Kablodan ışık sinyali geçirebilmek' },
+      { id: 'D', text: 'Kablo uzunluğunu iki katına çıkarmak' }
     ],
     correctOption: 'B',
-    explanation: 'Büküm sayesinde komşu çiftlerin ve dış kaynakların oluşturduğu manyetik parazit birbirini sönümler.'
+    explanation: 'Bükümlü çiftler elektromanyetik paraziti (girişimi) azaltarak sinyali temiz tutar.'
   },
 
-  // ================= HAFTA 3 (10 Soru) =================
+  // ================= HAFTA 3: FOTOĞRAFIN AĞDAKİ YOLCULUĞU =================
   {
     id: 'ag-w3-1', weekOrder: 3,
-    prompt: 'Canlı ses/görüntü görüşmesinde kaybolan eski bir paketin yeniden gönderilmesinin istenmemesinin nedeni nedir?',
+    prompt: 'Mantık Sorusu: Canlı telefon veya görüntülü görüşmede bir ses paketi yolda kaybolursa neden geri dönüp o eski paketi beklemeyiz?',
     options: [
-      { id: 'A', text: 'Ses paketlerinin IP başlığı taşımaması' },
-      { id: 'B', text: 'Eski paketi beklemenin gecikmeyi artırıp gerçek zamanlı akışı bozması' },
-      { id: 'C', text: 'Router cihazlarının UDP paketlerini hiçbir zaman yönlendirmemesi' },
-      { id: 'D', text: 'Ses verisinin yalnızca MAC adresiyle iletilmesi' }
+      { id: 'A', text: 'Ses paketlerinin adresi olmadığı için' },
+      { id: 'B', text: 'Eski paketi beklemek gecikmeye yol açıp canlı konuşmayı takılmalı hale getireceği için' },
+      { id: 'C', text: 'Modemler ses paketlerini hiçbir zaman iletmediği için' },
+      { id: 'D', text: 'Canlı görüşmede yalnızca tek paket gönderildiği için' }
     ],
     correctOption: 'B',
-    explanation: 'Gerçek zamanlı akışta zamanı geçmiş paketi beklemek takılmaya yol açar; süreklilik önceliklidir.'
+    explanation: 'Canlı iletişimde hız ve akıcılık önceliklidir; geçmiş saniyedeki bir ses parçasını beklemek konuşmayı bozar.'
   },
   {
     id: 'ag-w3-2', weekOrder: 3,
-    prompt: 'Büyük bir dosya ağda paketlere bölündüğünde paketler alıcıya farklı rotalardan karışık sırada ulaşabilir. Doğru birleştirme ne ile sağlanır?',
+    prompt: 'Bir fotoğraf 4 parçaya (pakete) bölünüp gönderildiğinde, alıcı farklı yollardan karışık gelen parçaları doğru sırayla nasıl birleştirir?',
     options: [
-      { id: 'A', text: 'Paket başlığındaki sıra numarası (Sequence Number) ile' },
-      { id: 'B', text: 'Modemin hızını düşürerek' },
-      { id: 'C', text: 'MAC adreslerini alfabetik sıralayarak' },
-      { id: 'D', text: 'Her paketi ayrı bir IP adresine göndererek' }
+      { id: 'A', text: 'Her paketin üzerindeki sıra numarasına (1/4, 2/4...) bakarak' },
+      { id: 'B', text: 'Paketlerin boyutunu ölçerek' },
+      { id: 'C', text: 'Rastgele birleştirip tahmin ederek' },
+      { id: 'D', text: 'Modemi kapatıp açarak' }
     ],
     correctOption: 'A',
-    explanation: 'TCP sıra numaraları sayesinde alıcı karışık gelen paketleri doğru düzene sokar.'
+    explanation: 'Paketlerin üzerine eklenen sıra numarası sayesinde alıcı veriyi eksiksiz ve doğru sırayla birleştirir.'
   },
   {
     id: 'ag-w3-3', weekOrder: 3,
-    prompt: 'Verinin tek parça yerine küçük paketlere bölünerek gönderilmesinin hata yönetimi açısından en büyük avantajı nedir?',
+    prompt: 'Büyük bir dosyanın tek parça yerine küçük paketlere bölünerek gönderilmesinin en önemli faydası nedir?',
     options: [
-      { id: 'A', text: 'Hata oluştuğunda yalnızca bozulan veya kaybolan paketin tekrar gönderilmesi' },
-      { id: 'B', text: 'Kablo veya kablosuz ortama ihtiyaç kalmaması' },
-      { id: 'C', text: 'Paket başlıklarının tamamen kaldırılması' },
-      { id: 'D', text: 'Verinin şifrelenmesine gerek kalmaması' }
+      { id: 'A', text: 'Yolda bir hata olursa tüm dosyayı değil, sadece bozulan küçük paketi tekrar göndermek' },
+      { id: 'B', text: 'Kabloya hiç ihtiyaç duymamak' },
+      { id: 'C', text: 'Alıcı adresine gerek kalmamak' },
+      { id: 'D', text: 'Dosyanın boyutunu sıfıra indirmek' }
     ],
     correctOption: 'A',
-    explanation: 'Tüm dosyayı baştan göndermek yerine sadece sorunlu paket yeniden iletilir.'
+    explanation: 'Paketleme sayesinde kayıp veya bozulan küçük parça kolayca yeniden istenir.'
   },
   {
     id: 'ag-w3-4', weekOrder: 3,
-    prompt: 'Farklı üreticilerin cihaz ve yazılımlarının aynı ağda sorunsuz haberleşebilmesini sağlayan ortak kurallar bütününe ne ad verilir?',
+    prompt: 'Farklı marka telefon ve bilgisayarların aynı ağda birbirini anlayabilmesini sağlayan ortak iletişim kurallarına ne denir?',
     options: [
       { id: 'A', text: 'Ağ Topolojisi' },
       { id: 'B', text: 'Ağ Protokolleri' },
-      { id: 'C', text: 'Alt Ağ Maskesi' },
-      { id: 'D', text: 'ARP Önbelleği' }
+      { id: 'C', text: 'Donanım Sürücüleri' },
+      { id: 'D', text: 'Kablo Renkleri' }
     ],
     correctOption: 'B',
-    explanation: 'Protokoller (TCP/IP, HTTP, DNS vb.) cihazlar arası ortak iletişim dilidir.'
+    explanation: 'Protokoller farklı cihazların aynı kurallar çerçevesinde haberleşmesini sağlar.'
   },
   {
     id: 'ag-w3-5', weekOrder: 3,
-    prompt: 'Bir bankacılık işlemi veya yazılım paketi indirilirken eksiksiz ve sıralı teslimat için hangi taşıma katmanı protokolü kullanılır?',
+    prompt: 'Bir ödev dosyası veya fotoğraf indirirken hiçbir parçanın kaybolmamasını garanti eden protokol hangisidir?',
     options: [
       { id: 'A', text: 'UDP' },
-      { id: 'B', text: 'ICMP' },
+      { id: 'B', text: 'ARP' },
       { id: 'C', text: 'TCP' },
-      { id: 'D', text: 'ARP' }
+      { id: 'D', text: 'Wi-Fi' }
     ],
     correctOption: 'C',
-    explanation: 'TCP bağlantı kurar, onay (ACK) alır ve kayıp paketleri yeniden gönderir.'
+    explanation: 'TCP her paketin ulaştığını doğrular, eksik kalan paketleri tekrar ister.'
   },
   {
     id: 'ag-w3-6', weekOrder: 3,
-    prompt: 'Ağ mimarisinin katmanlara (Uygulama, Taşıma, Ağ, Veri Bağlantısı/Fiziksel) ayrılmasının mühendislik açısından temel faydası nedir?',
+    prompt: 'Ağ iletişiminin katmanlara ayrılmasının (Uygulama, Taşıma, Ağ, Fiziksel) günlük hayattaki en pratik yararı nedir?',
     options: [
-      { id: 'A', text: 'Her katmanın diğerlerini bozmadan bağımsız geliştirilebilmesi ve arızaların izole edilmesi' },
-      { id: 'B', text: 'Tüm verilerin tek bir dev pakette birleştirilmesi' },
-      { id: 'C', text: 'Yönlendirici ve anahtar ihtiyacının ortadan kalkması' },
-      { id: 'D', text: 'Kablosuz hızın fiziksel sınırların üzerine çıkması' }
+      { id: 'A', text: 'Kablodan Wi-Fi’a geçtiğimizde web tarayıcımızı değiştirmemize gerek kalmaması' },
+      { id: 'B', text: 'İnternetin kablosuz olarak 100 kat hızlanması' },
+      { id: 'C', text: 'IP adreslerine olan ihtiyacın bitmesi' },
+      { id: 'D', text: 'Tüm dosyaların şifresiz gönderilmesi' }
     ],
     correctOption: 'A',
-    explanation: 'Katmanlı yapı karmaşıklığı böler; örneğin Wi-Fi’dan Ethernet’e geçerken tarayıcıyı değiştirmek gerekmez.'
+    explanation: 'Katmanlar birbirinden bağımsızdır; alttaki bağlantı türü değişse bile üstteki uygulamalar çalışmaya devam eder.'
   },
   {
     id: 'ag-w3-7', weekOrder: 3,
-    prompt: 'Bir web isteği gönderilirken verinin kapsüllenme (encapsulation) yönü nasıldır?',
+    prompt: 'Ali, Ayşe’ye fotoğraf gönderirken fotoğrafın üzerine hedef/kaynak ve sıra bilgilerinin eklenip yola çıkması hangi sırayla olur?',
     options: [
-      { id: 'A', text: 'Göndericide Fiziksel’den Uygulama’ya, alıcıda Uygulama’dan Fiziksel’e' },
-      { id: 'B', text: 'Göndericide Uygulama’dan Fiziksel’e, alıcıda Fiziksel’den Uygulama’ya' },
-      { id: 'C', text: 'Her iki tarafta da yalnızca Ağ katmanında' },
-      { id: 'D', text: 'Katmanlar yalnızca hata oluştuğunda devreye girer' }
+      { id: 'A', text: 'Önce dosya seçilir → parçalara ayrılır → adres/sıra bilgisi eklenir → ağda taşınır → alıcıda birleştirilir.' },
+      { id: 'B', text: 'Önce ağda taşınır → sonra alıcıda parçalara ayrılır → sonra göndericide seçilir.' },
+      { id: 'C', text: 'Önce birleştirilir → sonra adresi silinir → sonra gönderilir.' },
+      { id: 'D', text: 'Sıralama önemli değildir, her aşama aynı anda olur.' }
     ],
-    correctOption: 'B',
-    explanation: 'Göndericide yukarıdan aşağı başlıklar eklenir (kapsülleme), alıcıda aşağıdan yukarı başlıklar açılır.'
+    correctOption: 'A',
+    explanation: 'Veri göndericide hazırlanıp paketlenir, taşınır ve alıcıda yeniden birleştirilir.'
   },
   {
     id: 'ag-w3-8', weekOrder: 3,
-    prompt: 'Ağ paketinin başlığında (Header) yönlendirme için aşağıdakilerden hangisi bulunur?',
+    prompt: 'Bir mektubun zarfı gibi, ağ paketinin başlık (Header) kısmında mutlaka hangi bilgi yer almalıdır?',
     options: [
-      { id: 'A', text: 'Kaynak ve Hedef adres bilgileri ile kontrol alanları' },
-      { id: 'B', text: 'Kullanıcının işletim sistemi ürün anahtarı' },
-      { id: 'C', text: 'Alıcı bilgisayarın RAM miktarı' },
-      { id: 'D', text: 'Kablonun uzunluk bilgisi' }
+      { id: 'A', text: 'Gönderen (Kaynak) ve Alıcı (Hedef) adresleri' },
+      { id: 'B', text: 'Bilgisayarın ekran boyutu' },
+      { id: 'C', text: 'Kullanıcının klavye markası' },
+      { id: 'D', text: 'Kablonun fiyatı' }
     ],
     correctOption: 'A',
-    explanation: 'Header alanı paketin nereden gelip nereye gideceğini ve nasıl işleneceğini belirtir.'
+    explanation: 'Paketin doğru yere ulaşması ve yanıt dönebilmesi için kaynak ve hedef adresi şarttır.'
   },
   {
     id: 'ag-w3-9', weekOrder: 3,
-    prompt: 'Aynı ağ hattını kullanan birden fazla bilgisayarın birbirini tamamen bloke etmeden eşzamanlı veri aktarabilmesi ne sayesindedir?',
+    prompt: 'Mantık Sorusu: Aynı internet hattından bir kişi büyük bir film indirirken diğeri aynı anda mesaj gönderebiliyor. Bunu ne sağlar?',
     options: [
-      { id: 'A', text: 'Paket anahtarlama ile hattın küçük dilimler halinde paylaşılması' },
-      { id: 'B', text: 'Dosyaların sıkıştırılmadan tek blokta yollanması' },
-      { id: 'C', text: 'Switch’in her paketten sonra yeniden başlatılması' },
-      { id: 'D', text: 'Aynı anda tek cihazın kablosunun takılı bırakılması' }
+      { id: 'A', text: 'Filmin küçük paketlere bölünüp mesaj paketleriyle sırayla hattı paylaşması' },
+      { id: 'B', text: 'Mesajın film bitene kadar 2 saat beklemesi' },
+      { id: 'C', text: 'İki kişinin aynı bilgisayarı kullanması' },
+      { id: 'D', text: 'Modemin filmi otomatik silmesi' }
     ],
     correctOption: 'A',
-    explanation: 'Paket anahtarlama sayesinde farklı akışlara ait paketler aynı hattı sırayla ve adil paylaşır.'
+    explanation: 'Paketleme sayesinde büyük bir dosya hattı tek başına kilitlemez; küçük paketler sırayla taşınır.'
   },
   {
     id: 'ag-w3-10', weekOrder: 3,
-    prompt: 'UDP protokolünün çevrimiçi oyunlar ve DNS sorguları gibi alanlarda tercih edilmesinin temel nedeni nedir?',
+    prompt: 'Çevrimiçi oyunlarda ve canlı yayınlarda "onay beklemeden hızlı iletim" gerektiği için hangi protokol öne çıkar?',
     options: [
-      { id: 'A', text: 'Üçlü el sıkışma ve onay bekleme yükü olmadığı için düşük gecikme sunması' },
-      { id: 'B', text: 'Kayıp paketleri TCP’den daha fazla kez tekrar göndermesi' },
-      { id: 'C', text: 'Veriyi otomatik olarak şifrelemesi' },
-      { id: 'D', text: 'Yalnızca yerel ağda çalışması' }
+      { id: 'A', text: 'UDP' },
+      { id: 'B', text: 'TCP' },
+      { id: 'C', text: 'ARP' },
+      { id: 'D', text: 'DHCP' }
     ],
     correctOption: 'A',
-    explanation: 'UDP bağlantısızdır; başlık yükü az ve gecikmesi düşüktür.'
+    explanation: 'UDP onay ve tekrar bekleme adımlarını atladığı için çok hızlı ve düşük gecikmelidir.'
   },
 
-  // ================= HAFTA 4 (10 Soru) =================
+  // ================= HAFTA 4: IP, MAC, ARP, DHCP, DNS =================
   {
     id: 'ag-w4-1', weekOrder: 4,
-    prompt: 'Bir bilgisayar aynı yerel ağdaki 192.168.1.50 cihazına paket gönderecek ama hedef MAC adresini bilmiyor. İlk hangi protokol çalışır?',
+    prompt: 'Bilgisayar hedef cihazın IP adresini biliyor fakat aynı yerel ağdaki fiziksel (MAC) adresini bilmiyorsa kiminle olduğunu öğrenmek için ne kullanır?',
     options: [
       { id: 'A', text: 'DNS' },
       { id: 'B', text: 'DHCP' },
       { id: 'C', text: 'ARP' },
-      { id: 'D', text: 'ICMP' }
+      { id: 'D', text: 'HTTP' }
     ],
     correctOption: 'C',
-    explanation: 'ARP (Address Resolution Protocol) bilinen IP adresine karşılık gelen MAC adresini bulur.'
+    explanation: 'ARP, IP adresini yerel ağdaki MAC (donanım) adresine eşleştirir.'
   },
   {
     id: 'ag-w4-2', weekOrder: 4,
-    prompt: 'Alt ağ maskesi 255.255.255.0 iken 192.168.10.15 IP adresine sahip cihaz hangi adresle doğrudan Switch üzerinden haberleşebilir?',
+    prompt: 'Mantık Sorusu: Alt ağ maskesi 255.255.255.0 iken 192.168.1.15 bilgisayarı aşağıdakilerden hangisiyle aynı yerel ağdadır?',
     options: [
-      { id: 'A', text: '192.168.11.15' },
-      { id: 'B', text: '192.168.10.200' },
-      { id: 'C', text: '192.168.1.15' },
-      { id: 'D', text: '10.168.10.15' }
+      { id: 'A', text: '192.168.2.15' },
+      { id: 'B', text: '192.168.1.40' },
+      { id: 'C', text: '10.0.0.15' },
+      { id: 'D', text: '192.168.10.15' }
     ],
     correctOption: 'B',
-    explanation: '255.255.255.0 maskesinde ilk 3 oktet (192.168.10) ağ kimliğidir; sadece 192.168.10.200 aynı ağdadır.'
+    explanation: '255.255.255.0 maskesinde ilk 3 sayı (192.168.1) aynıysa cihazlar aynı yerel ağdadır.'
   },
   {
     id: 'ag-w4-3', weekOrder: 4,
-    prompt: 'Ağ kartına (NIC) üretim aşamasında atanan ve 48 bit (ör. 00:1A:2B:3C:4D:5E) yapıda olan fiziksel adres hangisidir?',
+    prompt: 'Ağ kartının üzerinde fabrikada tanımlanmış, değişmeyen kimlik numarası hangisidir?',
     options: [
       { id: 'A', text: 'IPv4 Adresi' },
       { id: 'B', text: 'MAC Adresi' },
-      { id: 'C', text: 'Loopback Adresi' },
-      { id: 'D', text: 'Varsayılan Ağ Geçidi' }
+      { id: 'C', text: 'Varsayılan Ağ Geçidi' },
+      { id: 'D', text: 'DNS Adresi' }
     ],
     correctOption: 'B',
-    explanation: 'MAC adresi Katman 2’de kullanılan 48 bitlik donanım adresidir.'
+    explanation: 'MAC adresi cihazın ağ kartına ait fiziksel donanım adresidir.'
   },
   {
     id: 'ag-w4-4', weekOrder: 4,
-    prompt: 'Aynı yerel ağdaki iki cihaza elle aynı statik IP adresi (ör. 192.168.1.20) tanımlanırsa ne meydana gelir?',
+    prompt: 'Aynı sınıftaki iki bilgisayara yanlışlıkla aynı IP adresi (ör. 192.168.1.25) verilirse ne olur?',
     options: [
-      { id: 'A', text: 'Router otomatik olarak ikinci cihazın IP’sini değiştirir.' },
-      { id: 'B', text: 'IP çakışması oluşur ve her iki cihazda da ağ iletişimi kararsızlaşır veya kesilir.' },
-      { id: 'C', text: 'Cihazlar yük dengeleme (load balancing) moduna geçer.' },
-      { id: 'D', text: 'Yalnızca kablosuz cihazlar etkilenir, kablolular etkilenmez.' }
+      { id: 'A', text: 'İkisi de daha hızlı internete girer.' },
+      { id: 'B', text: 'IP çakışması yaşanır ve cihazların ağ bağlantısı bozulur/kesilir.' },
+      { id: 'C', text: 'Switch iki bilgisayarın MAC adresini birleştirir.' },
+      { id: 'D', text: 'Hiçbir sorun olmaz, normal çalışırlar.' }
     ],
     correctOption: 'B',
-    explanation: 'Aynı alt ağda IP adresleri benzersiz olmalıdır; çakışma paketlerin yanlış veya kesintili ulaşmasına yol açar.'
+    explanation: 'Aynı ağda her cihazın kendine özgü (benzersiz) bir IP adresi olmalıdır.'
   },
   {
     id: 'ag-w4-5', weekOrder: 4,
-    prompt: 'Bilgisayar, yazıcının MAC adresini öğrendikten sonra her yeni paket için neden tekrar ARP yayını yapmaz?',
+    prompt: 'Bilgisayar A, yazıcının MAC adresini bir kez ARP ile öğrendikten sonra neden her saniye tekrar "Bu IP kimin?" diye sormaz?',
     options: [
-      { id: 'A', text: 'IP–MAC eşleşmesini geçici olarak ARP önbelleğinde (ARP Cache) sakladığı için' },
-      { id: 'B', text: 'Switch tüm IP adreslerini otomatik olarak sildiği için' },
-      { id: 'C', text: 'DNS sunucusu MAC adreslerini kalıcı olarak kaydettiği için' },
-      { id: 'D', text: 'ARP ömrü boyunca yalnızca bir kez çalışıp devre dışı kaldığı için' }
+      { id: 'A', text: 'Öğrendiği IP–MAC eşleşmesini geçici olarak kendi ARP tablosunda (önbelleğinde) sakladığı için' },
+      { id: 'B', text: 'Yazıcı ilk sorudan sonra kapandığı için' },
+      { id: 'C', text: 'ARP sadece yılda bir kez çalışabildiği için' },
+      { id: 'D', text: 'İnternet kesildiğinde MAC adresleri silindiği için' }
     ],
     correctOption: 'A',
-    explanation: 'ARP tablosu belirli bir süre (TTL) boyunca IP–MAC eşleşmelerini önbellekte tutar.'
+    explanation: 'ARP tablosu öğrenilen adresleri geçici olarak hafızada tutarak gereksiz ağ trafiğini önler.'
   },
   {
     id: 'ag-w4-6', weekOrder: 4,
-    prompt: 'Yerel ağdaki bir cihaz, farklı bir ağdaki sunucuya (ör. 8.8.8.8) paket göndermek istediğinde çerçeveyi ilk olarak kimin MAC adresine yollar?',
+    prompt: 'Cihazımız kendi yerel ağı dışındaki bir web sitesine gitmek istediğinde paketi ilk olarak hangi kapıya yönlendirir?',
     options: [
-      { id: 'A', text: 'Uzak sunucunun (8.8.8.8) MAC adresine' },
-      { id: 'B', text: 'Varsayılan Ağ Geçidi (Router) arayüzünün MAC adresine' },
-      { id: 'C', text: 'Yerel DNS sunucusunun değil, kendi loopback (127.0.0.1) adresine' },
-      { id: 'D', text: 'Ağdaki en düşük IP’li istemciye' }
+      { id: 'A', text: 'Ağdaki yazıcıya' },
+      { id: 'B', text: 'Varsayılan Ağ Geçidine (Router / Modem)' },
+      { id: 'C', text: 'Kendi 127.0.0.1 adresine' },
+      { id: 'D', text: 'Sınıftaki başka bir öğrenci bilgisayarına' }
     ],
     correctOption: 'B',
-    explanation: 'Farklı ağa gidecek paketlerin Katman 2 hedefi Varsayılan Ağ Geçididir (Router).'
+    explanation: 'Yerel ağ dışına çıkan tüm trafik Varsayılan Ağ Geçidi (Router) üzerinden geçer.'
   },
   {
     id: 'ag-w4-7', weekOrder: 4,
-    prompt: 'ARP İsteği (ARP Request) yerel ağa hangi iletim türüyle gönderilir?',
+    prompt: 'Bir bilgisayar ağda "192.168.1.50 IP’li cihazın MAC adresi nedir?" sorusunu (ARP isteğini) kime sorar?',
     options: [
-      { id: 'A', text: 'Unicast (Yalnızca hedef cihaza)' },
-      { id: 'B', text: 'Broadcast (Yerel ağdaki tüm cihazlara yayın)' },
-      { id: 'C', text: 'Anycast (En yakın sunucuya)' },
-      { id: 'D', text: 'Dış internet omurgasına yönlendirme' }
+      { id: 'A', text: 'Yalnızca internetteki Google sunucusuna' },
+      { id: 'B', text: 'Yerel ağdaki tüm cihazlara yayın (Broadcast) yaparak' },
+      { id: 'C', text: 'Sadece yazıcıya' },
+      { id: 'D', text: 'Bluetooth üzerinden yakındaki telefona' }
     ],
     correctOption: 'B',
-    explanation: 'Hedef MAC adresi henüz bilinmediği için ARP isteği FF:FF:FF:FF:FF:FF adresine broadcast yapılır.'
+    explanation: 'Hedef bilinmediği için ARP isteği yerel ağdaki tüm cihazlara sorulur, sadece sahibi yanıt verir.'
   },
   {
     id: 'ag-w4-8', weekOrder: 4,
-    prompt: 'IPv4 adresleri kaç bitten oluşur ve standart olarak nasıl gösterilir?',
+    prompt: 'IPv4 adresleri (ör. 192.168.1.1) toplam kaç bitten oluşur?',
     options: [
-      { id: 'A', text: '48 bit — İki noktayla ayrılmış 6 onaltılık çift' },
-      { id: 'B', text: '32 bit — Noktayla ayrılmış 4 ondalık oktet' },
-      { id: 'C', text: '64 bit — Noktayla ayrılmış 8 grup' },
-      { id: 'D', text: '128 bit — İki noktayla ayrılmış 8 onaltılık grup' }
+      { id: 'A', text: '16 bit' },
+      { id: 'B', text: '32 bit' },
+      { id: 'C', text: '48 bit' },
+      { id: 'D', text: '128 bit' }
     ],
     correctOption: 'B',
-    explanation: 'IPv4 32 bit uzunluğundadır ve her biri 8 bit olan 4 oktet şeklinde yazılır.'
+    explanation: 'IPv4 32 bittir (4 adet 8 bitlik oktet). MAC 48 bit, IPv6 ise 128 bittir.'
   },
   {
     id: 'ag-w4-9', weekOrder: 4,
-    prompt: 'Ağa yeni bağlanan bir cihaza IP adresi, alt ağ maskesi, ağ geçidi ve DNS bilgisini otomatik atayan protokol hangisidir?',
+    prompt: 'Bir kafede Wi-Fi’a bağlandığımızda telefonumuza IP adresini elle girmemize gerek kalmadan otomatik veren servis hangisidir?',
     options: [
       { id: 'A', text: 'DNS' },
       { id: 'B', text: 'ARP' },
       { id: 'C', text: 'DHCP' },
-      { id: 'D', text: 'SNMP' }
+      { id: 'D', text: 'TCP' }
     ],
     correctOption: 'C',
-    explanation: 'DHCP (Dynamic Host Configuration Protocol) istemcilere dinamik ağ yapılandırması dağıtır.'
+    explanation: 'DHCP ağa katılan cihazlara otomatik olarak IP adresi ve ağ ayarlarını dağıtır.'
   },
   {
     id: 'ag-w4-10', weekOrder: 4,
-    prompt: 'Kullanıcıların hatırlayabildiği alan adlarını (ör. hitit.edu.tr) IP adreslerine çözümleyen sistem hangisidir?',
+    prompt: 'Tarayıcıya "www.hitit.edu.tr" yazdığımızda bu alan adını bilgisayarın anlayacağı IP adresine çeviren sistem hangisidir?',
     options: [
       { id: 'A', text: 'DHCP' },
       { id: 'B', text: 'ARP' },
       { id: 'C', text: 'DNS' },
-      { id: 'D', text: 'NAT' }
+      { id: 'D', text: 'MAC' }
     ],
     correctOption: 'C',
-    explanation: 'DNS (Domain Name System) alan adı–IP adresi çözümlemesi yapar.'
+    explanation: 'DNS (Alan Adı Sistemi) internetteki telefon rehberi gibi alan adlarını IP adreslerine çevirir.'
   },
 
-  // ================= HAFTA 5 (10 Soru) =================
+  // ================= HAFTA 5: SORUN GİDERME & GENEL MANTIK =================
   {
     id: 'ag-w5-1', weekOrder: 5,
-    prompt: 'Yerel ağdaki dosya sunucusu ve ağ yazıcısı sorunsuz çalışıyor ancak dış web sitelerine erişilemiyorsa sorun büyük olasılıkla nerededir?',
+    prompt: 'Ofiste ağ yazıcısı sorunsuz çıktı veriyor ama hiçbir bilgisayarda web siteleri açılmıyorsa sorun büyük ihtimalle nerededir?',
     options: [
-      { id: 'A', text: 'İstemcinin ağ kablosu kopmuştur.' },
-      { id: 'B', text: 'Switch cihazının tüm portları yanmıştır.' },
-      { id: 'C', text: 'Router WAN/Modem bağlantısı, ağ geçidi veya DNS ayarlarında sorun vardır.' },
-      { id: 'D', text: 'İstemcinin MAC adresi çakışmıştır.' }
+      { id: 'A', text: 'Bilgisayarların Ethernet kablolarında' },
+      { id: 'B', text: 'Switch cihazının güç kablosunda' },
+      { id: 'C', text: 'Modem/Router’ın dış internet hattında veya DNS ayarlarında' },
+      { id: 'D', text: 'Yazıcının tonerinde' }
     ],
     correctOption: 'C',
-    explanation: 'Yerel kaynaklar çalışıyorsa LAN sağlamdır; sorun dış çıkış (WAN/Gateway) veya DNS katmanındadır.'
+    explanation: 'Yerel yazıcı çalışıyorsa iç ağ (LAN) sağlamdır; sorun dış bağlantıda veya DNS’dedir.'
   },
   {
     id: 'ag-w5-2', weekOrder: 5,
-    prompt: 'Ağ arıza tespitinde neden önce fiziksel katmandan (kablo, link ışığı) başlanması önerilir?',
+    prompt: 'Bir bilgisayarda internet yokken sorun gidermeye neden önce kablo ve ışık kontrolüyle (fiziksel katman) başlanır?',
     options: [
-      { id: 'A', text: 'Gevşek kablo gibi basit donanım sorunlarını yazılım ayarlarına girmeden hızla elemek için' },
-      { id: 'B', text: 'Fiziksel katman kontrol edilmeden ping komutu çalışmadığı için' },
-      { id: 'C', text: 'IP adresleri yalnızca kablo sökülüp takılınca güncellendiği için' },
-      { id: 'D', text: 'Switch cihazları yalnızca ilk porttan ayar alabildiği için' }
+      { id: 'A', text: 'Çıkmış bir kablo gibi basit bir sorunu karmaşık ayarlara girmeden hemen fark etmek için' },
+      { id: 'B', text: 'Kabloya bakmadan bilgisayar açılmadığı için' },
+      { id: 'C', text: 'IP adresleri sadece kabloyu çıkarınca yenilendiği için' },
+      { id: 'D', text: 'Switch ışıkları yanmadan klavye çalışmadığı için' }
     ],
     correctOption: 'A',
-    explanation: 'Basitten karmaşığa (katman bazlı) ilerlemek gereksiz zaman kaybını önler.'
+    explanation: 'Sorun gidermede daima en basit ve fiziksel kontrollerden başlanır.'
   },
   {
     id: 'ag-w5-3', weekOrder: 5,
-    prompt: 'Kurumsal bir LAN içindeki PC1’den internetteki bir sunucuya giden paketin izlediği doğru cihaz sırası hangisidir?',
+    prompt: 'Okuldaki PC1’den dış internetteki bir sunucuya giden veri paketi sırasıyla hangi cihazlardan geçer?',
     options: [
       { id: 'A', text: 'PC1 → Router → Switch → Uzak Sunucu' },
       { id: 'B', text: 'PC1 → Switch → Router → Uzak Sunucu' },
-      { id: 'C', text: 'PC1 → DNS Sunucusu → Switch → Uzak Sunucu' },
-      { id: 'D', text: 'PC1 → Access Point → Yazıcı → Uzak Sunucu' }
+      { id: 'C', text: 'PC1 → Yazıcı → Switch → Uzak Sunucu' },
+      { id: 'D', text: 'PC1 → Uzak Sunucu → Switch → Router' }
     ],
     correctOption: 'B',
-    explanation: 'Paket yerel Switch üzerinden Varsayılan Ağ Geçidine (Router) ulaşır ve oradan dış ağa yönlendirilir.'
+    explanation: 'Paket yerel Switch’ten geçip dış ağa çıkış kapısı olan Router’a, oradan da uzak sunucuya gider.'
   },
   {
     id: 'ag-w5-4', weekOrder: 5,
-    prompt: 'IPv4 adres alanının tükenmesi nedeniyle geliştirilen 128 bitlik adresleme protokolü hangisidir?',
+    prompt: 'Dünya genelinde cihaz sayısı arttığı ve 32 bitlik IPv4 adresleri yetersiz kalmaya başladığı için geliştirilen 128 bitlik adresleme hangisidir?',
     options: [
       { id: 'A', text: 'IPv5' },
       { id: 'B', text: 'IPv6' },
-      { id: 'C', text: 'MAC-64' },
-      { id: 'D', text: 'CIDR-32' }
+      { id: 'C', text: 'MACv2' },
+      { id: 'D', text: 'HTTPv2' }
     ],
     correctOption: 'B',
-    explanation: 'IPv6 128 bitlik adres yapısıyla çok daha geniş adres uzayı sağlar.'
+    explanation: 'IPv6 128 bitlik yapısıyla neredeyse sınırsız sayıda cihaz adresleyebilir.'
   },
   {
     id: 'ag-w5-5', weekOrder: 5,
-    prompt: 'Hedef IP adresine ulaşılabilirliği ve gidiş-dönüş gecikme süresini (RTT) ICMP paketleriyle ölçen komut hangisidir?',
+    prompt: 'Karşıdaki bir cihazın ağda ulaşılabilir olup olmadığını ve yanıt süresini ölçmek için komut satırında hangi komut kullanılır?',
     options: [
       { id: 'A', text: 'ipconfig' },
-      { id: 'B', text: 'arp -a' },
+      { id: 'B', text: 'arp' },
       { id: 'C', text: 'ping' },
-      { id: 'D', text: 'nslookup' }
+      { id: 'D', text: 'dir' }
     ],
     correctOption: 'C',
-    explanation: 'ping komutu ICMP Echo Request/Reply paketleriyle erişilebilirliği ve gecikmeyi test eder.'
+    explanation: 'ping komutu hedefe test paketleri göndererek erişim ve gecikme süresini gösterir.'
   },
   {
     id: 'ag-w5-6', weekOrder: 5,
-    prompt: 'Bir ofiste Router kapalıyken aynı Switch’e bağlı ve statik IP’li iki bilgisayar dosya paylaşımı yapabilir mi?',
+    prompt: 'Mantık Sorusu: Router kapatıldığında aynı Switch’e bağlı iki bilgisayar birbirine dosya gönderebilir mi?',
     options: [
-      { id: 'A', text: 'Hayır, tüm yerel paketler önce Router’dan geçmek zorundadır.' },
-      { id: 'B', text: 'Evet, aynı alt ağdaki iletişim Switch üzerinden doğrudan gerçekleşir.' },
-      { id: 'C', text: 'Yalnızca bilgisayarlar kablosuz bağlıysa mümkündür.' },
-      { id: 'D', text: 'Hayır, Router kapalıyken Switch portları otomatik kapanır.' }
+      { id: 'A', text: 'Hayır, Router olmadan Switch hiç çalışmaz.' },
+      { id: 'B', text: 'Evet, aynı yerel ağdaki (Switch üzerindeki) iletişim Router gerektirmez.' },
+      { id: 'C', text: 'Yalnızca internet kablosu takılıysa gönderir.' },
+      { id: 'D', text: 'Hayır, dosyalar önce internete çıkıp geri döner.' }
     ],
     correctOption: 'B',
-    explanation: 'Aynı alt ağ içindeki cihazlar Katman 2 (Switch) üzerinden Router’a ihtiyaç duymadan haberleşir.'
+    explanation: 'Aynı yerel ağdaki cihazlar Switch üzerinden doğrudan haberleşir.'
   },
   {
     id: 'ag-w5-7', weekOrder: 5,
-    prompt: 'Windows’ta bir bilgisayarın IP adresi 169.254.x.x (APIPA) olarak görünüyorsa bunun en olası sebebi nedir?',
+    prompt: 'Bir bilgisayar otomatik IP alamadığında Windows üzerinde geçici olarak 169.254.x.x şeklinde bir adres alır. Bunun anlamı nedir?',
     options: [
-      { id: 'A', text: 'Cihaz DHCP sunucusundan yanıt alamadığı için kendine geçici yerel IP atamıştır.' },
-      { id: 'B', text: 'Cihaz gigabit fiber bağlantıya geçmiştir.' },
-      { id: 'C', text: 'DNS sunucusu adresleri iki kat hızlı çözümlemektedir.' },
-      { id: 'D', text: 'Bilgisayar otomatik olarak statik genel (public) IP almıştır.' }
+      { id: 'A', text: 'DHCP sunucusuna ulaşılamadığı için otomatik IP alınamamıştır.' },
+      { id: 'B', text: 'Bilgisayar çok hızlı fiber bağlantıya geçmiştir.' },
+      { id: 'C', text: 'DNS ayarları başarıyla güncellenmiştir.' },
+      { id: 'D', text: 'Bilgisayar IPv6 kullanmaya başlamıştır.' }
     ],
     correctOption: 'A',
-    explanation: '169.254.0.0/16 bloğu DHCP sunucusuna ulaşılamadığında işletim sistemince otomatik atanır.'
+    explanation: '169.254.x.x adresi DHCP sunucusu yanıt vermediğinde işletim sisteminin atadığı geçici adrestir.'
   },
   {
     id: 'ag-w5-8', weekOrder: 5,
-    prompt: 'ping 127.0.0.1 komutu başarılı yanıt veriyorsa aşağıdakilerden hangisi doğrulanmış olur?',
+    prompt: 'Kendi bilgisayarımıza "ping 127.0.0.1" attığımızda yanıt alıyorsak neyi doğrulamış oluruz?',
     options: [
-      { id: 'A', text: 'Modem ile servis sağlayıcı arasındaki DSL hattı sağlamdır.' },
-      { id: 'B', text: 'Bilgisayarın kendi TCP/IP protokol yığını düzgün çalışmaktadır.' },
-      { id: 'C', text: 'Ethernet kablosu Switch’e doğru bağlanmıştır.' },
-      { id: 'D', text: 'DNS sunucusu alan adlarını doğru çözmektedir.' }
+      { id: 'A', text: 'Modem şifresinin doğru olduğunu' },
+      { id: 'B', text: 'Bilgisayarın kendi ağ yazılımının (TCP/IP) düzgün çalıştığını' },
+      { id: 'C', text: 'Ethernet kablosunun Switch’e takılı olduğunu' },
+      { id: 'D', text: 'İnternetin kesinlikle açık olduğunu' }
     ],
     correctOption: 'B',
-    explanation: '127.0.0.1 (loopback) yalnızca cihazın kendi TCP/IP yığınını test eder; dış bağlantıyı kanıtlamaz.'
+    explanation: '127.0.0.1 kendi kendini test (loopback) adresidir; ağ kablosu takılı olmasa bile yanıt verir.'
   },
   {
     id: 'ag-w5-9', weekOrder: 5,
-    prompt: 'ping 8.8.8.8 başarılı oluyor fakat tarayıcıda www.hitit.edu.tr açılmıyor ve ping www.hitit.edu.tr hata veriyorsa sorun nerededir?',
+    prompt: 'Mantık Sorusu: IP adresi yazarak (ör. 8.8.8.8) ping atabiliyoruz ama "google.com" yazınca site açılmıyor. Sorun nerededir?',
     options: [
-      { id: 'A', text: 'Varsayılan Ağ Geçidi (Gateway) adresinde' },
-      { id: 'B', text: 'DNS (Alan Adı Çözümleme) sunucusu ayarlarında' },
-      { id: 'C', text: 'Ağ kartının MAC adresinde' },
-      { id: 'D', text: 'Ethernet kablosunun RJ-45 ucunda' }
+      { id: 'A', text: 'Ağ kablosu kopmuştur.' },
+      { id: 'B', text: 'DNS (Alan Adı Çözümleme) ayarlarında sorun vardır.' },
+      { id: 'C', text: 'Switch bozulmuştur.' },
+      { id: 'D', text: 'Bilgisayarın MAC adresi silinmiştir.' }
     ],
     correctOption: 'B',
-    explanation: 'IP ile dışarıya çıkış varsa bağlantı ve ağ geçidi çalışıyordur; alan adı çözülememesi DNS kaynaklıdır.'
+    explanation: 'IP ile erişim varsa bağlantı sağlamdır; alan adının IP’ye çevrilememesi DNS sorunudur.'
   },
   {
     id: 'ag-w5-10', weekOrder: 5,
-    prompt: 'Ağdaki bir bilgisayarda "ipconfig /all" komutuyla aşağıdakilerden hangisi görüntülenemez?',
+    prompt: 'Bilgisayarımızın IP adresini, alt ağ maskesini ve varsayılan ağ geçidini görmek için Windows’ta hangi komutu yazarız?',
     options: [
-      { id: 'A', text: 'IPv4 adresi ve Alt Ağ Maskesi' },
-      { id: 'B', text: 'MAC (Fiziksel) adresi ve DHCP durumu' },
-      { id: 'C', text: 'Varsayılan Ağ Geçidi ve DNS sunucuları' },
-      { id: 'D', text: 'Uzak web sunucusunun veritabanı şifreleri' }
+      { id: 'A', text: 'ping' },
+      { id: 'B', text: 'ipconfig' },
+      { id: 'C', text: 'cls' },
+      { id: 'D', text: 'mkdir' }
     ],
-    correctOption: 'D',
-    explanation: 'ipconfig /all yerel ağ bağdaştırıcılarının IP, maske, ağ geçidi, MAC ve DNS yapılandırmasını gösterir.'
+    correctOption: 'B',
+    explanation: 'ipconfig komutu bilgisayarın güncel IP, alt ağ maskesi ve ağ geçidi bilgilerini gösterir.'
   }
 ];
