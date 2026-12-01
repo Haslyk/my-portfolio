@@ -32,6 +32,10 @@ import {
   apiRequest,
   clearAllClientDraftsAndCache
 } from '@/lib/akademi/apiClient';
+import {
+  StudentXpBadge,
+  StudentXpInfo
+} from '@/components/akademi/StudentXpBadge';
 
 interface StudentSessionInfo {
   id: string;
@@ -42,6 +46,7 @@ interface StudentSessionInfo {
   section?: string;
   approvalStatus?: string;
   visibleCourses: string[];
+  xp?: StudentXpInfo;
 }
 
 export default function AkademiPortalPage() {
@@ -572,6 +577,8 @@ export default function AkademiPortalPage() {
                 İlgili derse tıklayarak haftalık uygulamalara geçebilirsin.
               </p>
             </div>
+
+            <StudentXpBadge variant="card" initialXp={student.xp || null} />
 
             {visibleCatalog.length === 0 ? (
               <div className="max-w-lg mx-auto rounded-3xl bg-slate-900/80 border border-white/[0.1] p-8 text-center space-y-3">

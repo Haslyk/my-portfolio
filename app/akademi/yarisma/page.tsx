@@ -880,6 +880,11 @@ function YarismaContent() {
                               <div className="text-xs font-bold text-amber-300">
                                 {top3Podium[1].points} puan
                               </div>
+                              {top3Podium[1].xpEarned && (
+                                <div className="inline-block rounded-full bg-teal-500/20 border border-teal-400/30 px-2.5 py-0.5 text-[11px] font-extrabold text-teal-300">
+                                  +{top3Podium[1].xpEarned} XP
+                                </div>
+                              )}
                             </motion.div>
                           )}
 
@@ -906,6 +911,11 @@ function YarismaContent() {
                               <div className="text-sm font-extrabold text-amber-300">
                                 {top3Podium[0].points} puan
                               </div>
+                              {top3Podium[0].xpEarned && (
+                                <div className="inline-block rounded-full bg-teal-500/25 border border-teal-400/40 px-3 py-0.5 text-xs font-extrabold text-teal-200">
+                                  +{top3Podium[0].xpEarned} XP
+                                </div>
+                              )}
                             </motion.div>
                           )}
 
@@ -927,6 +937,11 @@ function YarismaContent() {
                               <div className="text-xs font-bold text-amber-300">
                                 {top3Podium[2].points} puan
                               </div>
+                              {top3Podium[2].xpEarned && (
+                                <div className="inline-block rounded-full bg-teal-500/20 border border-teal-400/30 px-2.5 py-0.5 text-[11px] font-extrabold text-teal-300">
+                                  +{top3Podium[2].xpEarned} XP
+                                </div>
+                              )}
                             </motion.div>
                           )}
                         </div>
@@ -969,8 +984,15 @@ function YarismaContent() {
                                 </div>
                               </div>
                             </div>
-                            <div className="text-base font-extrabold text-amber-300">
-                              {row.points} puan
+                            <div className="text-right">
+                              <div className="text-base font-extrabold text-amber-300">
+                                {row.points} puan
+                              </div>
+                              {row.xpEarned && (
+                                <div className="text-[11px] font-bold text-teal-300">
+                                  +{row.xpEarned} XP
+                                </div>
+                              )}
                             </div>
                           </motion.div>
                         ))}

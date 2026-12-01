@@ -17,6 +17,7 @@ import {
 } from '@/lib/akademi/pc-donanimi/api';
 import { GpActivityWorkspace } from '@/components/akademi/gorsel-programlama/GpActivityWorkspace';
 import { LiveQuizNavButton } from '@/components/akademi/LiveQuizNavButton';
+import { StudentXpBadge } from '@/components/akademi/StudentXpBadge';
 import {
   ArrowLeft,
   CheckCircle2,
@@ -274,6 +275,7 @@ export default function GorselProgramlamaPage() {
           </div>
 
           <div className="flex items-center flex-wrap gap-2 sm:gap-3">
+            <StudentXpBadge variant="pill" />
             <LiveQuizNavButton courseCode="gorsel-programlama" />
 
             <div

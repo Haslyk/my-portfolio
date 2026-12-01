@@ -10,6 +10,7 @@ import {
   getParticipantsForSession,
   getSessionTargetGroup
 } from '@/lib/akademi/services/liveQuizDb';
+import { getXpForQuizRank } from '@/lib/akademi/services/xpService';
 
 function computeRankedBoard(
   participantIds: string[],
@@ -60,7 +61,11 @@ function computeRankedBoard(
         return b.correctCount - a.correctCount;
       return a.totalMs - b.totalMs;
     })
-    .map((item, idx) => ({ rank: idx + 1, ...item }));
+    .map((item, idx) => ({
+      rank: idx + 1,
+      xpEarned: getXpForQuizRank(idx + 1),
+      ...item
+    }));
 }
 
 export async function GET(req: NextRequest) {

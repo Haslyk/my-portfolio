@@ -10,6 +10,7 @@ import {
   getParticipantsForSession,
   getSessionTargetGroup
 } from '@/lib/akademi/services/liveQuizDb';
+import { getXpForQuizRank } from '@/lib/akademi/services/xpService';
 
 export async function GET(req: NextRequest) {
   try {
@@ -95,7 +96,11 @@ export async function GET(req: NextRequest) {
             return b.correctCount - a.correctCount;
           return a.totalMs - b.totalMs;
         })
-        .map((r, idx) => ({ rank: idx + 1, ...r }));
+        .map((r, idx) => ({
+          rank: idx + 1,
+          xpEarned: getXpForQuizRank(idx + 1),
+          ...r
+        }));
 
       const questions = getLiveQuizQuestions(session.courseCode, session.weekOrder);
 

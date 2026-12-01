@@ -12,6 +12,7 @@ import {
   User
 } from 'lucide-react';
 import { LiveQuizNavButton } from './LiveQuizNavButton';
+import { StudentXpBadge } from './StudentXpBadge';
 
 export type SaveIndicatorState = 'IDLE' | 'SAVING' | 'SAVED' | 'OFFLINE_RETRY';
 
@@ -63,6 +64,7 @@ export const StudentHeader: React.FC<StudentHeaderProps> = ({
         {/* Right: Student Name, Save Status & Logout */}
         {studentName && (
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+            <StudentXpBadge variant="pill" />
             <LiveQuizNavButton courseCode="ag-temelleri" />
             {/* Save Status Pill */}
             <div

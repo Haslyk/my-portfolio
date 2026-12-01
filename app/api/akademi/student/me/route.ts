@@ -4,6 +4,10 @@ import {
   getPrismaAsync
 } from '@/lib/akademi/services/db';
 import { getAuthenticatedStudent } from '@/lib/akademi/services/sessionService';
+import {
+  computeLevelFromXp,
+  computeStudentXpSummary
+} from '@/lib/akademi/services/xpService';
 
 export async function GET(req: NextRequest) {
   try {
@@ -17,9 +21,22 @@ export async function GET(req: NextRequest) {
     });
 
     const isApproved = (freshStudent as any).approvalStatus === 'APPROVED';
-    const visibleCourses = isApproved
-      ? await computeAllowedCoursesForStudent(prisma, freshStudent as any)
-      : [];
+    const [visibleCourses, xp] = await Promise.all([
+      isApproved
+        ? computeAllowedCoursesForStudent(prisma, freshStudent as any)
+        : Promise.resolve([]),
+      isApproved
+        ? computeStudentXpSummary(prisma, freshStudent.id)
+        : Promise.resolve({
+            totalXp: 0,
+            activityXp: 0,
+            quizXp: 0,
+            completedActivitiesCount: 0,
+            quizParticipationsCount: 0,
+            quizPodiumCount: 0,
+            ...computeLevelFromXp(0)
+          })
+    ]);
 
     return NextResponse.json({
       student: {
@@ -30,7 +47,8 @@ export async function GET(req: NextRequest) {
         classLevel: freshStudent.classLevel,
         section: freshStudent.section,
         approvalStatus: (freshStudent as any).approvalStatus || 'PENDING',
-        visibleCourses
+        visibleCourses,
+        xp
       },
       csrfToken: auth.student.csrfToken
     });

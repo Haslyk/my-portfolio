@@ -21,6 +21,7 @@ import {
 import { LearningAnimationCard } from '@/components/akademi/pc-donanimi/LearningAnimationCard';
 import { ActivityEngine } from '@/components/akademi/pc-donanimi/ActivityEngine';
 import { LiveQuizNavButton } from '@/components/akademi/LiveQuizNavButton';
+import { StudentXpBadge } from '@/components/akademi/StudentXpBadge';
 import {
   Cpu,
   Lock,
@@ -335,6 +336,7 @@ export default function PcDonanimiCoursePage() {
           </div>
 
           <div className="flex items-center flex-wrap gap-2 sm:gap-4">
+            <StudentXpBadge variant="pill" />
             <LiveQuizNavButton courseCode="pc-donanimi" />
             <div
               role="status"
