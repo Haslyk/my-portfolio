@@ -26,7 +26,7 @@ export async function GET(req: NextRequest) {
         )
       : null;
 
-    let snapshot = getCachedLiveQuizStatus(courseCode, 2000);
+    let snapshot = getCachedLiveQuizStatus(courseCode, 1000);
 
     if (!snapshot) {
       const prisma = await getPrismaAsync();

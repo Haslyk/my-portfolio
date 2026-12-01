@@ -181,7 +181,14 @@ function YarismaContent() {
   useEffect(() => {
     if (session?.status === 'FINISHED') return;
 
-    const intervalMs = hasAnsweredCurrent ? 4500 : 2000;
+    const intervalMs =
+      session?.status === 'QUESTION_ACTIVE' && hasAnsweredCurrent
+        ? 4500
+        : session?.status === 'QUESTION_RESULTS' ||
+          session?.status === 'LOBBY_OPEN' ||
+          session?.status === 'LOBBY_CLOSED'
+        ? 1500
+        : 2000;
     const timer = setInterval(async () => {
       if (typeof document !== 'undefined' && document.hidden) return;
       try {

@@ -105,8 +105,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true, session: updated });
     }
 
-    // 3-second synchronized countdown before question becomes answerable
-    const countdownStart = new Date(Date.now() + 3000);
+    // 5-second synchronized lead time so all polling clients reliably see 3-2-1 before unlock
+    const countdownStart = new Date(Date.now() + 5000);
 
     if (action === 'START_QUESTION') {
       const updated = await (prisma as any).liveQuizSession.update({
