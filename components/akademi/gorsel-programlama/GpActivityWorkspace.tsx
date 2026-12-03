@@ -24,6 +24,7 @@ import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
+  ChevronDown,
   ChevronRight,
   Cloud,
   CloudOff,
@@ -129,6 +130,11 @@ export function GpActivityWorkspace({
   // Help request (Öğretmene göster)
   const [helpSent, setHelpSent] = useState(Boolean(attempt.hasOpenHelp));
   const [sendingHelp, setSendingHelp] = useState(false);
+
+  // Accordion state for left guide sidebar
+  const [openGuideSection, setOpenGuideSection] = useState<
+    'steps' | 'details' | 'result' | 'hints' | null
+  >('steps');
 
   const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -443,112 +449,190 @@ export function GpActivityWorkspace({
 
       {/* 3-Column Desktop Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        {/* LEFT: Amaç, Yönerge, Adımlar, 3-Seviyeli İpucu */}
+        {/* LEFT: Sadeleştirilmiş Accordion Rehber Paneli */}
         <aside
-          className={`lg:col-span-3 space-y-3 ${
+          className={`lg:col-span-3 space-y-2.5 ${
             mobileTab === 'guide' ? 'block' : 'hidden lg:block'
           }`}
         >
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3 shadow-sm">
-            <div className="flex items-center justify-between text-xs text-slate-500">
+          <div className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden divide-y divide-slate-100">
+            <div className="px-4 py-2.5 bg-slate-50 flex items-center justify-between text-xs font-semibold text-slate-600">
               <span>Zorluk: {activity.difficulty}</span>
               <span>Süre: {activity.durationMinutes} dk</span>
             </div>
 
-            <div className="space-y-2.5 text-xs text-slate-700">
-              <div>
-                <div className="font-bold text-slate-900">Ne yapacağım?</div>
-                <p>{activity.instructions.whatToDo}</p>
-              </div>
-              <div>
-                <div className="font-bold text-slate-900">Nereden başlayacağım?</div>
-                <p>{activity.instructions.whereToStart}</p>
-              </div>
-              <div>
-                <div className="font-bold text-slate-900">Hangi verileri kullanacağım?</div>
-                <p>{activity.instructions.whichData}</p>
-              </div>
-              <div>
-                <div className="font-bold text-slate-900">Nasıl bir sonuç görmeliyim?</div>
-                <p>{activity.instructions.expectedResult}</p>
-              </div>
-              <div>
-                <div className="font-bold text-slate-900">Tamamlandığını nasıl anlayacağım?</div>
-                <p>{activity.instructions.howToKnowDone}</p>
-              </div>
-            </div>
-
-            <div className="border-t border-slate-100 pt-3">
-              <div className="text-xs font-bold text-slate-900 mb-1.5">Adımlar</div>
-              <ol className="space-y-1.5 text-xs text-slate-700 list-decimal list-inside">
-                {activity.instructions.steps.map((st, idx) => (
-                  <li key={idx}>{st}</li>
-                ))}
-              </ol>
-            </div>
-          </div>
-
-          {/* 3-Level Hints */}
-          <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-4 space-y-2.5">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-amber-950">
-                <Lightbulb className="h-4 w-4 text-amber-600" />
-                <span>İpuçları ({hintLevel}/3)</span>
-              </div>
-              {hintLevel < 3 && (
-                <button
-                  type="button"
-                  onClick={() => setHintLevel((h) => Math.min(3, h + 1))}
-                  className="rounded-lg bg-amber-200/80 px-2.5 py-1 text-[11px] font-semibold text-amber-950 hover:bg-amber-300"
-                >
-                  İpucu Al
-                </button>
+            {/* Accordion 1: Ne Yapacağım & Adımlar (Varsayılan Açık) */}
+            <div>
+              <button
+                type="button"
+                onClick={() =>
+                  setOpenGuideSection((prev) => (prev === 'steps' ? null : 'steps'))
+                }
+                className="w-full px-4 py-3 flex items-center justify-between text-left text-xs font-extrabold text-slate-900 hover:bg-slate-50 transition"
+              >
+                <span>1. Görev ve Adımlar</span>
+                <ChevronDown
+                  className={`h-4 w-4 text-slate-400 transition-transform ${
+                    openGuideSection === 'steps' ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+              {openGuideSection === 'steps' && (
+                <div className="px-4 pb-3.5 space-y-3 text-xs text-slate-700 leading-relaxed">
+                  <p className="text-slate-700">{activity.instructions.whatToDo}</p>
+                  <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-3 space-y-1.5">
+                    <div className="font-bold text-slate-900">Adımlar</div>
+                    <ol className="space-y-1.5 list-decimal list-inside text-slate-700">
+                      {activity.instructions.steps.map((st, idx) => (
+                        <li key={idx}>{st}</li>
+                      ))}
+                    </ol>
+                  </div>
+                </div>
               )}
             </div>
 
-            {hintLevel === 0 ? (
-              <p className="text-xs text-amber-900/80">
-                Takıldığında sırayla 3 seviyeli ipucu alabilirsin.
-              </p>
-            ) : (
-              <div className="space-y-2">
-                {activity.hints.slice(0, hintLevel).map((h, i) => (
-                  <div
-                    key={i}
-                    className="rounded-lg border border-amber-200 bg-white p-2.5 text-xs text-slate-800"
-                  >
-                    <span className="font-bold text-amber-700">
-                      Seviye {i + 1}:{' '}
-                    </span>
-                    {h}
+            {/* Accordion 2: Nereden Başlayacağım & Veriler */}
+            <div>
+              <button
+                type="button"
+                onClick={() =>
+                  setOpenGuideSection((prev) =>
+                    prev === 'details' ? null : 'details'
+                  )
+                }
+                className="w-full px-4 py-3 flex items-center justify-between text-left text-xs font-extrabold text-slate-900 hover:bg-slate-50 transition"
+              >
+                <span>2. Başlangıç ve Veriler</span>
+                <ChevronDown
+                  className={`h-4 w-4 text-slate-400 transition-transform ${
+                    openGuideSection === 'details' ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+              {openGuideSection === 'details' && (
+                <div className="px-4 pb-3.5 space-y-2.5 text-xs text-slate-700 leading-relaxed">
+                  <div>
+                    <div className="font-bold text-slate-900">Nereden başlayacağım?</div>
+                    <p>{activity.instructions.whereToStart}</p>
                   </div>
-                ))}
-              </div>
-            )}
+                  <div>
+                    <div className="font-bold text-slate-900">Hangi verileri kullanacağım?</div>
+                    <p>{activity.instructions.whichData}</p>
+                  </div>
+                </div>
+              )}
+            </div>
 
-            {/* Separate Solution Action */}
-            {activity.teacherSolution && (
-              <div className="border-t border-amber-200 pt-2">
-                {!showSolution ? (
-                  <button
-                    type="button"
-                    onClick={handleRevealSolution}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 hover:text-slate-900"
-                  >
-                    <Eye className="h-3.5 w-3.5" /> Tam Çözümü Gör (Destekle Tamamla)
-                  </button>
-                ) : (
-                  <div className="space-y-1">
-                    <div className="text-[11px] font-semibold text-sky-800">
-                      Örnek Çözüm (Bu etkinlik “Destekle tamamlandı” olarak işaretlenir):
-                    </div>
-                    <pre className="rounded bg-slate-900 p-2 font-mono text-[11px] text-slate-100 overflow-x-auto whitespace-pre-wrap">
-                      {activity.teacherSolution}
-                    </pre>
+            {/* Accordion 3: Beklenen Sonuç */}
+            <div>
+              <button
+                type="button"
+                onClick={() =>
+                  setOpenGuideSection((prev) =>
+                    prev === 'result' ? null : 'result'
+                  )
+                }
+                className="w-full px-4 py-3 flex items-center justify-between text-left text-xs font-extrabold text-slate-900 hover:bg-slate-50 transition"
+              >
+                <span>3. Beklenen Sonuç</span>
+                <ChevronDown
+                  className={`h-4 w-4 text-slate-400 transition-transform ${
+                    openGuideSection === 'result' ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+              {openGuideSection === 'result' && (
+                <div className="px-4 pb-3.5 space-y-2.5 text-xs text-slate-700 leading-relaxed">
+                  <div>
+                    <div className="font-bold text-slate-900">Nasıl bir sonuç görmeliyim?</div>
+                    <p>{activity.instructions.expectedResult}</p>
                   </div>
-                )}
-              </div>
-            )}
+                  <div>
+                    <div className="font-bold text-slate-900">Tamamlandığını nasıl anlayacağım?</div>
+                    <p>{activity.instructions.howToKnowDone}</p>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Accordion 4: İpuçları & Çözüm */}
+            <div>
+              <button
+                type="button"
+                onClick={() =>
+                  setOpenGuideSection((prev) => (prev === 'hints' ? null : 'hints'))
+                }
+                className="w-full px-4 py-3 flex items-center justify-between text-left text-xs font-extrabold text-slate-900 hover:bg-slate-50 transition"
+              >
+                <span className="inline-flex items-center gap-1.5">
+                  <Lightbulb className="h-3.5 w-3.5 text-amber-600" />
+                  <span>4. İpuçları ({hintLevel}/3)</span>
+                </span>
+                <ChevronDown
+                  className={`h-4 w-4 text-slate-400 transition-transform ${
+                    openGuideSection === 'hints' ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+              {openGuideSection === 'hints' && (
+                <div className="px-4 pb-3.5 space-y-2.5 bg-amber-50/40 pt-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-semibold text-slate-600">
+                      Takıldığında adım adım ipucu aç
+                    </span>
+                    {hintLevel < 3 && (
+                      <button
+                        type="button"
+                        onClick={() => setHintLevel((h) => Math.min(3, h + 1))}
+                        className="rounded-lg bg-amber-200/80 px-2.5 py-1 text-[11px] font-semibold text-amber-950 hover:bg-amber-300"
+                      >
+                        İpucu Al
+                      </button>
+                    )}
+                  </div>
+
+                  {hintLevel > 0 && (
+                    <div className="space-y-2">
+                      {activity.hints.slice(0, hintLevel).map((h, i) => (
+                        <div
+                          key={i}
+                          className="rounded-lg border border-amber-200 bg-white p-2.5 text-xs text-slate-800"
+                        >
+                          <span className="font-bold text-amber-700">
+                            Seviye {i + 1}:{' '}
+                          </span>
+                          {h}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {activity.teacherSolution && (
+                    <div className="border-t border-amber-200/70 pt-2">
+                      {!showSolution ? (
+                        <button
+                          type="button"
+                          onClick={handleRevealSolution}
+                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 hover:text-slate-900"
+                        >
+                          <Eye className="h-3.5 w-3.5" /> Tam Çözümü Gör (Destekle Tamamla)
+                        </button>
+                      ) : (
+                        <div className="space-y-1">
+                          <div className="text-[11px] font-semibold text-slate-700">
+                            Örnek Çözüm (Destekle tamamlandı olarak işaretlenir):
+                          </div>
+                          <pre className="rounded bg-slate-900 p-2 font-mono text-[11px] text-slate-100 overflow-x-auto whitespace-pre-wrap">
+                            {activity.teacherSolution}
+                          </pre>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
           </div>
         </aside>
 
