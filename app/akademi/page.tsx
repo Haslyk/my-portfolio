@@ -572,10 +572,6 @@ export default function AkademiPortalPage() {
               <h1 className="text-2xl sm:text-4xl font-extrabold text-white">
                 Çalışmak İstediğin Dersi Seç
               </h1>
-              <p className="text-slate-400 text-xs sm:text-sm">
-                Aşağıda senin için aktif edilen ders panelleri listelenmektedir.
-                İlgili derse tıklayarak haftalık uygulamalara geçebilirsin.
-              </p>
             </div>
 
             <StudentXpBadge variant="card" initialXp={student.xp || null} />
