@@ -1,5 +1,5 @@
 export * from './types';
-export * from './curriculum';
+// Note: curriculum is intentionally NOT re-exported here so client bundles never include locked weeks.
 
 export type CourseCode = 'ag-temelleri' | 'pc-donanimi' | 'gorsel-programlama';
 

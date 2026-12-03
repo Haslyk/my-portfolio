@@ -61,28 +61,28 @@ export const GP_WEEK_1: GpWeekDefinition = {
       contentVersion: 1,
       matchingPayload: {
         leftItems: [
-          { id: 'lbl', label: 'Label (Etiket)', subtitle: 'Sabit bilgi yazısı' },
-          { id: 'txt', label: 'TextBox (Metin Kutusu)', subtitle: 'Veri giriş alanı' },
-          { id: 'btn', label: 'CommandButton (Buton)', subtitle: 'Eylem tetikleyici' },
-          { id: 'frm', label: 'UserForm (Form Penceresi)', subtitle: 'Ana arayüz yüzeyi' }
+          { id: 'l_1', label: 'Label (Etiket)', subtitle: 'Sabit bilgi yazısı' },
+          { id: 'l_2', label: 'TextBox (Metin Kutusu)', subtitle: 'Veri giriş alanı' },
+          { id: 'l_3', label: 'CommandButton (Buton)', subtitle: 'Eylem tetikleyici' },
+          { id: 'l_4', label: 'UserForm (Form Penceresi)', subtitle: 'Ana arayüz yüzeyi' }
         ],
         rightTargets: [
-          { id: 't_txt', text: 'Kullanıcının klavyeden ad, sayı veya mesaj girmesini sağlar.' },
-          { id: 't_frm', text: 'Tüm form bileşenlerini üzerinde taşıyan özel penceredir.' },
-          { id: 't_lbl', text: 'Ekranda başlık, açıklama veya hesaplama sonucunu gösterir.' },
-          { id: 't_btn', text: 'Kullanıcı tıkladığında arkadaki VBA kodunu çalıştırır.' }
+          { id: 'r_1', text: 'Kullanıcının klavyeden ad, sayı veya mesaj girmesini sağlar.' },
+          { id: 'r_2', text: 'Tüm form bileşenlerini üzerinde taşıyan özel penceredir.' },
+          { id: 'r_3', text: 'Ekranda başlık, açıklama veya hesaplama sonucunu gösterir.' },
+          { id: 'r_4', text: 'Kullanıcı tıkladığında arkadaki VBA kodunu çalıştırır.' }
         ],
         correctPairs: {
-          lbl: 't_lbl',
-          txt: 't_txt',
-          btn: 't_btn',
-          frm: 't_frm'
+          l_1: 'r_3',
+          l_2: 'r_1',
+          l_3: 'r_4',
+          l_4: 'r_2'
         },
         explanations: {
-          lbl: 'Label yalnızca ekranda metin göstermek için kullanılır.',
-          txt: 'TextBox kullanıcıdan metin veya sayı almak için kullanılır.',
-          btn: 'CommandButton tıklandığında Click olayını tetikler.',
-          frm: 'UserForm diğer tüm bileşenlerin yerleştirildiği penceredir.'
+          l_1: 'Label yalnızca ekranda metin göstermek için kullanılır.',
+          l_2: 'TextBox kullanıcıdan metin veya sayı almak için kullanılır.',
+          l_3: 'CommandButton tıklandığında Click olayını tetikler.',
+          l_4: 'UserForm diğer tüm bileşenlerin yerleştirildiği penceredir.'
         }
       }
     },

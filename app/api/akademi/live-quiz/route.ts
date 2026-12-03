@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getPrismaAsync } from '@/lib/akademi/services/db';
+import {
+  computeAllowedCoursesForStudent,
+  getPrismaAsync
+} from '@/lib/akademi/services/db';
 import {
   getAuthenticatedAdmin,
   getAuthenticatedStudent
@@ -8,8 +11,10 @@ import { getLiveQuizQuestions } from '@/lib/akademi/liveQuizBank';
 import { formatDurationMsTr } from '@/app/api/akademi/leaderboard/route';
 import {
   getParticipantsForSession,
-  getSessionTargetGroup
+  getSessionTargetGroup,
+  isStudentInTargetGroup
 } from '@/lib/akademi/services/liveQuizDb';
+import { getStudentGroupKey } from '@/lib/akademi/services/progressService';
 import { getXpForQuizRank } from '@/lib/akademi/services/xpService';
 
 function computeRankedBoard(
@@ -80,6 +85,27 @@ export async function GET(req: NextRequest) {
     const courseCode = url.searchParams.get('course') || 'ag-temelleri';
     const prisma = await getPrismaAsync();
 
+    let studentGroupKey: string | null = null;
+    if (studentAuth.ok) {
+      const allowedCourses = await computeAllowedCoursesForStudent(
+        prisma,
+        studentAuth.student as any
+      );
+      if (!allowedCourses.includes(courseCode as any)) {
+        return NextResponse.json(
+          {
+            error: 'FORBIDDEN',
+            message: 'Bu dersin bilgi yarışmasına erişim yetkiniz bulunmuyor.'
+          },
+          { status: 403 }
+        );
+      }
+      studentGroupKey = getStudentGroupKey(
+        studentAuth.student.classLevel,
+        studentAuth.student.section
+      );
+    }
+
     const sessions = await (prisma as any).liveQuizSession.findMany({
       where: { courseCode },
       orderBy: { createdAt: 'desc' }
@@ -88,6 +114,13 @@ export async function GET(req: NextRequest) {
 
     if (!session) {
       return NextResponse.json({ session: null });
+    }
+
+    if (studentAuth.ok) {
+      const targetGroup = await getSessionTargetGroup(prisma, session);
+      if (!isStudentInTargetGroup(studentGroupKey || '', targetGroup)) {
+        return NextResponse.json({ session: null });
+      }
     }
 
     const questions = getLiveQuizQuestions(courseCode, session.weekOrder);

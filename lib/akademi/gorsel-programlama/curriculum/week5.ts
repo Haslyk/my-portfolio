@@ -55,28 +55,28 @@ export const GP_WEEK_5: GpWeekDefinition = {
       contentVersion: 1,
       matchingPayload: {
         leftItems: [
-          { id: 'm_click', label: 'Kullanıcı butona tıkladığında', subtitle: 'Eylem başlatma' },
-          { id: 'm_enter', label: 'Metin kutusuna odaklanıldığında', subtitle: 'İçeri girme' },
-          { id: 'm_exit', label: 'Metin kutusundan çıkıldığında', subtitle: 'Alanın dışına geçme' },
-          { id: 'm_key', label: 'Klavyeden bir tuşa basıldığında', subtitle: 'Tuş yakalama (eğitim örneği)' }
+          { id: 'l_1', label: 'Kullanıcı butona tıkladığında', subtitle: 'Eylem başlatma' },
+          { id: 'l_2', label: 'Metin kutusuna odaklanıldığında', subtitle: 'İçeri girme' },
+          { id: 'l_3', label: 'Metin kutusundan çıkıldığında', subtitle: 'Alanın dışına geçme' },
+          { id: 'l_4', label: 'Klavyeden bir tuşa basıldığında', subtitle: 'Tuş yakalama (eğitim örneği)' }
         ],
         rightTargets: [
-          { id: 'e_exit', text: 'Exit — Kontrolden ayrılırken doğrulama yapmak için kullanılır.' },
-          { id: 'e_click', text: 'Click — Butona veya öğeye tıklandığında çalışır.' },
-          { id: 'e_key', text: 'KeyPress — Klavye tuş girişini denetlemek için kullanılır.' },
-          { id: 'e_enter', text: 'Enter — Kontrole odaklanıldığında rehber mesajı gösterebilir.' }
+          { id: 'r_1', text: 'Exit — Kontrolden ayrılırken doğrulama yapmak için kullanılır.' },
+          { id: 'r_2', text: 'Click — Butona veya öğeye tıklandığında çalışır.' },
+          { id: 'r_3', text: 'KeyPress — Klavye tuş girişini denetlemek için kullanılır.' },
+          { id: 'r_4', text: 'Enter — Kontrole odaklanıldığında rehber mesajı gösterebilir.' }
         ],
         correctPairs: {
-          m_click: 'e_click',
-          m_enter: 'e_enter',
-          m_exit: 'e_exit',
-          m_key: 'e_key'
+          l_1: 'r_2',
+          l_2: 'r_4',
+          l_3: 'r_1',
+          l_4: 'r_3'
         },
         explanations: {
-          m_click: 'Tıklama hareketi Click olayını tetikler.',
-          m_enter: 'Kutuya odaklanıldığında Enter olayı çalışır.',
-          m_exit: 'Kutudan çıkıldığında Exit olayı çalışır.',
-          m_key: 'Klavye tuşları KeyPress olayıyla izlenir.'
+          l_1: 'Tıklama hareketi Click olayını tetikler.',
+          l_2: 'Kutuya odaklanıldığında Enter olayı çalışır.',
+          l_3: 'Kutudan çıkıldığında Exit olayı çalışır.',
+          l_4: 'Klavye tuşları KeyPress olayıyla izlenir.'
         }
       }
     },

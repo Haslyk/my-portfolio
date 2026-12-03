@@ -3,10 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import {
-  GP_CURRICULUM_WEEKS,
-  exportGpCurriculumToMarkdown
-} from '@/lib/akademi/gorsel-programlama';
+import type { GpWeekDefinition } from '@/lib/akademi/gorsel-programlama/types';
 import { runVbaInWorker } from '@/lib/akademi/gorsel-programlama/vbaSimulator/workerRunner';
 import { VbaRunResult } from '@/lib/akademi/gorsel-programlama';
 import { TraceViewerPanel } from '@/components/akademi/gorsel-programlama/TraceViewerPanel';
@@ -26,6 +23,7 @@ export default function GpSunumModuPage() {
   const router = useRouter();
   const [checkingAdmin, setCheckingAdmin] = useState(true);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [gpWeeks, setGpWeeks] = useState<GpWeekDefinition[]>([]);
   const [weekOrder, setWeekOrder] = useState(1);
   const [actIndex, setActIndex] = useState(0);
   const [showAnswer, setShowAnswer] = useState(false);
@@ -35,8 +33,15 @@ export default function GpSunumModuPage() {
   useEffect(() => {
     let mounted = true;
     apiRequest('/api/akademi/admin/me')
-      .then(() => {
-        if (mounted) setIsAdmin(true);
+      .then(async () => {
+        if (!mounted) return;
+        setIsAdmin(true);
+        const cur = await apiRequest<{ weeks: GpWeekDefinition[] }>(
+          '/api/akademi/admin/gp-curriculum'
+        );
+        if (mounted && Array.isArray(cur.weeks)) {
+          setGpWeeks(cur.weeks);
+        }
       })
       .catch(() => {
         if (mounted) router.replace('/akademi/admin');
@@ -49,7 +54,7 @@ export default function GpSunumModuPage() {
     };
   }, [router]);
 
-  if (checkingAdmin || !isAdmin) {
+  if (checkingAdmin || !isAdmin || gpWeeks.length === 0) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-slate-950 text-white">
         <Loader2 className="h-7 w-7 animate-spin text-sky-400" />
@@ -57,9 +62,7 @@ export default function GpSunumModuPage() {
     );
   }
 
-  const week =
-    GP_CURRICULUM_WEEKS.find((w) => w.order === weekOrder) ||
-    GP_CURRICULUM_WEEKS[0];
+  const week = gpWeeks.find((w) => w.order === weekOrder) || gpWeeks[0];
   const activity = week.activities[actIndex] || week.activities[0];
 
   const handleRunTrace = async () => {
@@ -76,9 +79,13 @@ export default function GpSunumModuPage() {
     setTraceIndex(0);
   };
 
-  const handleExportMd = () => {
-    const md = exportGpCurriculumToMarkdown(week.order);
-    const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+  const handleExportMd = async () => {
+    const res = await apiRequest<{ markdown: string }>(
+      `/api/akademi/admin/gp-curriculum?markdownWeek=${week.order}`
+    );
+    const blob = new Blob([res.markdown || ''], {
+      type: 'text/markdown;charset=utf-8'
+    });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -117,7 +124,7 @@ export default function GpSunumModuPage() {
               }}
               className="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-sm font-medium text-white"
             >
-              {GP_CURRICULUM_WEEKS.map((w) => (
+              {gpWeeks.map((w) => (
                 <option key={w.order} value={w.order}>
                   Hafta {w.order}: {w.title}
                 </option>

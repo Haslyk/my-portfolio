@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { CURRICULUM_WEEKS } from '@/lib/akademi/shared';
-import { PUBLIC_CURRICULUM_WEEKS } from '@/lib/akademi/pc-donanimi';
+import { CURRICULUM_WEEKS } from '@/lib/akademi/shared/curriculum';
+import { PUBLIC_CURRICULUM_WEEKS } from '@/lib/akademi/pc-donanimi/curriculum';
 import { getPrismaAsync } from '@/lib/akademi/services/db';
 import { getAuthenticatedStudent } from '@/lib/akademi/services/sessionService';
 import {

@@ -137,23 +137,23 @@ export function validateActivitySubmission(
       // Cihazı Göreviyle Eşleştir
       const pairs = (state.pairs && typeof state.pairs === 'object' ? state.pairs : {}) as Record<string, string>;
       const expected: Record<string, { target: string; label: string; fixMsg: string }> = {
-        dev_modem: {
-          target: 'role_modem',
+        l_1: {
+          target: 'r_2',
           label: 'Modem',
           fixMsg: 'Modem, servis sağlayıcı hattından (DSL/kablo) gelen sinyali sayısal veriye dönüştüren cihazdır.'
         },
-        dev_router: {
-          target: 'role_router',
+        l_2: {
+          target: 'r_4',
           label: 'Yönlendirici (Router)',
           fixMsg: 'Yönlendirici, farklı ağlar arasında (yerel ağ ile internet arasında) veri paketlerini ileten cihazdır.'
         },
-        dev_switch: {
-          target: 'role_switch',
+        l_3: {
+          target: 'r_1',
           label: 'Anahtar (Switch)',
           fixMsg: 'Switch, aynı yerel ağdaki (LAN) kablolu cihazların birbiriyle iletişim kurmasını sağlayan cihazdır.'
         },
-        dev_ap: {
-          target: 'role_ap',
+        l_4: {
+          target: 'r_3',
           label: 'Erişim Noktası (Access Point)',
           fixMsg: 'Erişim noktası, kablosuz cihazları yerel ağa bağlayan cihazdır.'
         }

@@ -4,10 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import {
-  GpActivityDefinition,
-  getGpActivityByCode
-} from '@/lib/akademi/gorsel-programlama';
+import { GpActivityDefinition } from '@/lib/akademi/gorsel-programlama';
 import {
   apiFetch,
   getStoredLeaseToken,
@@ -169,7 +166,7 @@ export default function GorselProgramlamaPage() {
       if (res.leaseToken) {
         setStoredLeaseToken(code, res.leaseToken);
       }
-      const def = res.activity || getGpActivityByCode(code);
+      const def = res.activity;
       if (!def) {
         throw new Error('Etkinlik tanımı yüklenemedi.');
       }

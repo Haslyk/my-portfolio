@@ -56,28 +56,28 @@ export const GP_WEEK_2: GpWeekDefinition = {
       contentVersion: 1,
       matchingPayload: {
         leftItems: [
-          { id: 'v_str', label: '"Ayşe Yılmaz"', subtitle: 'Öğrenci adı' },
-          { id: 'v_lng', label: '45', subtitle: 'Adet / tam sayı' },
-          { id: 'v_dbl', label: '19.75', subtitle: 'Birim fiyat' },
-          { id: 'v_bool', label: 'True', subtitle: 'Onay durumu' }
+          { id: 'l_1', label: '"Ayşe Yılmaz"', subtitle: 'Öğrenci adı' },
+          { id: 'l_2', label: '45', subtitle: 'Adet / tam sayı' },
+          { id: 'l_3', label: '19.75', subtitle: 'Birim fiyat' },
+          { id: 'l_4', label: 'True', subtitle: 'Onay durumu' }
         ],
         rightTargets: [
-          { id: 't_lng', text: 'Long — Tam sayılar için kullanılır.' },
-          { id: 't_bool', text: 'Boolean — Yalnızca True veya False değeri alır.' },
-          { id: 't_str', text: 'String — Metin (yazı) verilerini saklar.' },
-          { id: 't_dbl', text: 'Double — Ondalıklı/kuruşlu sayıları saklar.' }
+          { id: 'r_1', text: 'Long — Tam sayılar için kullanılır.' },
+          { id: 'r_2', text: 'Boolean — Yalnızca True veya False değeri alır.' },
+          { id: 'r_3', text: 'String — Metin (yazı) verilerini saklar.' },
+          { id: 'r_4', text: 'Double — Ondalıklı/kuruşlu sayıları saklar.' }
         ],
         correctPairs: {
-          v_str: 't_str',
-          v_lng: 't_lng',
-          v_dbl: 't_dbl',
-          v_bool: 't_bool'
+          l_1: 'r_3',
+          l_2: 'r_1',
+          l_3: 'r_4',
+          l_4: 'r_2'
         },
         explanations: {
-          v_str: 'Metin verileri String türünde tutulur.',
-          v_lng: 'Tam sayılar için Long kullanılır.',
-          v_dbl: 'Ondalıklı değerler için Double seçilir.',
-          v_bool: 'Evet/Hayır veya Doğru/Yanlış durumları Boolean olur.'
+          l_1: 'Metin verileri String türünde tutulur.',
+          l_2: 'Tam sayılar için Long kullanılır.',
+          l_3: 'Ondalıklı değerler için Double seçilir.',
+          l_4: 'Evet/Hayır veya Doğru/Yanlış durumları Boolean olur.'
         }
       }
     },

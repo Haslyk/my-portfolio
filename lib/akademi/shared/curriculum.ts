@@ -39,25 +39,25 @@ export const CURRICULUM_WEEKS: WeekCurriculumItem[] = [
           matching: {
             leftItems: [
               {
-                id: 'dev_modem',
+                id: 'l_1',
                 label: 'Modem',
                 subtitle: 'Servis sağlayıcı hattı girişi',
                 iconName: 'Radio'
               },
               {
-                id: 'dev_router',
+                id: 'l_2',
                 label: 'Yönlendirici (Router)',
                 subtitle: 'Ağlar arası trafik yöneticisi',
                 iconName: 'Compass'
               },
               {
-                id: 'dev_switch',
+                id: 'l_3',
                 label: 'Anahtar (Switch)',
                 subtitle: 'Çok portlu yerel bağlantı kutusu',
                 iconName: 'Network'
               },
               {
-                id: 'dev_ap',
+                id: 'l_4',
                 label: 'Erişim Noktası (Access Point)',
                 subtitle: 'Kablosuz kapsama cihazı',
                 iconName: 'Wifi'
@@ -65,19 +65,19 @@ export const CURRICULUM_WEEKS: WeekCurriculumItem[] = [
             ],
             rightTargets: [
               {
-                id: 'role_switch',
+                id: 'r_1',
                 text: 'Aynı yerel ağdaki (LAN) kablolu bilgisayar ve yazıcı gibi cihazların birbiriyle iletişim kurmasını sağlar.'
               },
               {
-                id: 'role_modem',
+                id: 'r_2',
                 text: 'DSL veya kablo internet hattından gelen sinyalleri ağ cihazlarının anlayacağı sayısal veriye dönüştürür (sinyal dönüşümü sağlar).'
               },
               {
-                id: 'role_ap',
+                id: 'r_3',
                 text: 'Telefon ve dizüstü bilgisayar gibi kablosuz cihazları kablolu yerel ağa bağlar.'
               },
               {
-                id: 'role_router',
+                id: 'r_4',
                 text: 'Farklı ağlar arasında (örneğin ev/ofis yerel ağı ile dış internet ağı arasında) veri paketlerini iletir.'
               }
             ]

@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getPrismaAsync } from '@/lib/akademi/services/db';
+import {
+  computeAllowedCoursesForStudent,
+  getPrismaAsync
+} from '@/lib/akademi/services/db';
 import {
   getAuthenticatedAdmin,
   getAuthenticatedStudent
@@ -8,8 +11,10 @@ import { getLiveQuizQuestions } from '@/lib/akademi/liveQuizBank';
 import { formatDurationMsTr } from '@/app/api/akademi/leaderboard/route';
 import {
   getParticipantsForSession,
-  getSessionTargetGroup
+  getSessionTargetGroup,
+  isStudentInTargetGroup
 } from '@/lib/akademi/services/liveQuizDb';
+import { getStudentGroupKey } from '@/lib/akademi/services/progressService';
 import { getXpForQuizRank } from '@/lib/akademi/services/xpService';
 
 export async function GET(req: NextRequest) {
@@ -24,6 +29,28 @@ export async function GET(req: NextRequest) {
     const courseCode = url.searchParams.get('course');
     const sessionId = url.searchParams.get('sessionId');
     const prisma = await getPrismaAsync();
+
+    let allowedCourses: string[] | null = null;
+    let studentGroupKey: string | null = null;
+    if (studentAuth.ok) {
+      allowedCourses = await computeAllowedCoursesForStudent(
+        prisma,
+        studentAuth.student as any
+      );
+      if (courseCode && !allowedCourses.includes(courseCode)) {
+        return NextResponse.json(
+          {
+            error: 'FORBIDDEN',
+            message: 'Bu dersin yarışma arşivine erişim yetkiniz bulunmuyor.'
+          },
+          { status: 403 }
+        );
+      }
+      studentGroupKey = getStudentGroupKey(
+        studentAuth.student.classLevel,
+        studentAuth.student.section
+      );
+    }
 
     if (sessionId) {
       const session = await (prisma as any).liveQuizSession.findUnique({
@@ -40,6 +67,24 @@ export async function GET(req: NextRequest) {
         }),
         getSessionTargetGroup(prisma, session)
       ]);
+
+      if (studentAuth.ok) {
+        const participated = participants.some(
+          (p) => p.studentId === studentAuth.student.id
+        );
+        if (
+          !allowedCourses?.includes(session.courseCode) ||
+          (!participated && !isStudentInTargetGroup(studentGroupKey || '', targetGroup))
+        ) {
+          return NextResponse.json(
+            {
+              error: 'FORBIDDEN',
+              message: 'Bu yarışma arşivini görüntüleme yetkiniz yok.'
+            },
+            { status: 403 }
+          );
+        }
+      }
 
       const studentIds = Array.from(
         new Set([
@@ -127,10 +172,21 @@ export async function GET(req: NextRequest) {
       take: 20
     });
 
-    const items = await Promise.all(
+    const rawItems = await Promise.all(
       finishedSessions.map(async (s: any) => {
         const targetGroup = await getSessionTargetGroup(prisma, s);
         const participants = await getParticipantsForSession(prisma, s.id);
+        if (studentAuth.ok) {
+          const participated = participants.some(
+            (p) => p.studentId === studentAuth.student.id
+          );
+          if (
+            !allowedCourses?.includes(s.courseCode) ||
+            (!participated && !isStudentInTargetGroup(studentGroupKey || '', targetGroup))
+          ) {
+            return null;
+          }
+        }
         return {
           id: s.id,
           courseCode: s.courseCode,
@@ -143,7 +199,7 @@ export async function GET(req: NextRequest) {
       })
     );
 
-    return NextResponse.json({ sessions: items });
+    return NextResponse.json({ sessions: rawItems.filter(Boolean) });
   } catch (err) {
     console.error('Live quiz archive error:', err);
     return NextResponse.json(

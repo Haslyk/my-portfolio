@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { getPrismaAsync } from '@/lib/akademi/services/db';
 import { getAuthenticatedStudent } from '@/lib/akademi/services/sessionService';
 import { checkWeekUnlocked } from '@/lib/akademi/services/progressService';
-import { validateAndApplyRamState } from '@/lib/akademi/pc-donanimi';
+import { validateAndApplyRamState } from '@/lib/akademi/pc-donanimi/activityGraders';
 
 const patchStateSchema = z.object({
   state: z.record(z.any()),

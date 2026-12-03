@@ -1,10 +1,8 @@
 import { PrismaClient } from '@prisma/client';
-import {
-  AKADEMI_COURSES_CATALOG,
-  CURRICULUM_WEEKS
-} from '@/lib/akademi/shared';
-import { PUBLIC_CURRICULUM_WEEKS } from '@/lib/akademi/pc-donanimi';
-import { GP_CURRICULUM_WEEKS } from '@/lib/akademi/gorsel-programlama';
+import { AKADEMI_COURSES_CATALOG } from '@/lib/akademi/shared';
+import { CURRICULUM_WEEKS } from '@/lib/akademi/shared/curriculum';
+import { PUBLIC_CURRICULUM_WEEKS } from '@/lib/akademi/pc-donanimi/curriculum';
+import { GP_CURRICULUM_WEEKS } from '@/lib/akademi/gorsel-programlama/curriculum';
 
 export async function seedCurriculum(prisma: PrismaClient, force = false) {
   // Fast-path: if curriculum & courses are already seeded in DB, skip 50+ sequential upserts on serverless cold starts

@@ -55,24 +55,24 @@ export const GP_WEEK_4: GpWeekDefinition = {
       contentVersion: 1,
       matchingPayload: {
         leftItems: [
-          { id: 's_tek', label: 'Ödeme Türü (Nakit / Kart)', subtitle: 'Yalnızca biri seçilebilir' },
-          { id: 's_cok', label: 'Ekstra Malzemeler', subtitle: 'Birden fazlası işaretlenebilir' },
-          { id: 's_lst', label: 'Sipariş Sepeti', subtitle: 'Ekleme ve silme yapılan liste' }
+          { id: 'l_1', label: 'Ödeme Türü (Nakit / Kart)', subtitle: 'Yalnızca biri seçilebilir' },
+          { id: 'l_2', label: 'Ekstra Malzemeler', subtitle: 'Birden fazlası işaretlenebilir' },
+          { id: 'l_3', label: 'Sipariş Sepeti', subtitle: 'Ekleme ve silme yapılan liste' }
         ],
         rightTargets: [
-          { id: 'c_chk', text: 'CheckBox — Birden fazla seçenek aynı anda işaretlenebilir.' },
-          { id: 'c_lst', text: 'ListBox — Öğeler AddItem/RemoveItem ile dinamik yönetilir.' },
-          { id: 'c_opt', text: 'OptionButton — Grup içinden yalnızca tek bir seçenek seçilir.' }
+          { id: 'r_1', text: 'CheckBox — Birden fazla seçenek aynı anda işaretlenebilir.' },
+          { id: 'r_2', text: 'ListBox — Öğeler AddItem/RemoveItem ile dinamik yönetilir.' },
+          { id: 'r_3', text: 'OptionButton — Grup içinden yalnızca tek bir seçenek seçilir.' }
         ],
         correctPairs: {
-          s_tek: 'c_opt',
-          s_cok: 'c_chk',
-          s_lst: 'c_lst'
+          l_1: 'r_3',
+          l_2: 'r_1',
+          l_3: 'r_2'
         },
         explanations: {
-          s_tek: 'Ödeme türü tekil bir seçimdir, OptionButton kullanılır.',
-          s_cok: 'Ekstra malzemeler çoklu seçilebilir, CheckBox uygundur.',
-          s_lst: 'Sepete ürün ekleyip çıkarmak için ListBox kullanılır.'
+          l_1: 'Ödeme türü tekil bir seçimdir, OptionButton kullanılır.',
+          l_2: 'Ekstra malzemeler çoklu seçilebilir, CheckBox uygundur.',
+          l_3: 'Sepete ürün ekleyip çıkarmak için ListBox kullanılır.'
         }
       }
     },

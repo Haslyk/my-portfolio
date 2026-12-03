@@ -7,8 +7,8 @@ import {
   recalculateAndSyncWeekProgress
 } from '@/lib/akademi/services/progressService';
 import { issueOrTakeoverLease } from '@/lib/akademi/services/leaseService';
-import { getPublicActivityByCode } from '@/lib/akademi/pc-donanimi';
-import { getGpActivityByCode } from '@/lib/akademi/gorsel-programlama';
+import { getPublicActivityByCode } from '@/lib/akademi/pc-donanimi/curriculum';
+import { getGpActivityByCode } from '@/lib/akademi/gorsel-programlama/curriculum';
 
 async function resolveActivity(param: string) {
   const prisma = await getPrismaAsync();
@@ -162,12 +162,27 @@ export async function POST(
       return { attempt, leaseToken };
     });
 
-    const donanimPublicDef =
+    const rawPublicDef =
       activity.courseCode === 'pc-donanimi'
         ? getPublicActivityByCode(activity.code)
         : activity.courseCode === 'gorsel-programlama'
         ? getGpActivityByCode(activity.code)
         : undefined;
+
+    const donanimPublicDef =
+      rawPublicDef && activity.courseCode === 'gorsel-programlama'
+        ? {
+            ...rawPublicDef,
+            ...(rawPublicDef && 'matchingPayload' in rawPublicDef && rawPublicDef.matchingPayload
+              ? {
+                  matchingPayload: {
+                    leftItems: rawPublicDef.matchingPayload.leftItems,
+                    rightTargets: rawPublicDef.matchingPayload.rightTargets
+                  }
+                }
+              : {})
+          }
+        : rawPublicDef;
 
     const elapsedSeconds =
       result.attempt.completedAt && result.attempt.startedAt

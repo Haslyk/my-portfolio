@@ -3,7 +3,7 @@ import { getPrismaAsync } from '@/lib/akademi/services/db';
 import { getAuthenticatedStudent } from '@/lib/akademi/services/sessionService';
 import { checkWeekUnlocked } from '@/lib/akademi/services/progressService';
 import { issueOrTakeoverLease } from '@/lib/akademi/services/leaseService';
-import { getPublicActivityByCode } from '@/lib/akademi/pc-donanimi';
+import { getPublicActivityByCode } from '@/lib/akademi/pc-donanimi/curriculum';
 
 async function resolveActivity(param: string) {
   const prisma = await getPrismaAsync();

@@ -11,7 +11,7 @@ import {
   gradeActivitySubmission,
   validateAndApplyRamState
 } from '@/lib/akademi/pc-donanimi/activityGraders';
-import { gradeGpActivitySubmission } from '@/lib/akademi/gorsel-programlama';
+import { gradeGpActivitySubmission } from '@/lib/akademi/gorsel-programlama/activityGraders';
 
 export async function POST(
   req: NextRequest,
