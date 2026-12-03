@@ -600,7 +600,7 @@ export default function AkademiPortalPage() {
                       key={course.code}
                       className={`group relative rounded-3xl p-6 flex flex-col justify-between border backdrop-blur-xl transition-all ${
                         isReady
-                          ? 'bg-slate-900/85 border-teal-500/40 hover:border-teal-400 shadow-[0_0_35px_rgba(45,212,191,0.12)] hover:scale-[1.01]'
+                          ? 'bg-slate-900/90 border-slate-700 hover:border-teal-400 shadow-md'
                           : 'bg-slate-900/50 border-white/[0.08] opacity-85'
                       }`}
                     >
@@ -635,7 +635,7 @@ export default function AkademiPortalPage() {
                         <button
                           type="button"
                           onClick={() => router.push(course.href)}
-                          className="w-full flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 text-slate-950 font-extrabold text-sm transition-all shadow-md"
+                          className="w-full flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-sm transition-all shadow-sm"
                         >
                           <span>Ders Paneline Git</span>
                           <ArrowRight className="w-4 h-4" />

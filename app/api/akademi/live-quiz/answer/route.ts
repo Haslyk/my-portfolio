@@ -116,7 +116,9 @@ export async function POST(req: NextRequest) {
       }
     });
 
-    if (participants.length > 0 && allAnswersForQ.length >= participants.length) {
+    const allAnswered =
+      participants.length > 0 && allAnswersForQ.length >= participants.length;
+    if (allAnswered) {
       await (prisma as any).liveQuizSession.update({
         where: { id: session.id },
         data: { status: 'QUESTION_RESULTS' }
@@ -127,6 +129,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       ok: true,
+      allAnswered,
       answer: {
         selectedOption: created.selectedOption,
         responseTimeMs: created.responseTimeMs,

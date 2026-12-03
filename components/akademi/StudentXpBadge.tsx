@@ -56,25 +56,25 @@ export const StudentXpBadge: React.FC<StudentXpBadgeProps> = ({
   if (variant === 'pill') {
     return (
       <div
-        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-purple-950/70 border border-purple-400/40 text-purple-100 text-xs font-bold shadow-sm"
+        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-600 text-slate-100 text-xs font-bold shadow-sm"
         title={`Seviye ${xp.level} (${xp.title}) · Sonraki seviye için ${
           xp.xpNeededForNext - xp.xpIntoLevel
         } XP kaldı (Etkinlik: ${xp.activityXp} XP, Yarışma: ${xp.quizXp} XP)`}
       >
         <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
         <span className="font-extrabold text-amber-300">Sv. {xp.level}</span>
-        <span className="hidden md:inline text-purple-200">{xp.title}</span>
-        <span className="text-white/40">·</span>
+        <span className="hidden md:inline text-slate-300">{xp.title}</span>
+        <span className="text-slate-500">·</span>
         <span className="font-mono font-extrabold text-white">{xp.totalXp} XP</span>
       </div>
     );
   }
 
   return (
-    <div className="max-w-3xl mx-auto rounded-2xl border border-amber-400/30 bg-gradient-to-r from-slate-900/95 via-indigo-950/80 to-slate-900/95 p-4 sm:p-5 shadow-lg space-y-3">
+    <div className="max-w-3xl mx-auto rounded-2xl border border-slate-700/80 bg-slate-900/90 p-4 sm:p-5 shadow-md space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 flex flex-col items-center justify-center shadow-md shrink-0">
+          <div className="w-12 h-12 rounded-2xl bg-teal-500 text-slate-950 flex flex-col items-center justify-center shadow-sm shrink-0">
             <span className="text-[10px] font-extrabold uppercase leading-none">
               Seviye
             </span>
@@ -85,13 +85,13 @@ export const StudentXpBadge: React.FC<StudentXpBadgeProps> = ({
               <span className="text-base sm:text-lg font-extrabold text-white">
                 {xp.title}
               </span>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-extrabold">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-800 border border-slate-600 text-amber-300 text-xs font-extrabold">
                 <Zap className="w-3 h-3" /> {xp.totalXp} XP
               </span>
             </div>
             <p className="text-xs text-slate-300 mt-0.5">
               Sonraki seviyeye{' '}
-              <strong className="text-amber-300">
+              <strong className="text-teal-300">
                 {xp.xpNeededForNext - xp.xpIntoLevel} XP
               </strong>{' '}
               kaldı ({xp.xpIntoLevel} / {xp.xpNeededForNext} XP)
@@ -100,13 +100,13 @@ export const StudentXpBadge: React.FC<StudentXpBadgeProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white/[0.06] border border-white/[0.1] text-slate-200 font-semibold">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-200 font-semibold">
             <Award className="w-3.5 h-3.5 text-teal-400" />
             <span>
               {xp.completedActivitiesCount} Görev ({xp.activityXp} XP)
             </span>
           </span>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white/[0.06] border border-white/[0.1] text-slate-200 font-semibold">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-200 font-semibold">
             <Trophy className="w-3.5 h-3.5 text-amber-400" />
             <span>
               {xp.quizParticipationsCount} Yarışma · {xp.quizPodiumCount} Derece (
@@ -117,9 +117,9 @@ export const StudentXpBadge: React.FC<StudentXpBadgeProps> = ({
       </div>
 
       {/* Progress Bar */}
-      <div className="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden border border-white/[0.08]">
+      <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden border border-slate-700">
         <div
-          className="h-full rounded-full bg-gradient-to-r from-amber-400 via-orange-400 to-teal-400 transition-all duration-500"
+          className="h-full rounded-full bg-teal-400 transition-all duration-500"
           style={{ width: `${xp.progressPercent}%` }}
         />
       </div>

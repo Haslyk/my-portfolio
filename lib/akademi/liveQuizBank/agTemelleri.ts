@@ -18,10 +18,10 @@ export const AG_LIVE_QUESTIONS: LiveQuizQuestion[] = [
     id: 'ag-w1-2', weekOrder: 1,
     prompt: 'Telefonunda "Wi-Fi Bağlı, İnternet Yok" yazıyorsa aşağıdaki mantıksal çıkarımlardan hangisi doğrudur?',
     options: [
-      { id: 'A', text: 'Telefon yerel ağa bağlanmıştır, ancak yönlendiriciden dış internete çıkışta sorun vardır.' },
-      { id: 'B', text: 'Telefonun Wi-Fi anteni bozulduğu için hiçbir ağa bağlanamamıştır.' },
-      { id: 'C', text: 'Wi-Fi şifresi yanlış girildiği için modem telefonu engellemiştir.' },
-      { id: 'D', text: 'Aynı ağdaki akıllı TV veya yazıcıya da kesinlikle ulaşılamaz.' }
+      { id: 'A', text: 'Yerel ağa bağlıdır, dış internete çıkışta sorun vardır.' },
+      { id: 'B', text: 'Wi-Fi anteni arızalıdır, hiçbir ağa bağlanamaz.' },
+      { id: 'C', text: 'Şifre yanlıştır, modem telefonu engellemiştir.' },
+      { id: 'D', text: 'Aynı ağdaki yazıcı veya TV’ye de kesinlikle ulaşılamaz.' }
     ],
     correctOption: 'A',
     explanation: 'Wi-Fi simgesi yerel ağ bağlantısının kurulduğunu gösterir; sorun internet çıkışındadır.'
@@ -66,10 +66,10 @@ export const AG_LIVE_QUESTIONS: LiveQuizQuestion[] = [
     id: 'ag-w1-6', weekOrder: 1,
     prompt: 'Mantık Sorusu: Evde internet faturası ödenmediği için internet kesildi. Aynı Wi-Fi’a bağlı bilgisayardan akıllı TV’ye film yansıtılabilir mi?',
     options: [
-      { id: 'A', text: 'Hayır, her veri mutlaka internetten dolaşıp geri gelmelidir.' },
-      { id: 'B', text: 'Evet, çünkü yerel ağ (LAN) iletişimi dış internet olmadan da çalışır.' },
+      { id: 'A', text: 'Hayır, her veri mutlaka internetten dolaşıp gelmelidir.' },
+      { id: 'B', text: 'Evet, yerel ağ (LAN) iletişimi internet olmadan da çalışır.' },
       { id: 'C', text: 'Yalnızca televizyon kabloyla bağlıysa çalışır.' },
-      { id: 'D', text: 'Hayır, internet kesilince evdeki Wi-Fi ağı da otomatik kapanır.' }
+      { id: 'D', text: 'Hayır, internet kesilince evdeki Wi-Fi de otomatik kapanır.' }
     ],
     correctOption: 'B',
     explanation: 'Aynı yerel ağdaki cihazlar internete ihtiyaç duymadan birbirleriyle haberleşebilir.'
@@ -188,9 +188,9 @@ export const AG_LIVE_QUESTIONS: LiveQuizQuestion[] = [
     id: 'ag-w2-6', weekOrder: 2,
     prompt: '5 GHz Wi-Fi ağı modemin yanında çok hızlıyken kalın beton duvarlı arka odada neden 2.4 GHz’e göre daha çabuk zayıflar?',
     options: [
-      { id: 'A', text: 'Yüksek frekanslı 5 GHz sinyali duvar ve metal engellerden daha zor geçer, menzili daha kısadır.' },
-      { id: 'B', text: '5 GHz yalnızca kablolu bilgisayarlara özeldir.' },
-      { id: 'C', text: '2.4 GHz sinyali kablodan, 5 GHz havadan gider.' },
+      { id: 'A', text: 'Yüksek frekanslı 5 GHz duvar ve engellerde daha çabuk zayıflar.' },
+      { id: 'B', text: '5 GHz yalnızca kablolu cihazlara özeldir.' },
+      { id: 'C', text: '2.4 GHz kablodan, 5 GHz ise havadan iletilir.' },
       { id: 'D', text: '5 GHz ağı aynı anda sadece 1 cihaza izin verir.' }
     ],
     correctOption: 'A',
@@ -224,10 +224,10 @@ export const AG_LIVE_QUESTIONS: LiveQuizQuestion[] = [
     id: 'ag-w2-9', weekOrder: 2,
     prompt: 'Bir kafede kasa bilgisayarı ve müşteri telefonları ağa bağlanacaktır. En mantıklı kurgu hangisidir?',
     options: [
-      { id: 'A', text: 'Kasa bilgisayarı ve Erişim Noktası (AP) Switch’e kabloyla; telefonlar AP’ye kablosuz bağlanır.' },
-      { id: 'B', text: 'Telefonlar doğrudan Switch’e kabloyla, kasa bilgisayarı Bluetooth ile bağlanır.' },
-      { id: 'C', text: 'Erişim Noktası Switch’e bağlanmadan tek başına kasa ile haberleşir.' },
-      { id: 'D', text: 'Kasa bilgisayarı ve telefonların hepsi birbirine doğrudan bağlanır.' }
+      { id: 'A', text: 'Kasa ve AP Switch’e kablolu; telefonlar AP’ye kablosuz bağlanır.' },
+      { id: 'B', text: 'Telefonlar Switch’e kablolu, kasa Bluetooth ile bağlanır.' },
+      { id: 'C', text: 'AP, Switch’e bağlanmadan tek başına kasa ile haberleşir.' },
+      { id: 'D', text: 'Kasa ve telefonların hepsi birbirine doğrudan bağlanır.' }
     ],
     correctOption: 'A',
     explanation: 'Sabit kasa ve AP Switch’e kablolu bağlanır; kablosuz telefonlar AP üzerinden ağa katılır.'
@@ -251,8 +251,8 @@ export const AG_LIVE_QUESTIONS: LiveQuizQuestion[] = [
     prompt: 'Mantık Sorusu: Canlı telefon veya görüntülü görüşmede bir ses paketi yolda kaybolursa neden geri dönüp o eski paketi beklemeyiz?',
     options: [
       { id: 'A', text: 'Ses paketlerinin adresi olmadığı için' },
-      { id: 'B', text: 'Eski paketi beklemek gecikmeye yol açıp canlı konuşmayı takılmalı hale getireceği için' },
-      { id: 'C', text: 'Modemler ses paketlerini hiçbir zaman iletmediği için' },
+      { id: 'B', text: 'Eski paketi beklemek canlı konuşmayı takılmalı hale getireceği için' },
+      { id: 'C', text: 'Modemler ses paketlerini iletmediği için' },
       { id: 'D', text: 'Canlı görüşmede yalnızca tek paket gönderildiği için' }
     ],
     correctOption: 'B',
@@ -274,7 +274,7 @@ export const AG_LIVE_QUESTIONS: LiveQuizQuestion[] = [
     id: 'ag-w3-3', weekOrder: 3,
     prompt: 'Büyük bir dosyanın tek parça yerine küçük paketlere bölünerek gönderilmesinin en önemli faydası nedir?',
     options: [
-      { id: 'A', text: 'Yolda bir hata olursa tüm dosyayı değil, sadece bozulan küçük paketi tekrar göndermek' },
+      { id: 'A', text: 'Hata olursa tüm dosya yerine sadece bozulan paketi tekrar yollamak' },
       { id: 'B', text: 'Kabloya hiç ihtiyaç duymamak' },
       { id: 'C', text: 'Alıcı adresine gerek kalmamak' },
       { id: 'D', text: 'Dosyanın boyutunu sıfıra indirmek' }
@@ -322,10 +322,10 @@ export const AG_LIVE_QUESTIONS: LiveQuizQuestion[] = [
     id: 'ag-w3-7', weekOrder: 3,
     prompt: 'Ali, Ayşe’ye fotoğraf gönderirken fotoğrafın üzerine hedef/kaynak ve sıra bilgilerinin eklenip yola çıkması hangi sırayla olur?',
     options: [
-      { id: 'A', text: 'Önce dosya seçilir → parçalara ayrılır → adres/sıra bilgisi eklenir → ağda taşınır → alıcıda birleştirilir.' },
-      { id: 'B', text: 'Önce ağda taşınır → sonra alıcıda parçalara ayrılır → sonra göndericide seçilir.' },
-      { id: 'C', text: 'Önce birleştirilir → sonra adresi silinir → sonra gönderilir.' },
-      { id: 'D', text: 'Sıralama önemli değildir, her aşama aynı anda olur.' }
+      { id: 'A', text: 'Seçilir → parçalara ayrılır → adreslenir → taşınır → birleştirilir.' },
+      { id: 'B', text: 'Taşınır → alıcıda parçalara ayrılır → göndericide seçilir.' },
+      { id: 'C', text: 'Birleştirilir → adresi silinir → gönderilir.' },
+      { id: 'D', text: 'Sıralama önemsizdir, her aşama aynı anda olur.' }
     ],
     correctOption: 'A',
     explanation: 'Veri göndericide hazırlanıp paketlenir, taşınır ve alıcıda yeniden birleştirilir.'
@@ -420,10 +420,10 @@ export const AG_LIVE_QUESTIONS: LiveQuizQuestion[] = [
     id: 'ag-w4-5', weekOrder: 4,
     prompt: 'Bilgisayar A, yazıcının MAC adresini bir kez ARP ile öğrendikten sonra neden her saniye tekrar "Bu IP kimin?" diye sormaz?',
     options: [
-      { id: 'A', text: 'Öğrendiği IP–MAC eşleşmesini geçici olarak kendi ARP tablosunda (önbelleğinde) sakladığı için' },
+      { id: 'A', text: 'Öğrendiği IP–MAC eşleşmesini geçici ARP tablosunda tuttuğu için' },
       { id: 'B', text: 'Yazıcı ilk sorudan sonra kapandığı için' },
       { id: 'C', text: 'ARP sadece yılda bir kez çalışabildiği için' },
-      { id: 'D', text: 'İnternet kesildiğinde MAC adresleri silindiği için' }
+      { id: 'D', text: 'İnternet kesilince MAC adresleri silindiği için' }
     ],
     correctOption: 'A',
     explanation: 'ARP tablosu öğrenilen adresleri geçici olarak hafızada tutarak gereksiz ağ trafiğini önler.'

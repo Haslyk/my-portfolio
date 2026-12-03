@@ -26,12 +26,8 @@ import {
   Zap
 } from 'lucide-react';
 
-const OPTION_STYLES: Record<string, string> = {
-  A: 'bg-rose-600 hover:bg-rose-500 border-rose-700 text-white',
-  B: 'bg-sky-600 hover:bg-sky-500 border-sky-700 text-white',
-  C: 'bg-amber-500 hover:bg-amber-400 border-amber-600 text-slate-950',
-  D: 'bg-emerald-600 hover:bg-emerald-500 border-emerald-700 text-white'
-};
+const OPTION_BASE_STYLE =
+  'bg-slate-800 hover:bg-slate-700/90 border-slate-700 text-slate-100';
 
 const CONFETTI_COLORS = [
   '#f59e0b',
@@ -89,6 +85,7 @@ function YarismaContent() {
   const [joining, setJoining] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [optimisticOption, setOptimisticOption] = useState<'A' | 'B' | 'C' | 'D' | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   // 3-2-1 countdown before question unlocks (compensated for client/server clock skew)
@@ -148,7 +145,11 @@ function YarismaContent() {
   };
 
   const session = data?.session;
-  const hasAnsweredCurrent = Boolean(data?.myAnswer);
+  const hasAnsweredCurrent = Boolean(data?.myAnswer || optimisticOption);
+
+  useEffect(() => {
+    setOptimisticOption(null);
+  }, [session?.id, session?.currentQuestionIndex]);
 
   useEffect(() => {
     setLoading(true);
@@ -305,10 +306,19 @@ function YarismaContent() {
   };
 
   const handleAnswer = async (opt: 'A' | 'B' | 'C' | 'D') => {
-    if (!session || submitting || countdownSec > 0) return;
+    if (!session || submitting || countdownSec > 0 || optimisticOption || data?.myAnswer) return;
+    setOptimisticOption(opt);
     setSubmitting(true);
     try {
-      await apiFetch('/api/akademi/live-quiz/answer', {
+      const res = await apiFetch<{
+        ok: boolean;
+        allAnswered?: boolean;
+        answer?: {
+          selectedOption: string;
+          responseTimeMs: number;
+          durationFormatted: string;
+        };
+      }>('/api/akademi/live-quiz/answer', {
         method: 'POST',
         body: JSON.stringify({
           sessionId: session.id,
@@ -316,8 +326,27 @@ function YarismaContent() {
           selectedOption: opt
         })
       });
-      await fetchQuiz(courseCode);
+      if (res?.answer) {
+        setData((prev: any) =>
+          prev
+            ? {
+                ...prev,
+                myAnswer: {
+                  selectedOption: res.answer!.selectedOption,
+                  isCorrect: null,
+                  responseTimeMs: res.answer!.responseTimeMs,
+                  durationFormatted: res.answer!.durationFormatted,
+                  points: null
+                }
+              }
+            : prev
+        );
+      }
+      if (res?.allAnswered) {
+        void fetchQuiz(courseCode);
+      }
     } catch (err: any) {
+      setOptimisticOption(null);
       setErrorMsg(err?.message || 'Yanıt gönderilemedi.');
     } finally {
       setSubmitting(false);
@@ -657,15 +686,32 @@ function YarismaContent() {
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {currentQ.options.map((opt: any) => {
-                          const isMine = myAnswer?.selectedOption === opt.id;
+                          const selectedCode =
+                            myAnswer?.selectedOption || optimisticOption;
+                          const isMine = selectedCode === opt.id;
+                          const isResults = session.status === 'QUESTION_RESULTS';
                           const isCorrectOpt =
-                            session.status === 'QUESTION_RESULTS' &&
-                            currentQ.correctOption === opt.id;
+                            isResults && currentQ.correctOption === opt.id;
+                          const isWrongMine =
+                            isResults && isMine && !isCorrectOpt;
                           const disabled =
                             !isParticipant ||
                             session.status !== 'QUESTION_ACTIVE' ||
                             Boolean(myAnswer) ||
+                            Boolean(optimisticOption) ||
                             submitting;
+
+                          let btnStyle = OPTION_BASE_STYLE;
+                          if (isCorrectOpt) {
+                            btnStyle =
+                              'bg-emerald-900/50 border-emerald-400 text-emerald-100';
+                          } else if (isWrongMine) {
+                            btnStyle =
+                              'bg-rose-900/40 border-rose-400 text-rose-100';
+                          } else if (isMine) {
+                            btnStyle =
+                              'bg-sky-900/60 border-sky-400 text-white ring-2 ring-sky-400';
+                          }
 
                           return (
                             <button
@@ -673,16 +719,21 @@ function YarismaContent() {
                               type="button"
                               disabled={disabled}
                               onClick={() => handleAnswer(opt.id)}
-                              className={`rounded-xl border-b-4 p-4 text-left transition flex items-start gap-3 ${
-                                OPTION_STYLES[opt.id]
-                              } ${isMine ? 'ring-4 ring-white' : ''} ${
-                                session.status === 'QUESTION_RESULTS' &&
-                                !isCorrectOpt
-                                  ? 'opacity-40'
+                              className={`rounded-xl border-2 p-4 text-left transition-all duration-75 active:scale-[0.99] flex items-start gap-3 ${btnStyle} ${
+                                isResults && !isCorrectOpt && !isMine
+                                  ? 'opacity-45'
                                   : ''
                               } disabled:cursor-default`}
                             >
-                              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-black/25 font-extrabold text-sm">
+                              <span
+                                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-extrabold text-sm ${
+                                  isCorrectOpt
+                                    ? 'bg-emerald-500/30 text-emerald-200'
+                                    : isMine
+                                    ? 'bg-sky-500/30 text-sky-200'
+                                    : 'bg-slate-700 text-slate-200'
+                                }`}
+                              >
                                 {opt.id}
                               </span>
                               <span className="text-sm font-bold leading-snug">
@@ -693,11 +744,11 @@ function YarismaContent() {
                         })}
                       </div>
 
-                      {myAnswer && (
+                      {(myAnswer || optimisticOption) && (
                         <div className="rounded-xl border border-slate-700 bg-slate-800/80 p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
                           <div className="flex items-center gap-2">
                             {session.status === 'QUESTION_RESULTS' ? (
-                              myAnswer.isCorrect ? (
+                              myAnswer?.isCorrect ? (
                                 <CheckCircle2 className="h-4 w-4 text-emerald-400" />
                               ) : (
                                 <XCircle className="h-4 w-4 text-rose-400" />
@@ -706,17 +757,22 @@ function YarismaContent() {
                               <Clock className="h-4 w-4 text-sky-400 animate-pulse" />
                             )}
                             <span>
-                              Seçimin: <strong>{myAnswer.selectedOption}</strong>
+                              Seçimin:{' '}
+                              <strong>
+                                {myAnswer?.selectedOption || optimisticOption}
+                              </strong>
                               {session.status === 'QUESTION_ACTIVE'
                                 ? ' · Tüm öğrenciler yanıtlayana kadar cevaplar gizlidir.'
-                                : myAnswer.isCorrect
+                                : myAnswer?.isCorrect
                                 ? ` · Doğru! (+${myAnswer.points} puan)`
                                 : ' · Yanlış'}
                             </span>
                           </div>
-                          <span className="font-mono font-bold text-amber-300">
-                            Süre: {myAnswer.durationFormatted}
-                          </span>
+                          {myAnswer?.durationFormatted && (
+                            <span className="font-mono font-bold text-amber-300">
+                              Süre: {myAnswer.durationFormatted}
+                            </span>
+                          )}
                         </div>
                       )}
                     </div>

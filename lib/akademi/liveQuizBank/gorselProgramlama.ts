@@ -42,8 +42,8 @@ export const GP_LIVE_QUESTIONS: LiveQuizQuestion[] = [
     id: 'gp-w1-4', weekOrder: 1,
     prompt: 'Properties penceresinde bir bileşenin "(Name)" ve "Caption" özellikleri arasındaki temel fark nedir?',
     options: [
-      { id: 'A', text: 'Name kodda referans verilen kimliktir; Caption kullanıcının formda gördüğü metindir.' },
-      { id: 'B', text: 'Name çalışma zamanında değiştirilebilir, Caption sadece tasarım anında değişir.' },
+      { id: 'A', text: 'Name kodda kullanılan kimliktir; Caption ekranda görünen metindir.' },
+      { id: 'B', text: 'Name çalışma anında değişir, Caption sadece tasarımda değişir.' },
       { id: 'C', text: 'Name Türkçe karakter ve boşluk alabilir, Caption alamaz.' },
       { id: 'D', text: 'İkisi de aynı işlevi görür, sadece biri büyük harfle yazılır.' }
     ],
@@ -176,7 +176,7 @@ export const GP_LIVE_QUESTIONS: LiveQuizQuestion[] = [
     id: 'gp-w2-5', weekOrder: 2,
     prompt: 'Kod modülünün en üstüne "Option Explicit" yazılmadığında ne gibi bir risk ortaya çıkar?',
     options: [
-      { id: 'A', text: 'Yanlış yazılan bir değişken adı (ör. toplm) hata vermeden yeni boş değişken gibi davranır ve hesaplama bozulur.' },
+      { id: 'A', text: 'Yazım hatası olan değişken hata vermez, boş gibi davranıp sonucu bozar.' },
       { id: 'B', text: 'UserForm üzerindeki tüm butonlar devre dışı kalır.' },
       { id: 'C', text: 'MsgBox fonksiyonu hiç çalışmaz.' },
       { id: 'D', text: 'Döngüler sonsuz döngüye girer.' }
@@ -518,12 +518,12 @@ export const GP_LIVE_QUESTIONS: LiveQuizQuestion[] = [
     id: 'gp-w5-3', weekOrder: 5,
     prompt: 'Kayıt eklendikten sonra `txtAd.Value = ""` yapılmasının temel amacı nedir?',
     options: [
-      { id: 'A', text: 'Excel sayfasındaki az önce yazılan hücreyi temizlemek' },
-      { id: 'B', text: 'Yeni kayıt için alanı hazırlamak ve yanlışlıkla aynı verinin tekrar kaydedilmesini önlemek' },
+      { id: 'A', text: 'Yeni kayıt için alanı temizlemek ve mükerrer kaydı önlemek' },
+      { id: 'B', text: 'Excel sayfasındaki az önce yazılan hücreyi silmek' },
       { id: 'C', text: 'Değişken bellek alanını sıfırlamak' },
       { id: 'D', text: 'Option Explicit denetimini yeniden başlatmak' }
     ],
-    correctOption: 'B',
+    correctOption: 'A',
     explanation: 'Form giriş kutularının sıfırlanması kullanıcı deneyimini iyileştirir ve mükerrer kaydı önler.'
   },
   {

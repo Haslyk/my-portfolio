@@ -90,10 +90,10 @@ export const PC_LIVE_QUESTIONS: LiveQuizQuestion[] = [
     id: 'pc-w1-8', weekOrder: 1,
     prompt: 'Aşağıdaki eşleştirmelerden hangisi "Sistem Yazılımı – Uygulama Yazılımı" ayrımında doğru verilmiştir?',
     options: [
-      { id: 'A', text: 'Windows / Linux → Sistem Yazılımı, Tarayıcı / Ofis → Uygulama Yazılımı' },
+      { id: 'A', text: 'Windows/Linux → Sistem, Tarayıcı/Ofis → Uygulama Yazılımı' },
       { id: 'B', text: 'BIOS → Uygulama Yazılımı, Kelime İşlemci → Donanım' },
       { id: 'C', text: 'Ekran Kartı Sürücüsü → Donanım, RAM → Sistem Yazılımı' },
-      { id: 'D', text: 'Tarayıcı → Sistem Yazılımı, İşletim Sistemi → Uygulama Yazılımı' }
+      { id: 'D', text: 'Tarayıcı → Sistem Yazılımı, İşletim Sistemi → Uygulama' }
     ],
     correctOption: 'A',
     explanation: 'İşletim sistemleri donanımı yöneten sistem yazılımlarıdır; tarayıcı ve ofis programları uygulama yazılımıdır.'
@@ -129,8 +129,8 @@ export const PC_LIVE_QUESTIONS: LiveQuizQuestion[] = [
     prompt: 'Bilgisayar çalışırken ani elektrik kesintisi yaşandığında kaydedilmemiş belgenin kaybolmasının temel nedeni nedir?',
     options: [
       { id: 'A', text: 'SSD’nin elektrik kesilince tüm veriyi sıfırlaması' },
-      { id: 'B', text: 'Açık belgenin henüz kalıcı diske yazılmayıp geçici bellek (RAM) üzerinde tutuluyor olması' },
-      { id: 'C', text: 'İşlemci soğutucusunun durmasıyla disk yüzeyinin silinmesi' },
+      { id: 'B', text: 'Belgenin kalıcı diske yazılmayıp geçici RAM’de tutulması' },
+      { id: 'C', text: 'Soğutucu durunca disk yüzeyinin silinmesi' },
       { id: 'D', text: 'Anakart BIOS pilinin boşalması' }
     ],
     correctOption: 'B',
@@ -140,10 +140,10 @@ export const PC_LIVE_QUESTIONS: LiveQuizQuestion[] = [
     id: 'pc-w2-2', weekOrder: 2,
     prompt: 'RAM modülünü anakart yuvasına yerleştirirken çentik hizası uyuşmuyorsa ne yapılmalıdır?',
     options: [
-      { id: 'A', text: 'Modülün yönü çevrilip DDR nesli ve çentik uyumu kontrol edilmeli, asla zorlanmamalıdır.' },
-      { id: 'B', text: 'Yan mandallar elle kapatılıp daha güçlü bastırılmalıdır.' },
-      { id: 'C', text: 'Diğer renkli yuvaya ters yönde takılmalıdır.' },
-      { id: 'D', text: 'Sistem açıkken takılıp BIOS üzerinden yönü düzeltilmelidir.' }
+      { id: 'A', text: 'Yönü çevrilip çentik uyumu kontrol edilmeli, zorlanmamalı.' },
+      { id: 'B', text: 'Yan mandallar elle kapatılıp daha güçlü bastırılmalı.' },
+      { id: 'C', text: 'Diğer renkli yuvaya ters yönde takılmalı.' },
+      { id: 'D', text: 'Sistem açıkken takılıp BIOS’tan yönü düzeltilmeli.' }
     ],
     correctOption: 'A',
     explanation: 'Çentik ters takmayı ve uyumsuz DDR nesillerini önlemek için vardır; zorlamak pinlere zarar verir.'
@@ -250,8 +250,8 @@ export const PC_LIVE_QUESTIONS: LiveQuizQuestion[] = [
     id: 'pc-w3-1', weekOrder: 3,
     prompt: 'Kasa açılıyor, fanlar dönüyor ancak monitörde "No Signal" yazıyorsa ilk kontrol edilmesi gereken adım hangisidir?',
     options: [
-      { id: 'A', text: 'İşlemci soğutucusunu söküp termal macunu yenilemek' },
-      { id: 'B', text: 'Görüntü kablosunun ekran kartı portuna tam oturduğunu ve monitör giriş kaynağını (HDMI/DP) kontrol etmek' },
+      { id: 'A', text: 'İşlemciyi söküp termal macunu yenilemek' },
+      { id: 'B', text: 'Görüntü kablosunu ve monitör giriş kaynağını kontrol etmek' },
       { id: 'C', text: 'SSD’yi çıkarıp başka bilgisayarda biçimlendirmek' },
       { id: 'D', text: 'Güç kaynağını yüksek Watt’lı modelle değiştirmek' }
     ],
@@ -456,9 +456,9 @@ export const PC_LIVE_QUESTIONS: LiveQuizQuestion[] = [
     id: 'pc-w4-8', weekOrder: 4,
     prompt: 'USB bağlantılı bir kulaklıkla 3.5 mm jak bağlantılı bir kulaklık arasındaki temel teknik fark nedir?',
     options: [
-      { id: 'A', text: 'USB kulaklık sayısal ses verisini kendi dahili DAC devresiyle işler, 3.5 mm jak analog sinyal taşır.' },
+      { id: 'A', text: 'USB kulaklık dijital veriyi DAC ile işler, 3.5 mm analog taşır.' },
       { id: 'B', text: '3.5 mm jak yalnızca mikrofon taşır, ses vermez.' },
-      { id: 'C', text: 'USB kulaklıklar yalnızca Bluetooth üzerinden bağlanır.' },
+      { id: 'C', text: 'USB kulaklıklar yalnızca Bluetooth ile bağlanır.' },
       { id: 'D', text: '3.5 mm jak dijital 4K görüntü de taşır.' }
     ],
     correctOption: 'A',
@@ -506,7 +506,7 @@ export const PC_LIVE_QUESTIONS: LiveQuizQuestion[] = [
     id: 'pc-w5-2', weekOrder: 5,
     prompt: 'Aynı anda çok sayıda program açıldığında sistem donuyor ve disk ışığı sürekli yanıyorsa en olası darboğaz nedir?',
     options: [
-      { id: 'A', text: 'RAM dolduğu için işletim sisteminin diski sanal bellek (Pagefile) olarak kullanmaya başlaması' },
+      { id: 'A', text: 'RAM dolduğu için sistemin diski sanal bellek olarak kullanması' },
       { id: 'B', text: 'Monitör yenileme hızının 60 Hz olması' },
       { id: 'C', text: 'PSU kablosunun topraklamasız olması' },
       { id: 'D', text: 'Ağ kartının hızının 100 Mbps’e düşmesi' }
