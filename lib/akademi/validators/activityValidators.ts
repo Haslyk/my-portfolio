@@ -497,54 +497,57 @@ export function validateActivitySubmission(
     }
 
     case 'W3-A2': {
-      // Eksik Parçayı Bul (1,2,4 var; 3 eksik -> seç -> yeniden iste -> konum 3'e koy -> birleştir)
-      const selectedMissing = Number(state.selectedMissingNumber);
-      const requestedRetransmit = Boolean(state.requestedRetransmit);
-      const placedSlotIndex = Number(state.placedSlotIndex); // expected 2 (0-based index for 3rd position) or 3 (1-based)
+      // Paket Kurtarma İstasyonu: 6 parçalık fotoğraf (1,2,4,6 geldi; 3 ve 5 eksik)
+      const placedSlots =
+        state.placedSlots && typeof state.placedSlots === 'object'
+          ? (state.placedSlots as Record<string, unknown>)
+          : {};
+      const requestedNumbers = Array.isArray(state.requestedNumbers)
+        ? state.requestedNumbers.map(Number)
+        : [];
       const isMerged = Boolean(state.isMerged);
 
-      const step1Ok = selectedMissing === 3;
-      const step2Ok = step1Ok && requestedRetransmit;
-      const step3Ok = step2Ok && (placedSlotIndex === 3 || placedSlotIndex === 2);
-      const step4Ok = step3Ok && isMerged;
+      const rescuedOk =
+        requestedNumbers.includes(3) && requestedNumbers.includes(5);
+      let correctSlots = 0;
+      for (let i = 1; i <= 6; i++) {
+        if (Number(placedSlots[String(i)]) === i) {
+          correctSlots++;
+        }
+      }
+      const allPlacedOk = correctSlots === 6;
+      const mergedOk = rescuedOk && allPlacedOk && isMerged;
 
       const feedbackItems: ValidationFeedbackItem[] = [
         {
-          fieldId: 'step_identify',
-          isCorrect: step1Ok,
-          message: step1Ok
-            ? 'Adım 1 Doğru: Eksik olan 3 numaralı parçayı tespit ettin.'
-            : 'Adım 1: Elimizde 1, 2 ve 4 numaralı parçalar var. Eksik olan parça numarasını (3) seçmelisin.'
+          fieldId: 'step_rescue',
+          isCorrect: rescuedOk,
+          message: rescuedOk
+            ? 'Eksik Paketler Kurtarıldı: Kayıp #3 ve #5 paketleri TCP ile yeniden istendi.'
+            : 'Kayıp paketleri (#3 ve #5) TCP Konsolundan yeniden istemelisin.'
         },
         {
-          fieldId: 'step_request',
-          isCorrect: step2Ok,
-          message: step2Ok
-            ? 'Adım 2 Doğru: TCP mantığıyla eksik parçayı göndericiden yeniden istedin.'
-            : 'Adım 2: Eksik numarayı seçtikten sonra "Eksik Parçayı Yeniden İste" düğmesine basmalısın.'
-        },
-        {
-          fieldId: 'step_place',
-          isCorrect: step3Ok,
-          message: step3Ok
-            ? 'Adım 3 Doğru: Gelen 3 numaralı parçayı 2 ile 4 arasındaki 3. konuma yerleştirdin.'
-            : 'Adım 3: Gelen 3 numaralı parçayı dizideki 3. Konuma (2 ile 4 arasına) yerleştirmelisin.'
+          fieldId: 'step_order',
+          isCorrect: allPlacedOk,
+          message: allPlacedOk
+            ? 'Sıralama Doğru: Tüm 6 parça (1–6) doğru konumlarına yerleştirildi.'
+            : `Fotoğraf ızgarasında ${correctSlots}/6 parça doğru konumda.`
         },
         {
           fieldId: 'step_merge',
-          isCorrect: step4Ok,
-          message: step4Ok
-            ? 'Adım 4 Doğru: Tüm parçalar (1-2-3-4) sırayla birleştirildi ve fotoğraf görüntülendi.'
-            : 'Adım 4: Parçayı doğru konuma yerleştirdikten sonra "Fotoğrafı Birleştir" düğmesine basmalısın.'
+          isCorrect: mergedOk,
+          message: mergedOk
+            ? 'Fotoğraf Birleştirildi: Kampus_Manzarasi.jpg eksiksiz görüntülendi!'
+            : 'Tüm 6 parça doğru yerleştikten sonra "Fotoğrafı Birleştir" düğmesine basmalısın.'
         }
       ];
 
-      const passed = step1Ok && step2Ok && step3Ok && step4Ok;
+      const passed = rescuedOk && allPlacedOk && mergedOk;
       return {
         passed,
         summaryMessage: passed
-          ? 'Harika! TCP güvenilir iletim örneğindeki eksik parçayı bulup yeniden istedin ve fotoğrafı doğru sırayla birleştirdin.'
-          : 'Bazı adımlar henüz tamamlanmadı. Aşağıdaki 4 adım listesine göre eksik adımı tamamla.',
+          ? 'Harika! Kayıp paketleri TCP ile kurtardın, karışık gelenleri sıraya dizdin ve fotoğrafı tamamladın.'
+          : 'Fotoğraf henüz tam kurtarılamadı. Aşağıdaki adımları kontrol et.',
         feedbackItems
       };
     }

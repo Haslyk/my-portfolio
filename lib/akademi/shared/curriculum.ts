@@ -602,33 +602,32 @@ export const CURRICULUM_WEEKS: WeekCurriculumItem[] = [
         code: 'W3-A2',
         weekOrder: 3,
         orderInWeek: 2,
-        title: 'Eksik Parçayı Bul (TCP Güvenilir İletim)',
-        shortPurpose: '4 parçalık bir fotoğrafta yolda kaybolan parçayı tespit et, yeniden iste, doğru sıraya yerleştir ve fotoğrafı birleştir.',
+        title: 'Paket Kurtarma İstasyonu (TCP Güvenilir İletim)',
+        shortPurpose: 'Karışık sırada gelen 6 parçalık fotoğrafı sıraya diz, yolda kaybolan 2 paketi TCP ile yeniden iste ve fotoğrafı kurtar.',
         category: 'REQUIRED_ACTIVITY',
         required: true,
-        expectedSeconds: 300,
-        allocatedSeconds: 600,
-        contentVersion: 1,
+        expectedSeconds: 360,
+        allocatedSeconds: 660,
+        contentVersion: 2,
         config: {
           widgetType: 'ORDERING',
           instructions: [
-            'Alıcıya 1, 2 ve 4 numaralı parçalar ulaştı ancak bir parça eksik!',
-            'Adım 1: Hangi numaralı parçanın eksik olduğunu seç.',
-            'Adım 2: "Eksik Parçayı Yeniden İste" düğmesine basarak göndericiden o parçayı talep et.',
-            'Adım 3: Gelen parçayı dizideki doğru boşluğa (2 ile 4 arasına) yerleştir ve "Fotoğrafı Birleştir" adımını tamamla.',
-            'Son olarak "Kontrol Et" düğmesine bas.'
+            'Alıcı tamponuna 6 parçalık fotoğrafın yalnızca 4 parçası karışık sırada ulaştı!',
+            '1) Tampondaki paketlere tıklayıp 2×3 Fotoğraf Izgarasındaki doğru sıra numarasına (1–6) yerleştir.',
+            '2) Boş kalan 2 parçanın numarasını tespit et ve TCP Konsolundan "Yeniden İste" ile göndericiden kurtar.',
+            '3) Gelen paketleri de doğru yerlerine koyup tüm 6 parça tamamlandığında "Fotoğrafı Birleştir" ve "Kontrol Et"e bas!'
           ],
-          hint: '1, 2 ve 4 numaralı parçalar elimizde olduğuna göre eksik olan 3 numaralı parçadır. TCP protokolü eksik parçayı fark edip göndericiden tekrar ister.',
+          hint: 'Önce elindeki karışık paketleri (1, 2, 4, 6) doğru kutulara yerleştir; boş kalan iki kutunun numarasını hemen göreceksin. TCP yalnızca eksik paketleri tekrar ister.',
           earlyFinisherPrompt: {
             question: 'Canlı bir sesli görüşmede veya çevrimiçi oyunda 3 saniye önceki kayıp bir ses paketini beklemek mantıklı olur muydu?',
-            explanation: 'Hayır! Canlı ses/görüntü yayınlarında genellikle gecikme olmaması için kayıp parçayı beklemeyen UDP protokolü kullanılır; ancak dosya, web sayfası ve fotoğraf indirirken eksiksiz veri şart olduğu için TCP kullanılır.'
+            explanation: 'Hayır! Canlı ses/görüntü yayınlarında gecikme olmaması için kayıp parçayı beklemeyen UDP protokolü kullanılır; ancak dosya ve fotoğraf indirirken eksiksiz veri şart olduğu için TCP kullanılır.'
           },
           missingPacket: {
-            receivedPackets: [1, 2, 4],
-            totalPackets: 4,
-            candidateMissingNumbers: [1, 2, 3, 4],
-            slotLabels: ['1. Konum (Başlangıç)', '2. Konum', '3. Konum (Eksik Boşluk)', '4. Konum (Son)'],
-            protocolNote: 'Bu etkinlik TCP (Transmission Control Protocol) mantığını gösterir: TCP her parçaya sıra numarası verir, alıcıda eksik parça varsa göndericiden yalnızca o parçayı yeniden ister ve tam sırada birleştirir.'
+            receivedPackets: [4, 1, 6, 2],
+            totalPackets: 6,
+            candidateMissingNumbers: [1, 2, 3, 4, 5, 6],
+            slotLabels: ['1. Parça', '2. Parça', '3. Parça', '4. Parça', '5. Parça', '6. Parça'],
+            protocolNote: 'TCP (Transmission Control Protocol) karışık gelen paketleri sıra numarasına göre dizer, kayıp olanları göndericiden yeniden ister ve eksiksiz birleştirir.'
           }
         }
       },
