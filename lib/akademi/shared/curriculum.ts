@@ -635,54 +635,76 @@ export const CURRICULUM_WEEKS: WeekCurriculumItem[] = [
         code: 'W3-Q',
         weekOrder: 3,
         orderInWeek: 3,
-        title: '3. Hafta Değerlendirmesi',
-        shortPurpose: 'Protokol kavramı, ağ katmanlarının iş bölümü ve sıra bilgisinin önemi hakkındaki 3 soruyu yanıtla.',
+        title: '3. Hafta Değerlendirmesi (Orta)',
+        shortPurpose: 'Protokoller, paketleme, katmanlı iş bölümü ve TCP/UDP farkı hakkındaki 5 soruyu yanıtla.',
         category: 'QUIZ',
         required: true,
-        expectedSeconds: 180,
-        allocatedSeconds: 300,
-        contentVersion: 1,
+        expectedSeconds: 240,
+        allocatedSeconds: 420,
+        contentVersion: 2,
         config: {
           widgetType: 'WEEK_QUIZ',
           instructions: [
-            'Her soru için doğru seçeneği işaretle.',
+            'Her soru için en doğru seçeneği işaretle; şıklar birbirine yakın olabilir.',
             'Yanlış cevaplarda geri bildirimi okuyarak tekrar deneyebilirsin.',
-            'Üç soruyu da doğru yanıtladığında hafta değerlendirmesi tamamlanır.'
+            'Beş soruyu da doğru yanıtladığında hafta değerlendirmesi tamamlanır.'
           ],
-          hint: 'Cihazların anlaşması için ortak kurallara (protokol), iş bölümüne ve paketlerin karışmaması için sıra numarasına ihtiyaç vardır.',
+          hint: 'Paketleme, sıra numarası, katmanların bağımsızlığı ve TCP (güvenilir) vs UDP (hızlı canlı akış) farkını düşün.',
           quiz: {
             questions: [
               {
                 id: 'w3_q1',
                 number: 1,
-                question: 'Ağdaki farklı marka ve işletim sistemine sahip cihazların birbirini anlayabilmesi için uydukları ortak iletişim kuralları bütününe ne ad verilir?',
+                question: 'Farklı marka ve işletim sistemine sahip cihazların aynı ağda birbirini anlayabilmesini sağlayan ortak iletişim kuralları bütünü hangisidir?',
                 options: [
-                  { id: 'a', text: 'Protokol' },
-                  { id: 'b', text: 'Ekran Koruyucu' },
-                  { id: 'c', text: 'Güç Adaptörü' },
-                  { id: 'd', text: 'Klavye Düzeni' }
+                  { id: 'a', text: 'Ağ Topolojisi' },
+                  { id: 'b', text: 'Ağ Protokolü' },
+                  { id: 'c', text: 'Alt Ağ Maskesi' },
+                  { id: 'd', text: 'MAC Adres Tablosu' }
                 ]
               },
               {
                 id: 'w3_q2',
                 number: 2,
-                question: 'Ağ iletişiminde görevlerin "uygulama, paketleme/sıralama, adresleme ve fiziksel iletim" gibi katmanlara ayrılmasının (iş bölümünün) temel faydası nedir?',
+                question: 'Bilgisayarı kablolu Ethernet’ten çıkarıp Wi-Fi’a bağladığımızda web tarayıcımızın hiçbir ayar gerektirmeden çalışmaya devam etmesini ne sağlar?',
                 options: [
-                  { id: 'a', text: 'Her katmanın kendi görevine odaklanmasını, sorunların kolay bulunmasını ve bir katman değiştiğinde (örneğin Wi-Fi yerine kablo takıldığında) uygulamanın bozulmadan çalışmasını sağlar.' },
-                  { id: 'b', text: 'Verilerin ağda taşınmasını tamamen engeller.' },
-                  { id: 'c', text: 'Sadece aynı marka bilgisayarların birbiriyle konuşmasına izin verir.' },
-                  { id: 'd', text: 'Kablo uzunluğunu otomatik olarak kısaltır.' }
+                  { id: 'a', text: 'Tüm dosyaların yalnızca fiziksel katmanda işlenmesi' },
+                  { id: 'b', text: 'Tarayıcının kablosuz sinyalleri doğrudan kendisinin çözmesi' },
+                  { id: 'c', text: 'Ağ iletişimindeki katmanlı iş bölümü sayesinde alt katman değişse de üst katmanların etkilenmemesi' },
+                  { id: 'd', text: 'IP adresinin kablo çıkarıldığında kalıcı olarak MAC adresine dönüşmesi' }
                 ]
               },
               {
                 id: 'w3_q3',
                 number: 3,
-                question: 'Gönderilen bir fotoğrafın parçalarına (paketlerine) "sıra numarası" eklenmesinin temel nedeni aşağıdakilerden hangisidir?',
+                question: 'Büyük bir fotoğrafı tek parça halinde göndermek yerine küçük paketlere bölmenin temel avantajı nedir?',
                 options: [
-                  { id: 'a', text: 'Alıcı cihazın gelen parçaları doğru sırayla birleştirebilmesi ve arada eksik parça olup olmadığını anlayabilmesi' },
-                  { id: 'b', text: 'Fotoğrafın renklerini siyah-beyaza çevirmek' },
-                  { id: 'c', text: 'Switch cihazının elektrik tüketimini azaltmak' },
-                  { id: 'd', text: 'Bilgisayarın fan hızını artırmak' }
+                  { id: 'a', text: 'Hattın diğer kullanıcılarla paylaşılabilmesi ve hata olursa yalnızca bozulan paketin tekrar istenmesi' },
+                  { id: 'b', text: 'Dosyanın alıcıya gönderilmeden önce boyutunun sıfıra indirilmesi' },
+                  { id: 'c', text: 'Gönderici ve alıcı adreslerine olan ihtiyacın ortadan kalkması' },
+                  { id: 'd', text: 'Paketlerin şifrelenmesine gerek kalmadan hızlı iletilmesi' }
+                ]
+              },
+              {
+                id: 'w3_q4',
+                number: 4,
+                question: 'Fotoğraf veya ödev dosyası indirirken TCP, canlı sesli görüşme veya çevrimiçi oyunda ise UDP tercih edilmesinin temel sebebi nedir?',
+                options: [
+                  { id: 'a', text: 'TCP yalnızca kablolu ağda, UDP yalnızca Wi-Fi’da çalışır.' },
+                  { id: 'b', text: 'UDP tüm kayıp paketleri TCP’den daha fazla kez tekrar ister.' },
+                  { id: 'c', text: 'TCP veriyi sıkıştırır, UDP ise sıkıştırmadan gönderir.' },
+                  { id: 'd', text: 'TCP eksik parçaları bekleyip eksiksiz teslimatı garanti ederken, UDP gecikme olmaması için onay beklemeden hızlı iletir.' }
+                ]
+              },
+              {
+                id: 'w3_q5',
+                number: 5,
+                question: 'Ağda farklı yollardan alıcıya ulaşan 6 paketlik bir fotoğrafın karışmadan birleştirilmesini ve kayıp varsa fark edilmesini ne sağlar?',
+                options: [
+                  { id: 'a', text: 'Paketlerin gönderildiği kablonun rengi ve uzunluğu' },
+                  { id: 'b', text: 'Her paketin başlığında yer alan sıra numarası bilgisi' },
+                  { id: 'c', text: 'Alıcı bilgisayarın ekran çözünürlüğü' },
+                  { id: 'd', text: 'Yalnızca modemin yeniden başlatılması' }
                 ]
               }
             ]

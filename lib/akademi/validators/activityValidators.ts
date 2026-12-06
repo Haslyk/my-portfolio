@@ -556,21 +556,33 @@ export function validateActivitySubmission(
       return validateQuiz(state, [
         {
           id: 'w3_q1',
-          correct: 'a',
-          okMsg: '1. Soru Doğru: Ağdaki cihazların anlaşmak için uyduğu ortak kurallar bütününe Protokol denir.',
-          errMsg: '1. Soru: Farklı cihazların ağ üzerinden anlaşabilmesini sağlayan ortak iletişim kurallarına "Protokol" denir.'
+          correct: 'b',
+          okMsg: '1. Soru Doğru: Farklı cihazların anlaşmasını sağlayan ortak iletişim kurallarına Ağ Protokolü denir.',
+          errMsg: '1. Soru: Cihazların ortak bir dilde haberleşmesini sağlayan kurallar bütününe "Ağ Protokolü" denir.'
         },
         {
           id: 'w3_q2',
-          correct: 'a',
-          okMsg: '2. Soru Doğru: Katmanlı iş bölümü her katmanın kendi görevine odaklanmasını ve sorunların kolay çözülmesini sağlar.',
-          errMsg: '2. Soru: Ağ iletişiminde katmanlı iş bölümü, bir katman değiştiğinde (ör. kablo yerine Wi-Fi) diğer katmanların bozulmadan çalışmasını ve kolay arıza tespitini sağlar.'
+          correct: 'c',
+          okMsg: '2. Soru Doğru: Katmanlı iş bölümü sayesinde alt iletim ortamı değişse de üst katman uygulamaları çalışmaya devam eder.',
+          errMsg: '2. Soru: Kablodan Wi-Fi’a geçtiğimizde tarayıcının çalışmaya devam etmesi katmanların birbirinden bağımsız iş bölümü yapması sayesindedir.'
         },
         {
           id: 'w3_q3',
           correct: 'a',
-          okMsg: '3. Soru Doğru: Sıra numarası sayesinde parçalar alıcıda doğru sırayla birleştirilir ve eksik parça fark edilir.',
-          errMsg: '3. Soru: Paketlere sıra numarası eklenmesinin amacı alıcının parçaları doğru sırada birleştirmesi ve eksik parçayı tespit edebilmesidir.'
+          okMsg: '3. Soru Doğru: Paketleme hattın paylaşılmasını ve yalnızca bozulan parçanın tekrar istenmesini sağlar.',
+          errMsg: '3. Soru: Küçük paketlere bölme sayesinde hat paylaşımlı kullanılır ve hata durumunda sadece bozulan paket yeniden gönderilir.'
+        },
+        {
+          id: 'w3_q4',
+          correct: 'd',
+          okMsg: '4. Soru Doğru: TCP eksiksiz teslimatı, UDP ise canlı akışta düşük gecikmeyi önceliklendirir.',
+          errMsg: '4. Soru: Dosya indirmede eksiksiz iletim (TCP), canlı yayında ise gecikmesiz hız (UDP) önceliklidir.'
+        },
+        {
+          id: 'w3_q5',
+          correct: 'b',
+          okMsg: '5. Soru Doğru: Paket başlığındaki sıra numarası parçaların doğru dizilmesini ve kayıp tespitini sağlar.',
+          errMsg: '5. Soru: Farklı yollardan karışık varan parçalar, başlıklarındaki sıra numarası bilgisiyle doğru sıraya konur.'
         }
       ]);
     }

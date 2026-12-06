@@ -7,7 +7,7 @@ import { GP_CURRICULUM_WEEKS } from '@/lib/akademi/gorsel-programlama/curriculum
 export async function seedCurriculum(prisma: PrismaClient, force = false) {
   // Fast-path: if curriculum & courses are already seeded in DB, skip 50+ sequential upserts on serverless cold starts
   if (!force) {
-    const [courseCount, activityCount, agW2Check, agW3Check] = await Promise.all([
+    const [courseCount, activityCount, agW2Check, agW3Check, agW3QCheck] = await Promise.all([
       prisma.courseSetting.count(),
       prisma.activity.count(),
       prisma.activity.findFirst({
@@ -17,13 +17,18 @@ export async function seedCurriculum(prisma: PrismaClient, force = false) {
       prisma.activity.findFirst({
         where: { courseCode: 'ag-temelleri', code: 'W3-A2' },
         select: { contentVersion: true }
+      }),
+      prisma.activity.findFirst({
+        where: { courseCode: 'ag-temelleri', code: 'W3-Q' },
+        select: { contentVersion: true }
       })
     ]);
     if (
       courseCount >= AKADEMI_COURSES_CATALOG.length &&
       activityCount >= 65 &&
       (agW2Check?.contentVersion ?? 1) >= 2 &&
-      (agW3Check?.contentVersion ?? 1) >= 2
+      (agW3Check?.contentVersion ?? 1) >= 2 &&
+      (agW3QCheck?.contentVersion ?? 1) >= 2
     ) {
       return;
     }
