@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
@@ -50,7 +50,33 @@ export default function AgTemelleriCoursePage() {
 
   const [student, setStudent] = useState<StudentInfo | null>(null);
   const [checkingAuth, setCheckingAuth] = useState(true);
-  const [selectedWeekOrder, setSelectedWeekOrder] = useState<number>(1);
+  const [selectedWeekOrder, setSelectedWeekOrder] = useState<number>(() => {
+    if (typeof window !== 'undefined') {
+      const w = Number(new URLSearchParams(window.location.search).get('week'));
+      if (w >= 1 && w <= 5) return w;
+    }
+    return 1;
+  });
+  const resumedFromUrlRef = useRef(false);
+
+  const syncUrlParams = (
+    weekOrder: number,
+    activityCode?: string | null,
+    mode?: 'NORMAL' | 'PRACTICE' | null
+  ) => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    params.set('week', String(weekOrder));
+    if (activityCode) {
+      params.set('activity', activityCode);
+      if (mode === 'PRACTICE') params.set('mode', 'practice');
+      else params.delete('mode');
+    } else {
+      params.delete('activity');
+      params.delete('mode');
+    }
+    window.history.replaceState(null, '', `?${params.toString()}`);
+  };
   const [saveState, setSaveState] = useState<SaveIndicatorState>('SAVED');
   const [activeSession, setActiveSession] =
     useState<ActiveAttemptSession | null>(null);
@@ -105,6 +131,7 @@ export default function AgTemelleriCoursePage() {
     setActionError(null);
     setActiveSession(null);
     setSelectedWeekOrder(order);
+    syncUrlParams(order, null);
   };
 
   const handleLogout = async () => {
@@ -148,6 +175,7 @@ export default function AgTemelleriCoursePage() {
         leaseToken: res.leaseToken,
         config: act.config
       });
+      syncUrlParams(selectedWeekOrder, act.code, 'NORMAL');
     } catch (err) {
       setActionError(
         err instanceof ApiError
@@ -189,6 +217,7 @@ export default function AgTemelleriCoursePage() {
         leaseToken: res.leaseToken,
         config: act.config
       });
+      syncUrlParams(selectedWeekOrder, act.code, 'PRACTICE');
     } catch (err) {
       setActionError(
         err instanceof ApiError
@@ -199,6 +228,30 @@ export default function AgTemelleriCoursePage() {
       setStartingActivityId(null);
     }
   };
+
+  useEffect(() => {
+    if (resumedFromUrlRef.current || !student || !isCourseAllowed) return;
+    const acts: any[] = weekDetailQuery.data?.week?.activities || [];
+    if (acts.length === 0) return;
+    const params =
+      typeof window !== 'undefined'
+        ? new URLSearchParams(window.location.search)
+        : null;
+    const targetCode = params?.get('activity');
+    if (!targetCode) {
+      resumedFromUrlRef.current = true;
+      return;
+    }
+    const found = acts.find((a) => a.code === targetCode);
+    resumedFromUrlRef.current = true;
+    if (found) {
+      if (params?.get('mode') === 'practice') {
+        void handleStartPractice(found);
+      } else {
+        void handleStartOrResume(found);
+      }
+    }
+  }, [student, isCourseAllowed, weekDetailQuery.data]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const renderStatusBadge = (status: string) => {
     switch (status) {
@@ -373,6 +426,7 @@ export default function AgTemelleriCoursePage() {
             onSaveStateChange={setSaveState}
             onBackToWeek={() => {
               setActiveSession(null);
+              syncUrlParams(selectedWeekOrder, null);
               weeksQuery.refetch();
               weekDetailQuery.refetch();
             }}

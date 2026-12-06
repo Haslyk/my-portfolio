@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -86,7 +86,33 @@ export default function PcDonanimiCoursePage() {
 
   const [student, setStudent] = useState<StudentInfo | null>(null);
   const [checkingAuth, setCheckingAuth] = useState(true);
-  const [selectedWeekOrder, setSelectedWeekOrder] = useState<number>(1);
+  const [selectedWeekOrder, setSelectedWeekOrder] = useState<number>(() => {
+    if (typeof window !== 'undefined') {
+      const w = Number(new URLSearchParams(window.location.search).get('week'));
+      if (w >= 1 && w <= 5) return w;
+    }
+    return 1;
+  });
+  const resumedFromUrlRef = useRef(false);
+
+  const syncUrlParams = (
+    weekOrder: number,
+    activityCode?: string | null,
+    mode?: 'normal' | 'practice' | null
+  ) => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    params.set('week', String(weekOrder));
+    if (activityCode) {
+      params.set('activity', activityCode);
+      if (mode === 'practice') params.set('mode', 'practice');
+      else params.delete('mode');
+    } else {
+      params.delete('activity');
+      params.delete('mode');
+    }
+    window.history.replaceState(null, '', `?${params.toString()}`);
+  };
   const [saveState, setSaveState] = useState<SaveIndicatorState>('saved');
   const [activeSession, setActiveSession] = useState<{
     attempt: any;
@@ -146,6 +172,7 @@ export default function PcDonanimiCoursePage() {
     }
     setActiveSession(null);
     setSelectedWeekOrder(week.order);
+    syncUrlParams(week.order, null);
   };
 
   const handleStartOrResumeActivity = async (
@@ -184,6 +211,11 @@ export default function PcDonanimiCoursePage() {
         attempt: resp.attempt,
         activity: resp.activity,
       });
+      syncUrlParams(
+        resp.activity?.weekOrder || selectedWeekOrder,
+        resp.activity?.code || activityIdOrCode,
+        mode
+      );
     } catch (err) {
       if (err instanceof ApiError) {
         if (err.code === 'ACTIVE_LEASE_CONFLICT') {
@@ -203,6 +235,22 @@ export default function PcDonanimiCoursePage() {
       setStartingActivityCode(null);
     }
   };
+
+  useEffect(() => {
+    if (resumedFromUrlRef.current || !student || !isCourseAllowed || !weeksQuery.data) {
+      return;
+    }
+    const params =
+      typeof window !== 'undefined'
+        ? new URLSearchParams(window.location.search)
+        : null;
+    const targetCode = params?.get('activity');
+    resumedFromUrlRef.current = true;
+    if (targetCode) {
+      const mode = params?.get('mode') === 'practice' ? 'practice' : 'normal';
+      void handleStartOrResumeActivity(targetCode, mode);
+    }
+  }, [student, isCourseAllowed, weeksQuery.data]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleLogoutClick = async () => {
     try {
@@ -484,6 +532,7 @@ export default function PcDonanimiCoursePage() {
             onSaveStateChange={setSaveState}
             onBackToWeek={() => {
               setActiveSession(null);
+              syncUrlParams(selectedWeekOrder, null);
               weeksQuery.refetch();
             }}
             onActivityCompleted={() => {

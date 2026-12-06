@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -72,7 +72,23 @@ export default function GorselProgramlamaPage() {
 
   const [student, setStudent] = useState<StudentInfo | null>(null);
   const [checkingAuth, setCheckingAuth] = useState(true);
-  const [selectedWeekOrder, setSelectedWeekOrder] = useState<number>(1);
+  const [selectedWeekOrder, setSelectedWeekOrder] = useState<number>(() => {
+    if (typeof window !== 'undefined') {
+      const w = Number(new URLSearchParams(window.location.search).get('week'));
+      if (w >= 1 && w <= 5) return w;
+    }
+    return 1;
+  });
+  const resumedFromUrlRef = useRef(false);
+
+  const syncUrlParams = (weekOrder: number, activityCode?: string | null) => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    params.set('week', String(weekOrder));
+    if (activityCode) params.set('activity', activityCode);
+    else params.delete('activity');
+    window.history.replaceState(null, '', `?${params.toString()}`);
+  };
   const [saveState, setSaveState] = useState<SaveIndicatorState>('saved');
   const [startingCode, setStartingCode] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
@@ -175,12 +191,28 @@ export default function GorselProgramlamaPage() {
         activity: def,
         leaseToken: res.leaseToken
       });
+      syncUrlParams(def.week || selectedWeekOrder, def.code || code);
     } catch (err: any) {
       setActionError(err?.message || 'Etkinlik başlatılamadı.');
     } finally {
       setStartingCode(null);
     }
   };
+
+  useEffect(() => {
+    if (resumedFromUrlRef.current || !student || !isCourseAllowed || !weeksData) {
+      return;
+    }
+    const params =
+      typeof window !== 'undefined'
+        ? new URLSearchParams(window.location.search)
+        : null;
+    const targetCode = params?.get('activity');
+    resumedFromUrlRef.current = true;
+    if (targetCode) {
+      void startActivity(targetCode);
+    }
+  }, [student, isCourseAllowed, weeksData]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleLogoutClick = async () => {
     try {
@@ -405,6 +437,7 @@ export default function GorselProgramlamaPage() {
             onSaveStateChange={setSaveState}
             onBackToWeek={() => {
               setActiveSession(null);
+              syncUrlParams(selectedWeekOrder, null);
               queryClient.invalidateQueries({ queryKey: ['gp-weeks'] });
             }}
             onCompleted={() => {
