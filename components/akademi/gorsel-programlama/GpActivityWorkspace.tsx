@@ -14,6 +14,7 @@ import { UserFormPreview } from './UserFormPreview';
 import { VirtualSheetPreview } from './VirtualSheetPreview';
 import { TraceViewerPanel } from './TraceViewerPanel';
 import { ActivityLeaderboardCard } from '@/components/akademi/ActivityLeaderboardCard';
+import { ErrorFeedbackModal } from '@/components/akademi/ErrorFeedbackModal';
 import { MatchingWidget } from './widgets/MatchingWidget';
 import { FormBuilderWidget } from './widgets/FormBuilderWidget';
 import { FillBlanksWidget } from './widgets/FillBlanksWidget';
@@ -130,6 +131,8 @@ export function GpActivityWorkspace({
   // Help request (Öğretmene göster)
   const [helpSent, setHelpSent] = useState(Boolean(attempt.hasOpenHelp));
   const [sendingHelp, setSendingHelp] = useState(false);
+  const [failCount, setFailCount] = useState<number>(0);
+  const [showErrorModal, setShowErrorModal] = useState<boolean>(false);
 
   // Accordion state for left guide sidebar
   const [openGuideSection, setOpenGuideSection] = useState<
@@ -271,6 +274,9 @@ export function GpActivityWorkspace({
       setMobileTab('preview');
       if (res.passed) {
         onCompleted();
+      } else {
+        setFailCount((c) => c + 1);
+        setShowErrorModal(true);
       }
     } catch (err: any) {
       setCheckFeedback({
@@ -994,6 +1000,23 @@ export function GpActivityWorkspace({
           />
         </aside>
       </div>
+
+      <ErrorFeedbackModal
+        open={showErrorModal}
+        onClose={() => setShowErrorModal(false)}
+        failCount={failCount}
+        summaryMessage={
+          checkFeedback?.summaryMessage || 'Bazı alanlarda düzeltme gerekiyor.'
+        }
+        items={(checkFeedback?.items || []).map((it) => ({
+          id: it.itemId,
+          isCorrect: it.correct,
+          message: it.message
+        }))}
+        simpleHint={activity.hints?.[0] || activity.instructions?.whereToStart}
+        detailedHints={activity.hints || []}
+        solutionCode={activity.teacherSolution || null}
+      />
     </div>
   );
 }

@@ -39,6 +39,7 @@ import { ArpSimulationWidget } from './widgets/ArpSimulationWidget';
 import { PathTrackerWidget } from './widgets/PathTrackerWidget';
 import { MultiStepHomeworkWidget } from './widgets/MultiStepHomeworkWidget';
 import { WeekQuizWidget } from './widgets/WeekQuizWidget';
+import { ErrorFeedbackModal } from './ErrorFeedbackModal';
 
 export interface ActiveAttemptSession {
   attemptId: string;
@@ -112,6 +113,8 @@ export const ActivityEngine: React.FC<ActivityEngineProps> = ({
   const [isIdlePaused, setIsIdlePaused] = useState<boolean>(false);
   const [helpSent, setHelpSent] = useState<boolean>(false);
   const [helpStatusMsg, setHelpStatusMsg] = useState<string | null>(null);
+  const [failCount, setFailCount] = useState<number>(0);
+  const [showErrorModal, setShowErrorModal] = useState<boolean>(false);
 
   const lastInteractionRef = useRef<number>(Date.now());
   const pendingStateRef = useRef<Record<string, any> | null>(null);
@@ -348,6 +351,8 @@ export const ActivityEngine: React.FC<ActivityEngineProps> = ({
           passed: false,
           message: res.summaryMessage
         });
+        setFailCount((c) => c + 1);
+        setShowErrorModal(true);
       }
     } catch (err) {
       // Never show fake completion on network disconnect!
@@ -794,6 +799,22 @@ export const ActivityEngine: React.FC<ActivityEngineProps> = ({
           )}
         </button>
       </div>
+
+      <ErrorFeedbackModal
+        open={showErrorModal}
+        onClose={() => setShowErrorModal(false)}
+        failCount={failCount}
+        summaryMessage={
+          checkSummary?.message || 'Bazı alanlarda düzeltme gerekiyor.'
+        }
+        items={feedbackItems.map((fi, idx) => ({
+          id: fi.fieldId || String(idx),
+          isCorrect: fi.isCorrect,
+          message: fi.message
+        }))}
+        simpleHint={session.config.hint}
+        detailedHints={session.config.hint ? [session.config.hint] : []}
+      />
     </div>
   );
 };

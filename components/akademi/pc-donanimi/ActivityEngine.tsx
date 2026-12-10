@@ -26,6 +26,7 @@ import { MonitorTroubleshootWidget } from './widgets/MonitorTroubleshootWidget';
 import { CableConnectorWidget } from './widgets/CableConnectorWidget';
 import { NetworkSwitchIpWidget } from './widgets/NetworkSwitchIpWidget';
 import { SystemCardHomeworkWidget } from './widgets/SystemCardHomeworkWidget';
+import { ErrorFeedbackModal } from '../ErrorFeedbackModal';
 import { ActivityLeaderboardCard } from '@/components/akademi/ActivityLeaderboardCard';
 import {
   ArrowLeft,
@@ -102,6 +103,8 @@ export const ActivityEngine: React.FC<ActivityEngineProps> = ({
     nextWeekUnlocked?: boolean;
   } | null>(null);
   const [leaseConflict, setLeaseConflict] = useState(false);
+  const [failCount, setFailCount] = useState<number>(0);
+  const [showErrorModal, setShowErrorModal] = useState<boolean>(false);
   const [helpStatusMsg, setHelpStatusMsg] = useState<string | null>(
     initialAttempt.hasOpenHelp ? 'Yardım isteğin öğretmene iletildi.' : null
   );
@@ -389,6 +392,9 @@ export const ActivityEngine: React.FC<ActivityEngineProps> = ({
 
       if (result.passed) {
         onActivityCompleted();
+      } else {
+        setFailCount((c) => c + 1);
+        setShowErrorModal(true);
       }
     } catch (err) {
       if (err instanceof ApiError) {
@@ -781,6 +787,22 @@ export const ActivityEngine: React.FC<ActivityEngineProps> = ({
       <ActivityLeaderboardCard
         courseCode="pc-donanimi"
         activityCode={activity.code}
+      />
+
+      <ErrorFeedbackModal
+        open={showErrorModal}
+        onClose={() => setShowErrorModal(false)}
+        failCount={failCount}
+        summaryMessage={
+          summaryBanner?.message || 'Bazı alanlarda düzeltme gerekiyor.'
+        }
+        items={(feedbackItems || []).map((fi, idx) => ({
+          id: fi.itemId || String(idx),
+          isCorrect: fi.correct,
+          message: fi.message
+        }))}
+        simpleHint={activity.hint}
+        detailedHints={activity.hint ? [activity.hint] : []}
       />
     </div>
   );
