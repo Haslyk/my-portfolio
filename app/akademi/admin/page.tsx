@@ -41,6 +41,7 @@ import {
 import { CustomSelect } from '@/components/akademi/CustomSelect';
 import { AdminLiveQuizPanel } from '@/components/akademi/AdminLiveQuizPanel';
 import { AdminLiveQuizModal } from '@/components/akademi/AdminLiveQuizModal';
+import { AdminAttendancePanel } from '@/components/akademi/AdminAttendancePanel';
 import { AKADEMI_COURSES_CATALOG } from '@/lib/akademi/shared';
 
 const COURSE_TABS = [
@@ -1391,6 +1392,8 @@ export default function AkademiAdminPage() {
           courseCode={selectedCourse}
           onOpenCreateModal={() => setShowQuizModal(true)}
         />
+
+        <AdminAttendancePanel courseCode={selectedCourse} />
 
         <AdminLiveQuizModal
           open={showQuizModal}

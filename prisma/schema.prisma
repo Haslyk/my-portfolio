@@ -25,8 +25,9 @@ model Student {
   attempts        ActivityAttempt[]
   weekProgresses  WeekProgress[]
   lease           ActivityLease?
-  auditLogs       AdminAuditLog[]
-  helpRequests    HelpRequest[]
+  auditLogs         AdminAuditLog[]
+  helpRequests      HelpRequest[]
+  attendanceRecords AttendanceRecord[]
 
   @@index([lastSeenAt])
   @@index([normalizedName])
@@ -241,4 +242,33 @@ model LiveQuizAnswer {
 
   @@unique([sessionId, studentId, questionIndex])
   @@index([sessionId, questionIndex, isCorrect, responseTimeMs])
+}
+
+model AttendanceSession {
+  id          String             @id @default(uuid())
+  courseCode  String
+  weekOrder   Int                @default(1)
+  targetGroup String             @default("ALL")
+  title       String
+  sessionDate DateTime           @default(now())
+  status      String             @default("OPEN") // "OPEN" | "CLOSED"
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+
+  records     AttendanceRecord[]
+
+  @@index([courseCode, weekOrder, createdAt])
+}
+
+model AttendanceRecord {
+  id          String            @id @default(uuid())
+  sessionId   String
+  studentId   String
+  checkedInAt DateTime          @default(now())
+
+  session     AttendanceSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  student     Student           @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([sessionId, studentId])
+  @@index([sessionId, checkedInAt])
 }
