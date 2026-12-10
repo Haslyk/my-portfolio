@@ -121,10 +121,10 @@ export const GP_WEEK_4: GpWeekDefinition = {
       codeOrderingPayload: {
         prompt: 'Kullanıcı "Sepete Ekle" butonuna bastığında çalışacak kod bloklarını mantıklı sıraya diz:',
         blocks: [
-          { id: 'b_clear', code: 'txtUrun.Value = ""', note: 'Yeni ürün yazılabilmesi için metin kutusunun içini boşaltır' },
+          { id: 'b_check', code: 'If Trim(txtUrun.Value) = "" Then Exit Sub', note: 'Kutu boşsa sepete boş satır eklenmemesi için işlemi durdurur' },
           { id: 'b_add', code: 'lstSepet.AddItem Trim(txtUrun.Value)', note: 'Kutudaki ürün adını sepet listesine yeni satır olarak ekler' },
           { id: 'b_count', code: 'lblSayi.Caption = "Ürün: " & CStr(lstSepet.ListCount)', note: 'Sepetteki güncel toplam ürün sayısını etikete yazar' },
-          { id: 'b_check', code: 'If Trim(txtUrun.Value) = "" Then Exit Sub', note: 'Kutu boşsa sepete boş satır eklenmemesi için işlemi durdurur' }
+          { id: 'b_clear', code: 'txtUrun.Value = ""', note: 'Yeni ürün yazılabilmesi için metin kutusunun içini boşaltır' },
         ],
         validOrders: [
           ['b_check', 'b_add', 'b_clear', 'b_count'],
