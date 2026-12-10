@@ -90,13 +90,14 @@ export const GP_WEEK_4: GpWeekDefinition = {
       environment: 'web',
       prerequisites: ['H4-E1'],
       instructions: {
-        whatToDo: 'Verilen kod bloklarını mantıklı çalışma sırasına göre diz.',
-        whereToStart: 'Önce boş girdi kontrolü (If Trim(...) = "") yapılmalıdır.',
-        whichData: '4 kod bloğu.',
-        expectedResult: 'Doğru sıralama sonrası her adımın mantığı onaylanır.',
-        howToKnowDone: 'Geçerli sıralamayla "Kontrol Et"e bastığında tamamlanır.',
+        whatToDo: 'Kullanıcı metin kutusuna bir ürün yazıp "Sepete Ekle" butonuna bastığında VBA kodunun hangi sırayla çalışması gerektiğini belirle.',
+        whereToStart: 'Önce kullanıcının kutuyu boş bırakıp bırakmadığını kontrol etmelisin; kutuyu temizlemeyi ise ürünü listeye ekledikten SONRA yapmalısın.',
+        whichData: '4 adet karışık VBA kod bloğu.',
+        expectedResult: 'Boş kayıt engellenir, ürün sepete eklenir, kutu yeni giriş için temizlenir ve sayaç güncellenir.',
+        howToKnowDone: 'Blokları mantıklı çalışma sırasına getirip "Kontrol Et"e bastığında tamamlanır.',
         steps: [
-          'Blokları yukarı/aşağı taşıyarak doğru sırayı oluştur.',
+          'Her kod bloğunun altındaki açıklamayı oku.',
+          'Yukarı/Aşağı oklarıyla blokları doğru çalışma sırasına diz.',
           '"Kontrol Et" butonuna bas.'
         ]
       },
@@ -116,14 +117,14 @@ export const GP_WEEK_4: GpWeekDefinition = {
       teacherNotes: 'txtUrun.Value = "" ile lblSayi güncellemesinin yer değiştirebileceğini (alternatif geçerli sıralama) kabul ediyoruz.',
       teacherSolution: '1) Boş kontrolü -> 2) AddItem -> 3) Kutuyu temizle & Sayıyı güncelle.',
       extensionTask: 'Aynı ürünün iki kez eklenmesini nasıl engellerdin?',
-      contentVersion: 1,
+      contentVersion: 2,
       codeOrderingPayload: {
-        prompt: 'Ürün ekleme butonunun kod bloklarını doğru sıraya koy:',
+        prompt: 'Kullanıcı "Sepete Ekle" butonuna bastığında çalışacak kod bloklarını mantıklı sıraya diz:',
         blocks: [
-          { id: 'b_check', code: 'If Trim(txtUrun.Value) = "" Then Exit Sub', note: 'Boş girdi kontrolü' },
-          { id: 'b_add', code: 'lstSepet.AddItem Trim(txtUrun.Value)', note: 'Listeye ekleme' },
-          { id: 'b_clear', code: 'txtUrun.Value = ""', note: 'Kutuyu temizleme' },
-          { id: 'b_count', code: 'lblSayi.Caption = "Ürün: " & CStr(lstSepet.ListCount)', note: 'Adet güncelleme' }
+          { id: 'b_clear', code: 'txtUrun.Value = ""', note: 'Yeni ürün yazılabilmesi için metin kutusunun içini boşaltır' },
+          { id: 'b_add', code: 'lstSepet.AddItem Trim(txtUrun.Value)', note: 'Kutudaki ürün adını sepet listesine yeni satır olarak ekler' },
+          { id: 'b_count', code: 'lblSayi.Caption = "Ürün: " & CStr(lstSepet.ListCount)', note: 'Sepetteki güncel toplam ürün sayısını etikete yazar' },
+          { id: 'b_check', code: 'If Trim(txtUrun.Value) = "" Then Exit Sub', note: 'Kutu boşsa sepete boş satır eklenmemesi için işlemi durdurur' }
         ],
         validOrders: [
           ['b_check', 'b_add', 'b_clear', 'b_count'],
