@@ -41,7 +41,10 @@ import {
 import { CustomSelect } from '@/components/akademi/CustomSelect';
 import { AdminLiveQuizPanel } from '@/components/akademi/AdminLiveQuizPanel';
 import { AdminLiveQuizModal } from '@/components/akademi/AdminLiveQuizModal';
-import { AdminAttendancePanel } from '@/components/akademi/AdminAttendancePanel';
+import {
+  AdminAttendanceLiveBanner,
+  AdminAttendanceModal
+} from '@/components/akademi/AdminAttendancePanel';
 import { AKADEMI_COURSES_CATALOG } from '@/lib/akademi/shared';
 
 const COURSE_TABS = [
@@ -126,6 +129,8 @@ export default function AkademiAdminPage() {
   // Registration Requests Modal State
   const [showRequestsModal, setShowRequestsModal] = useState<boolean>(false);
   const [showQuizModal, setShowQuizModal] = useState<boolean>(false);
+  const [showAttendanceModal, setShowAttendanceModal] = useState<boolean>(false);
+  const [attendanceRefreshSignal, setAttendanceRefreshSignal] = useState<number>(0);
   const [selectedRequestIds, setSelectedRequestIds] = useState<string[]>([]);
   const [processingRequests, setProcessingRequests] = useState<boolean>(false);
 
@@ -744,6 +749,16 @@ export default function AkademiAdminPage() {
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>Bilgi Yarışması</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShowAttendanceModal(true)}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold transition shadow-sm"
+              title="Haftalık Yoklama Aç & Listeleri Gör"
+            >
+              <CheckCircle2 className="w-3.5 h-3.5" />
+              <span>Yoklama</span>
             </button>
 
             <button
@@ -1393,7 +1408,18 @@ export default function AkademiAdminPage() {
           onOpenCreateModal={() => setShowQuizModal(true)}
         />
 
-        <AdminAttendancePanel courseCode={selectedCourse} />
+        <AdminAttendanceLiveBanner
+          courseCode={selectedCourse}
+          refreshSignal={attendanceRefreshSignal}
+          onOpenModal={() => setShowAttendanceModal(true)}
+        />
+
+        <AdminAttendanceModal
+          open={showAttendanceModal}
+          courseCode={selectedCourse}
+          onClose={() => setShowAttendanceModal(false)}
+          onChanged={() => setAttendanceRefreshSignal((s) => s + 1)}
+        />
 
         <AdminLiveQuizModal
           open={showQuizModal}

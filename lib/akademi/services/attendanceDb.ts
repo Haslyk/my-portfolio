@@ -155,6 +155,22 @@ export async function deleteAttendanceSession(
   );
 }
 
+export async function removeAttendanceRecord(
+  prisma: PrismaClient,
+  recordId: string
+): Promise<void> {
+  if ((prisma as any).attendanceRecord) {
+    await (prisma as any).attendanceRecord.deleteMany({
+      where: { id: recordId }
+    });
+    return;
+  }
+  await prisma.$executeRawUnsafe(
+    `DELETE FROM "AttendanceRecord" WHERE "id" = $1`,
+    recordId
+  );
+}
+
 export async function checkInAttendance(
   prisma: PrismaClient,
   sessionId: string,

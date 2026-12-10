@@ -1,7 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { getPrismaAsync } from '@/lib/akademi/services/db';
+import {
+  computeAllowedCoursesForStudent,
+  getPrismaAsync
+} from '@/lib/akademi/services/db';
 import { getAuthenticatedAdmin } from '@/lib/akademi/services/sessionService';
+import { getStudentGroupKey } from '@/lib/akademi/services/progressService';
+import { isStudentInTargetGroup } from '@/lib/akademi/services/liveQuizDb';
 import {
   createAttendanceSession,
   deleteAttendanceSession,
@@ -9,15 +14,17 @@ import {
   getAttendanceRecordsWithStudents,
   getAttendanceSessionById,
   listAttendanceSessions,
+  removeAttendanceRecord,
   setAttendanceSessionStatus
 } from '@/lib/akademi/services/attendanceDb';
 
 const postSchema = z.object({
   courseCode: z.enum(['ag-temelleri', 'pc-donanimi', 'gorsel-programlama']),
-  action: z.enum(['OPEN', 'CLOSE', 'REOPEN', 'DELETE']),
+  action: z.enum(['OPEN', 'CLOSE', 'REOPEN', 'DELETE', 'REMOVE_RECORD']),
   weekOrder: z.number().int().min(1).max(16).optional(),
   targetGroup: z.string().optional(),
-  sessionId: z.string().optional()
+  sessionId: z.string().optional(),
+  recordId: z.string().optional()
 });
 
 export async function GET(req: NextRequest) {
@@ -42,9 +49,35 @@ export async function GET(req: NextRequest) {
       sessions[0]?.id ||
       null;
 
+    const selectedSession =
+      sessions.find((s) => s.id === activeSessionId) || null;
     const selectedRecords = activeSessionId
       ? await getAttendanceRecordsWithStudents(prisma, activeSessionId)
       : [];
+
+    // Compute absent students ("kimler kaldı") for the selected session
+    let absentStudents: any[] = [];
+    if (selectedSession) {
+      const checkedInIds = new Set(selectedRecords.map((r) => r.studentId));
+      const allApproved = await prisma.student.findMany({
+        where: { approvalStatus: 'APPROVED' },
+        orderBy: [{ classLevel: 'asc' }, { section: 'asc' }, { firstName: 'asc' }]
+      });
+      for (const st of allApproved) {
+        if (checkedInIds.has(st.id)) continue;
+        const gKey = getStudentGroupKey(st.classLevel, st.section);
+        if (!isStudentInTargetGroup(gKey, selectedSession.targetGroup)) continue;
+        const allowed = await computeAllowedCoursesForStudent(prisma, st as any);
+        if (!allowed.includes(courseCode as any)) continue;
+        absentStudents.push({
+          orderNumber: absentStudents.length + 1,
+          studentId: st.id,
+          fullName: `${st.firstName} ${st.lastName}`,
+          studentNumber: st.studentNumber,
+          groupKey: gKey
+        });
+      }
+    }
 
     return NextResponse.json({
       sessions: sessions.map((s) => ({
@@ -64,7 +97,8 @@ export async function GET(req: NextRequest) {
         section: r.section,
         groupKey: `${r.classLevel}-${r.section}`,
         checkedInAt: r.checkedInAt
-      }))
+      })),
+      absentStudents
     });
   } catch (err) {
     console.error('Admin attendance GET error:', err);
@@ -95,8 +129,20 @@ export async function POST(req: NextRequest) {
       action,
       weekOrder = 1,
       targetGroup = 'ALL',
-      sessionId
+      sessionId,
+      recordId
     } = parsed.data;
+
+    if (action === 'REMOVE_RECORD') {
+      if (!recordId) {
+        return NextResponse.json(
+          { error: 'MISSING_RECORD', message: 'Kayıt ID gerekli.' },
+          { status: 400 }
+        );
+      }
+      await removeAttendanceRecord(prisma, recordId);
+      return NextResponse.json({ ok: true });
+    }
 
     if (action === 'OPEN') {
       const created = await createAttendanceSession(prisma, {
