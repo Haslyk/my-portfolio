@@ -90,14 +90,14 @@ export const GP_WEEK_4: GpWeekDefinition = {
       environment: 'web',
       prerequisites: ['H4-E1'],
       instructions: {
-        whatToDo: 'Kullanıcı metin kutusuna bir ürün yazıp "Sepete Ekle" butonuna bastığında VBA kodunun hangi sırayla çalışması gerektiğini belirle.',
+        whatToDo: 'Kullanıcı "Sepete Ekle" butonuna bastığında çalışacak 4 adımı şu mantık sırasına göre diz: Boş Kontrolü → Ürün Ekleme → Kutuyu Tekrar Boşalt → Sayıyı Yazdır.',
         whereToStart: 'Önce kullanıcının kutuyu boş bırakıp bırakmadığını kontrol etmelisin; kutuyu temizlemeyi ise ürünü listeye ekledikten SONRA yapmalısın.',
         whichData: '4 adet karışık VBA kod bloğu.',
-        expectedResult: 'Boş kayıt engellenir, ürün sepete eklenir, kutu yeni giriş için temizlenir ve sayaç güncellenir.',
+        expectedResult: 'Boş kayıt engellenir, ürün sepete eklenir, kutu yeni giriş için boşaltılır ve toplam ürün sayısı yazdırılır.',
         howToKnowDone: 'Blokları mantıklı çalışma sırasına getirip "Kontrol Et"e bastığında tamamlanır.',
         steps: [
-          'Her kod bloğunun altındaki açıklamayı oku.',
-          'Yukarı/Aşağı oklarıyla blokları doğru çalışma sırasına diz.',
+          'Mantık sırası: Boş Kontrolü → Ürün Ekleme → Kutuyu Tekrar Boşalt → Sayıyı Yazdır.',
+          'Yukarı/Aşağı oklarıyla blokları bu sıraya göre diz.',
           '"Kontrol Et" butonuna bas.'
         ]
       },
@@ -121,10 +121,10 @@ export const GP_WEEK_4: GpWeekDefinition = {
       codeOrderingPayload: {
         prompt: 'Kullanıcı "Sepete Ekle" butonuna bastığında çalışacak kod bloklarını mantıklı sıraya diz:',
         blocks: [
-          { id: 'b_check', code: 'If Trim(txtUrun.Value) = "" Then Exit Sub', note: 'Kutu boşsa sepete boş satır eklenmemesi için işlemi durdurur' },
-          { id: 'b_add', code: 'lstSepet.AddItem Trim(txtUrun.Value)', note: 'Kutudaki ürün adını sepet listesine yeni satır olarak ekler' },
           { id: 'b_count', code: 'lblSayi.Caption = "Ürün: " & CStr(lstSepet.ListCount)', note: 'Sepetteki güncel toplam ürün sayısını etikete yazar' },
-          { id: 'b_clear', code: 'txtUrun.Value = ""', note: 'Yeni ürün yazılabilmesi için metin kutusunun içini boşaltır' },
+          { id: 'b_clear', code: 'txtUrun.Value = ""', note: 'Yeni ürün yazılabilmesi için metin kutusunu tekrar boşaltır' },
+          { id: 'b_check', code: 'If Trim(txtUrun.Value) = "" Then Exit Sub', note: 'Kutu boşsa sepete boş satır eklenmemesi için işlemi durdurur' },
+          { id: 'b_add', code: 'lstSepet.AddItem Trim(txtUrun.Value)', note: 'Kutudaki ürün adını sepet listesine yeni satır olarak ekler' }
         ],
         validOrders: [
           ['b_check', 'b_add', 'b_clear', 'b_count'],
